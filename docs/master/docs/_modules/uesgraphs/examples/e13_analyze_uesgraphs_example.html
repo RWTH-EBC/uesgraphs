@@ -94,7 +94,7 @@
   <h1>Source code for uesgraphs.examples.e13_analyze_uesgraphs_example</h1><div class="highlight"><pre>
 <span></span><span class="c1"># -*- coding: utf-8 -*-</span>
 
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 <span class="sd">Analysis and Visualization of Dymola Simulation Results</span>
 <span class="sd">=================================================</span>
 
@@ -157,7 +157,7 @@
 <span class="sd">- Visualization uses time-averaged values for certain properties</span>
 <span class="sd">- AixLib version must be specified for correct data mapping</span>
 <span class="sd">- All paths are relative to the workspace directory</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">uesgraphs</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ug</span>
 
@@ -169,68 +169,68 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">datetime</span>
 
 <div class="viewcode-block" id="main"><a class="viewcode-back" href="../../../code/uesgraphs.examples.html#uesgraphs.examples.e13_analyze_uesgraphs_example.main">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
-    <span class="n">workspace</span> <span class="o">=</span> <span class="n">e1</span><span class="o">.</span><span class="n">workspace_example</span><span class="p">(</span><span class="s2">&quot;e13&quot;</span><span class="p">)</span>
+    <span class="n">workspace</span> <span class="o">=</span> <span class="n">e1</span><span class="o">.</span><span class="n">workspace_example</span><span class="p">(</span><span class="s2">"e13"</span><span class="p">)</span>
     
     <span class="n">dir_ues</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">workspace</span><span class="p">))</span>
-    <span class="n">pinola_json</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">dir_ues</span><span class="p">,</span> <span class="s2">&quot;workspace&quot;</span><span class="p">,</span> <span class="s2">&quot;e11&quot;</span><span class="p">,</span> <span class="s2">&quot;inputs&quot;</span><span class="p">,</span><span class="s2">&quot;test_modelgen&quot;</span><span class="p">,</span> <span class="s2">&quot;Pinola&quot;</span><span class="p">,</span> <span class="s2">&quot;nodes.json&quot;</span><span class="p">)</span>
-    <span class="n">pinola_sim_data</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">dir_ues</span><span class="p">,</span><span class="s2">&quot;uesgraphs&quot;</span><span class="p">,</span><span class="s2">&quot;data&quot;</span><span class="p">,</span><span class="s2">&quot;Pinola_low_temp_network_inputs.mat&quot;</span><span class="p">)</span>
-    <span class="n">pinola_sysm_graph</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">dir_ues</span><span class="p">,</span> <span class="s2">&quot;workspace&quot;</span><span class="p">,</span><span class="s2">&quot;e11&quot;</span><span class="p">,</span><span class="s2">&quot;Pinola&quot;</span><span class="p">,</span> <span class="s2">&quot;model_sysm_graph_pinola.json&quot;</span><span class="p">)</span>
+    <span class="n">pinola_json</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">dir_ues</span><span class="p">,</span> <span class="s2">"workspace"</span><span class="p">,</span> <span class="s2">"e11"</span><span class="p">,</span> <span class="s2">"inputs"</span><span class="p">,</span><span class="s2">"test_modelgen"</span><span class="p">,</span> <span class="s2">"Pinola"</span><span class="p">,</span> <span class="s2">"nodes.json"</span><span class="p">)</span>
+    <span class="n">pinola_sim_data</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">dir_ues</span><span class="p">,</span><span class="s2">"uesgraphs"</span><span class="p">,</span><span class="s2">"data"</span><span class="p">,</span><span class="s2">"Pinola_low_temp_network_inputs.mat"</span><span class="p">)</span>
+    <span class="n">pinola_sysm_graph</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">dir_ues</span><span class="p">,</span> <span class="s2">"workspace"</span><span class="p">,</span><span class="s2">"e11"</span><span class="p">,</span><span class="s2">"Pinola"</span><span class="p">,</span> <span class="s2">"model_sysm_graph_pinola.json"</span><span class="p">)</span>
 
 
     <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">pinola_json</span><span class="p">):</span>
-        <span class="k">raise</span> <span class="ne">FileNotFoundError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;File </span><span class="si">{</span><span class="n">pinola_json</span><span class="si">}</span><span class="s2"> not found.&quot;</span>
-                                <span class="s2">&quot;Please run example e11 to generate network topology.&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">FileNotFoundError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"File </span><span class="si">{</span><span class="n">pinola_json</span><span class="si">}</span><span class="s2"> not found."</span>
+                                <span class="s2">"Please run example e11 to generate network topology."</span><span class="p">)</span>
     
     <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">pinola_sysm_graph</span><span class="p">):</span>
-        <span class="k">raise</span> <span class="ne">FileNotFoundError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;File </span><span class="si">{</span><span class="n">pinola_sysm_graph</span><span class="si">}</span><span class="s2"> not found.&quot;</span>
-                                <span class="s2">&quot;Please run example e11 to systemmodel graph.&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">FileNotFoundError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"File </span><span class="si">{</span><span class="n">pinola_sysm_graph</span><span class="si">}</span><span class="s2"> not found."</span>
+                                <span class="s2">"Please run example e11 to systemmodel graph."</span><span class="p">)</span>
 
 
     <span class="n">graph</span> <span class="o">=</span> <span class="n">ug</span><span class="o">.</span><span class="n">UESGraph</span><span class="p">()</span>
-    <span class="n">graph</span><span class="o">.</span><span class="n">from_json</span><span class="p">(</span><span class="n">path</span> <span class="o">=</span> <span class="n">pinola_json</span><span class="p">,</span> <span class="n">network_type</span><span class="o">=</span><span class="s2">&quot;heating&quot;</span><span class="p">)</span>
-    <span class="n">graph</span><span class="o">.</span><span class="n">graph</span><span class="p">[</span><span class="s2">&quot;name&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;pinola&quot;</span>
-    <span class="n">graph</span><span class="o">.</span><span class="n">graph</span><span class="p">[</span><span class="s2">&quot;supply_type&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;supply&quot;</span>
+    <span class="n">graph</span><span class="o">.</span><span class="n">from_json</span><span class="p">(</span><span class="n">path</span> <span class="o">=</span> <span class="n">pinola_json</span><span class="p">,</span> <span class="n">network_type</span><span class="o">=</span><span class="s2">"heating"</span><span class="p">)</span>
+    <span class="n">graph</span><span class="o">.</span><span class="n">graph</span><span class="p">[</span><span class="s2">"name"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"pinola"</span>
+    <span class="n">graph</span><span class="o">.</span><span class="n">graph</span><span class="p">[</span><span class="s2">"supply_type"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"supply"</span>
     
     <span class="n">start_date</span><span class="o">=</span><span class="n">datetime</span><span class="p">(</span><span class="mi">2024</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
     <span class="n">end_date</span><span class="o">=</span><span class="n">datetime</span><span class="p">(</span><span class="mi">2024</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">7</span><span class="p">)</span>
-    <span class="n">time_interval</span> <span class="o">=</span> <span class="s2">&quot;15min&quot;</span>
+    <span class="n">time_interval</span> <span class="o">=</span> <span class="s2">"15min"</span>
 
     <span class="n">graph</span> <span class="o">=</span> <span class="n">analyze</span><span class="o">.</span><span class="n">assign_data_pipeline</span><span class="p">(</span><span class="n">graph</span><span class="p">,</span><span class="n">simulation_data_path</span> <span class="o">=</span> <span class="n">pinola_sim_data</span><span class="p">,</span>
                                             <span class="n">time_interval</span><span class="o">=</span><span class="n">time_interval</span><span class="p">,</span>
                                              <span class="n">start_date</span><span class="o">=</span><span class="n">start_date</span><span class="p">,</span>
                                              <span class="n">end_date</span><span class="o">=</span><span class="n">end_date</span><span class="p">,</span>
-                                             <span class="n">aixlib_version</span><span class="o">=</span><span class="s2">&quot;2.1.0&quot;</span><span class="p">,</span> <span class="c1">#aixlib version is needed to assign data properly</span>
+                                             <span class="n">aixlib_version</span><span class="o">=</span><span class="s2">"2.1.0"</span><span class="p">,</span> <span class="c1">#aixlib version is needed to assign data properly</span>
                                             <span class="n">system_model_path</span><span class="o">=</span><span class="n">pinola_sysm_graph</span><span class="p">)</span>
     
     <span class="c1">### Plotting</span>
     <span class="c1">#Visuals cant handle series data, so we just take the mean values, but single time points are possible</span>
     <span class="n">vis</span> <span class="o">=</span> <span class="n">ug</span><span class="o">.</span><span class="n">Visuals</span><span class="p">(</span><span class="n">graph</span><span class="p">)</span>
     <span class="k">for</span> <span class="n">edge</span> <span class="ow">in</span> <span class="n">graph</span><span class="o">.</span><span class="n">edges</span><span class="p">:</span>
-        <span class="n">graph</span><span class="o">.</span><span class="n">edges</span><span class="p">[</span><span class="n">edge</span><span class="p">][</span><span class="s2">&quot;m_flow_mean&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">graph</span><span class="o">.</span><span class="n">edges</span><span class="p">[</span><span class="n">edge</span><span class="p">][</span><span class="s2">&quot;m_flow&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+        <span class="n">graph</span><span class="o">.</span><span class="n">edges</span><span class="p">[</span><span class="n">edge</span><span class="p">][</span><span class="s2">"m_flow_mean"</span><span class="p">]</span> <span class="o">=</span> <span class="n">graph</span><span class="o">.</span><span class="n">edges</span><span class="p">[</span><span class="n">edge</span><span class="p">][</span><span class="s2">"m_flow"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
     <span class="n">vis</span><span class="o">.</span><span class="n">show_network</span><span class="p">(</span><span class="n">show_plot</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
                            <span class="n">scaling_factor</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
                            <span class="n">scaling_factor_diameter</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span>
                            <span class="n">label_size</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span>
-                           <span class="n">ylabel</span><span class="o">=</span><span class="s2">&quot;Mean mass flow [kg/s]&quot;</span><span class="p">,</span>
-                           <span class="n">generic_extensive_size</span><span class="o">=</span><span class="s2">&quot;m_flow_mean&quot;</span><span class="p">,</span>
-                           <span class="n">save_as</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">workspace</span><span class="p">,</span> <span class="s2">&quot;m_flow.png&quot;</span><span class="p">),</span>
-                           <span class="n">timestamp</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">graph</span><span class="o">.</span><span class="n">graph</span><span class="p">[</span><span class="s2">&quot;name&quot;</span><span class="p">]</span><span class="si">}</span><span class="s2">: Mean mass flow&quot;</span>
+                           <span class="n">ylabel</span><span class="o">=</span><span class="s2">"Mean mass flow [kg/s]"</span><span class="p">,</span>
+                           <span class="n">generic_extensive_size</span><span class="o">=</span><span class="s2">"m_flow_mean"</span><span class="p">,</span>
+                           <span class="n">save_as</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">workspace</span><span class="p">,</span> <span class="s2">"m_flow.png"</span><span class="p">),</span>
+                           <span class="n">timestamp</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">graph</span><span class="o">.</span><span class="n">graph</span><span class="p">[</span><span class="s2">"name"</span><span class="p">]</span><span class="si">}</span><span class="s2">: Mean mass flow"</span>
                            <span class="p">)</span>
     
     <span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="n">graph</span><span class="o">.</span><span class="n">nodes</span><span class="p">:</span>
-        <span class="n">graph</span><span class="o">.</span><span class="n">nodes</span><span class="p">[</span><span class="n">node</span><span class="p">][</span><span class="s2">&quot;press_mean&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">graph</span><span class="o">.</span><span class="n">nodes</span><span class="p">[</span><span class="n">node</span><span class="p">][</span><span class="s2">&quot;pressure&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+        <span class="n">graph</span><span class="o">.</span><span class="n">nodes</span><span class="p">[</span><span class="n">node</span><span class="p">][</span><span class="s2">"press_mean"</span><span class="p">]</span> <span class="o">=</span> <span class="n">graph</span><span class="o">.</span><span class="n">nodes</span><span class="p">[</span><span class="n">node</span><span class="p">][</span><span class="s2">"pressure"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
     <span class="n">vis</span><span class="o">.</span><span class="n">show_network</span><span class="p">(</span><span class="n">show_plot</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
                            <span class="n">scaling_factor</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
                            <span class="n">scaling_factor_diameter</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span>
-                           <span class="n">ylabel</span><span class="o">=</span><span class="s2">&quot;Mean pressure [Pa]&quot;</span><span class="p">,</span>
+                           <span class="n">ylabel</span><span class="o">=</span><span class="s2">"Mean pressure [Pa]"</span><span class="p">,</span>
                            <span class="n">label_size</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span>
-                           <span class="n">generic_intensive_size</span><span class="o">=</span><span class="s2">&quot;press_mean&quot;</span><span class="p">,</span>
-                           <span class="n">save_as</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">workspace</span><span class="p">,</span> <span class="s2">&quot;pressure.png&quot;</span><span class="p">),</span>
-                           <span class="n">timestamp</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">graph</span><span class="o">.</span><span class="n">graph</span><span class="p">[</span><span class="s2">&quot;name&quot;</span><span class="p">]</span><span class="si">}</span><span class="s2">: Mean pressure&quot;</span>
+                           <span class="n">generic_intensive_size</span><span class="o">=</span><span class="s2">"press_mean"</span><span class="p">,</span>
+                           <span class="n">save_as</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">workspace</span><span class="p">,</span> <span class="s2">"pressure.png"</span><span class="p">),</span>
+                           <span class="n">timestamp</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">graph</span><span class="o">.</span><span class="n">graph</span><span class="p">[</span><span class="s2">"name"</span><span class="p">]</span><span class="si">}</span><span class="s2">: Mean pressure"</span>
                            <span class="p">)</span></div>
     
 
-<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
     <span class="n">main</span><span class="p">()</span>
 </pre></div>
 

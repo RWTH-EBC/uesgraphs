@@ -313,12 +313,12 @@ The transformation has not be to understood deeply. Using the newest version of 
 
 <span class="c1"># 1. Load or create UESGraph</span>
 <span class="n">graph</span> <span class="o">=</span> <span class="n">ug</span><span class="o">.</span><span class="n">UESGraph</span><span class="p">()</span>
-<span class="n">graph</span><span class="o">.</span><span class="n">from_json</span><span class="p">(</span><span class="s2">&quot;district_network.json&quot;</span><span class="p">)</span>
+<span class="n">graph</span><span class="o">.</span><span class="n">from_json</span><span class="p">(</span><span class="s2">"district_network.json"</span><span class="p">)</span>
 
 <span class="c1"># 2. IMPORTANT: Save and reload to normalize internal structures</span>
-<span class="n">graph</span><span class="o">.</span><span class="n">to_json</span><span class="p">(</span><span class="s2">&quot;normalized_network.json&quot;</span><span class="p">)</span>
+<span class="n">graph</span><span class="o">.</span><span class="n">to_json</span><span class="p">(</span><span class="s2">"normalized_network.json"</span><span class="p">)</span>
 <span class="n">graph</span> <span class="o">=</span> <span class="n">ug</span><span class="o">.</span><span class="n">UESGraph</span><span class="p">()</span>
-<span class="n">graph</span><span class="o">.</span><span class="n">from_json</span><span class="p">(</span><span class="s2">&quot;normalized_network.json&quot;</span><span class="p">)</span>
+<span class="n">graph</span><span class="o">.</span><span class="n">from_json</span><span class="p">(</span><span class="s2">"normalized_network.json"</span><span class="p">)</span>
 
 <span class="c1"># 3. Generate system model</span>
 <span class="n">system_model</span> <span class="o">=</span> <span class="n">SystemModelHeating</span><span class="p">(</span><span class="n">graph</span><span class="p">)</span>
@@ -331,7 +331,7 @@ The transformation has not be to understood deeply. Using the newest version of 
 
 <span class="c1"># 6. Use mapping for analysis</span>
 <span class="k">for</span> <span class="n">node_id</span><span class="p">,</span> <span class="n">ports</span> <span class="ow">in</span> <span class="n">node_port_mapping</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Node </span><span class="si">{</span><span class="n">node_id</span><span class="si">}</span><span class="s2"> connects to ports: </span><span class="si">{</span><span class="n">ports</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Node </span><span class="si">{</span><span class="n">node_id</span><span class="si">}</span><span class="s2"> connects to ports: </span><span class="si">{</span><span class="n">ports</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>

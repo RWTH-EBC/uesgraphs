@@ -356,15 +356,15 @@ component-specific values</p></li>
 <section id="template-parameter-declaration">
 <h3>Template Parameter Declaration<a class="headerlink" href="#template-parameter-declaration" title="Permalink to this heading"></a></h3>
 <p>Templates use <strong>Python-executable defs</strong> to declare their parameters:</p>
-<div class="highlight-mako notranslate"><div class="highlight"><pre><span></span><span class="cp">&lt;%</span><span class="nb">def</span> <span class="na">name=</span><span class="s">&quot;get_main_parameters()&quot;</span><span class="cp">&gt;</span>
+<div class="highlight-mako notranslate"><div class="highlight"><pre><span></span><span class="cp">&lt;%</span><span class="nb">def</span> <span class="na">name=</span><span class="s">"get_main_parameters()"</span><span class="cp">&gt;</span>
 <span class="x">   Q_flow_nominal dTDesign TReturn dTBuilding TSupplyBuilding</span>
 <span class="cp">&lt;/%</span><span class="nb">def</span><span class="cp">&gt;</span>
 
-<span class="cp">&lt;%</span><span class="nb">def</span> <span class="na">name=</span><span class="s">&quot;get_aux_parameters()&quot;</span><span class="cp">&gt;</span>
+<span class="cp">&lt;%</span><span class="nb">def</span> <span class="na">name=</span><span class="s">"get_aux_parameters()"</span><span class="cp">&gt;</span>
 <span class="x">   cp_default dp_nominal deltaM tau allowFlowReversal</span>
 <span class="cp">&lt;/%</span><span class="nb">def</span><span class="cp">&gt;</span>
 
-<span class="cp">&lt;%</span><span class="nb">def</span> <span class="na">name=</span><span class="s">&quot;get_connector_names()&quot;</span><span class="cp">&gt;</span>
+<span class="cp">&lt;%</span><span class="nb">def</span> <span class="na">name=</span><span class="s">"get_connector_names()"</span><span class="cp">&gt;</span>
 <span class="x">   Q_flow_input</span>
 <span class="cp">&lt;/%</span><span class="nb">def</span><span class="cp">&gt;</span>
 </pre></div>
@@ -414,12 +414,12 @@ missing) - <strong>Connectors</strong>: Input variables requiring time-series da
 <section id="reference-system-notation">
 <h3>Reference System (&#64;-notation)<a class="headerlink" href="#reference-system-notation" title="Permalink to this heading"></a></h3>
 <p>Excel values starting with <code class="docutils literal notranslate"><span class="pre">&#64;</span></code> reference graph attributes:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Excel: diameter = &quot;@diameter&quot;</span>
-<span class="c1"># For edge (n1, n2) with graph.edges[n1, n2][&#39;diameter&#39;] = 0.15:</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Excel: diameter = "@diameter"</span>
+<span class="c1"># For edge (n1, n2) with graph.edges[n1, n2]['diameter'] = 0.15:</span>
 <span class="c1">#   → Resolves to 0.15</span>
 
-<span class="c1"># Excel: TSupply = &quot;@T_heat_supply&quot;</span>
-<span class="c1"># For node &#39;bldg1&#39; with graph.nodes[&#39;bldg1&#39;][&#39;T_heat_supply&#39;] = 343.15:</span>
+<span class="c1"># Excel: TSupply = "@T_heat_supply"</span>
+<span class="c1"># For node 'bldg1' with graph.nodes['bldg1']['T_heat_supply'] = 343.15:</span>
 <span class="c1">#   → Resolves to 343.15</span>
 </pre></div>
 </div>
@@ -438,7 +438,7 @@ missing) - <strong>Connectors</strong>: Input variables requiring time-series da
    ↓
 3. For each component (node/edge):
    ├─ Check MAIN parameters:
-   │  ├─ In graph? → Keep (don&#39;t overwrite)
+   │  ├─ In graph? → Keep (don't overwrite)
    │  ├─ In Excel? → Resolve and assign
    │  └─ Missing? → ERROR
    │
@@ -462,7 +462,7 @@ missing) - <strong>Connectors</strong>: Input variables requiring time-series da
 parameters only)</p>
 <p><strong>Example:</strong></p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Excel: dp_nominal = 0.1</span>
-<span class="c1"># Graph edge: graph.edges[e1, e2][&#39;dp_nominal&#39;] = 0.05</span>
+<span class="c1"># Graph edge: graph.edges[e1, e2]['dp_nominal'] = 0.05</span>
 
 <span class="c1"># Result: dp_nominal = 0.05  ← Graph wins</span>
 </pre></div>
@@ -471,21 +471,21 @@ parameters only)</p>
 <section id="resolution-process">
 <h3>Resolution Process<a class="headerlink" href="#resolution-process" title="Permalink to this heading"></a></h3>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">resolve_parameter_value</span><span class="p">(</span><span class="n">excel_value</span><span class="p">,</span> <span class="n">component_data</span><span class="p">,</span> <span class="n">param_name</span><span class="p">,</span> <span class="n">component_id</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Resolve Excel value to actual parameter value.</span>
 
 <span class="sd">    Cases:</span>
 <span class="sd">    1. Direct value (number/string): Use as-is</span>
 <span class="sd">    2. @reference: Look up in component_data</span>
 <span class="sd">    3. Missing attribute: Raise ValueError</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">excel_value</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
         <span class="k">return</span> <span class="n">excel_value</span>  <span class="c1"># Direct value</span>
 
-    <span class="k">if</span> <span class="n">excel_value</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">&#39;@&#39;</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">excel_value</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">'@'</span><span class="p">):</span>
         <span class="n">attr_name</span> <span class="o">=</span> <span class="n">excel_value</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span>  <span class="c1"># Remove @</span>
         <span class="k">if</span> <span class="n">attr_name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">component_data</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Attribute &#39;</span><span class="si">{</span><span class="n">attr_name</span><span class="si">}</span><span class="s2">&#39; not found in </span><span class="si">{</span><span class="n">component_id</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Attribute '</span><span class="si">{</span><span class="n">attr_name</span><span class="si">}</span><span class="s2">' not found in </span><span class="si">{</span><span class="n">component_id</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">component_data</span><span class="p">[</span><span class="n">attr_name</span><span class="p">]</span>
 
     <span class="k">return</span> <span class="n">excel_value</span>  <span class="c1"># String value</span>
@@ -506,12 +506,12 @@ rather than scalar values.</p>
 <h3>Declaration<a class="headerlink" href="#declaration" title="Permalink to this heading"></a></h3>
 <p>Templates declare connectors via <code class="docutils literal notranslate"><span class="pre">get_connector_names()</span></code>:</p>
 <div class="highlight-mako notranslate"><div class="highlight"><pre><span></span><span class="c1">## demand/HeatPumpCarnot.mako</span>
-<span class="cp">&lt;%</span><span class="nb">def</span> <span class="na">name=</span><span class="s">&quot;get_connector_names()&quot;</span><span class="cp">&gt;</span>
+<span class="cp">&lt;%</span><span class="nb">def</span> <span class="na">name=</span><span class="s">"get_connector_names()"</span><span class="cp">&gt;</span>
 <span class="x">   Q_flow_input</span>
 <span class="cp">&lt;/%</span><span class="nb">def</span><span class="cp">&gt;</span>
 
 <span class="c1">## Template usage:</span>
-<span class="x">Modelica.Blocks.Interfaces.RealInput </span><span class="cp">${</span><span class="nb">str</span><span class="p">(</span><span class="n">name</span> <span class="o">+</span> <span class="s1">&#39;Q_flow_input&#39;</span><span class="p">)</span><span class="cp">}</span>
+<span class="x">Modelica.Blocks.Interfaces.RealInput </span><span class="cp">${</span><span class="nb">str</span><span class="p">(</span><span class="n">name</span> <span class="o">+</span> <span class="s1">'Q_flow_input'</span><span class="p">)</span><span class="cp">}</span>
 </pre></div>
 </div>
 </section>
@@ -550,16 +550,16 @@ time-series format - Saves as CSV resource file - Links in Modelica code</p>
 <section id="time-series-conversion">
 <h3>Time-Series Conversion<a class="headerlink" href="#time-series-conversion" title="Permalink to this heading"></a></h3>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">_process_component_connectors</span><span class="p">(</span><span class="n">component_data</span><span class="p">,</span> <span class="n">connector_params</span><span class="p">,</span> <span class="n">time_array</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Convert connector data to time-series format.</span>
 
 <span class="sd">    Input: connector_data = [v1, v2, ..., vn]  (Python list)</span>
 <span class="sd">    Output: [[t1, v1], [t2, v2], ..., [tn, vn]]  (time-series)</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">for</span> <span class="n">connector_name</span> <span class="ow">in</span> <span class="n">connector_params</span><span class="p">:</span>
-        <span class="n">attr_name</span> <span class="o">=</span> <span class="n">excel_params</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">connector_name</span><span class="p">)</span>  <span class="c1"># e.g., &quot;@input_heat&quot;</span>
+        <span class="n">attr_name</span> <span class="o">=</span> <span class="n">excel_params</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">connector_name</span><span class="p">)</span>  <span class="c1"># e.g., "@input_heat"</span>
 
-        <span class="k">if</span> <span class="n">attr_name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">&#39;@&#39;</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">attr_name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">'@'</span><span class="p">):</span>
             <span class="n">data</span> <span class="o">=</span> <span class="n">component_data</span><span class="p">[</span><span class="n">attr_name</span><span class="p">[</span><span class="mi">1</span><span class="p">:]]</span>  <span class="c1"># Get list from graph</span>
 
             <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>
@@ -632,7 +632,7 @@ template logic)</p></li>
 <span class="n">Processing</span> <span class="mi">3</span> <span class="n">demand</span> <span class="n">node</span><span class="p">(</span><span class="n">s</span><span class="p">)</span><span class="o">...</span>
   <span class="n">Parameters</span><span class="p">:</span> <span class="mi">12</span> <span class="kn">from</span><span class="w"> </span><span class="nn">graph</span><span class="p">,</span> <span class="mi">18</span> <span class="kn">from</span><span class="w"> </span><span class="nn">Excel</span>
   <span class="n">Connectors</span><span class="p">:</span> <span class="mi">3</span> <span class="n">found</span>
-  <span class="n">Missing</span> <span class="n">MAIN</span><span class="p">:</span> <span class="n">Q_flow_nominal</span> <span class="k">for</span> <span class="n">node</span> <span class="s1">&#39;bldg3&#39;</span>
+  <span class="n">Missing</span> <span class="n">MAIN</span><span class="p">:</span> <span class="n">Q_flow_nominal</span> <span class="k">for</span> <span class="n">node</span> <span class="s1">'bldg3'</span>
     <span class="n">ERROR</span><span class="p">:</span> <span class="n">Required</span> <span class="n">parameters</span> <span class="n">missing</span>
 </pre></div>
 </div>
@@ -646,13 +646,13 @@ template logic)</p></li>
 <p>The <code class="docutils literal notranslate"><span class="pre">UESTemplates</span></code> class renders Mako templates with component data:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">UESTemplates</span><span class="p">:</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">render</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">node_data</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Render template with component-specific data.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            node_data: Dictionary with all component attributes</span>
 <span class="sd">            **kwargs: Additional template variables (i, number_of_instances, etc.)</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># Mako templates have access to:</span>
         <span class="c1"># - All node_data keys as variables (e.g., ${dp_nominal})</span>
         <span class="c1"># - Additional kwargs (e.g., ${i} for instance index)</span>
@@ -689,7 +689,7 @@ definitions 2. <strong>Component declarations</strong>: Pipes, supplies, demands
 Temperature boundary condition</p>
 <p><strong>Component rendering flow:</strong></p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># For each demand node:</span>
-<span class="n">demand_template</span> <span class="o">=</span> <span class="n">UESTemplates</span><span class="p">(</span><span class="n">model_name</span><span class="o">=</span><span class="s2">&quot;HeatPumpCarnot&quot;</span><span class="p">,</span> <span class="n">model_type</span><span class="o">=</span><span class="s2">&quot;Demand&quot;</span><span class="p">)</span>
+<span class="n">demand_template</span> <span class="o">=</span> <span class="n">UESTemplates</span><span class="p">(</span><span class="n">model_name</span><span class="o">=</span><span class="s2">"HeatPumpCarnot"</span><span class="p">,</span> <span class="n">model_type</span><span class="o">=</span><span class="s2">"Demand"</span><span class="p">)</span>
 <span class="n">mo_code</span> <span class="o">=</span> <span class="n">demand_template</span><span class="o">.</span><span class="n">render</span><span class="p">(</span>
     <span class="n">node_data</span><span class="o">=</span><span class="n">graph</span><span class="o">.</span><span class="n">nodes</span><span class="p">[</span><span class="n">node</span><span class="p">],</span>  <span class="c1"># Contains all parameters + connectors</span>
     <span class="n">i</span><span class="o">=</span><span class="n">index</span><span class="p">,</span>                        <span class="c1"># Instance number</span>
@@ -816,16 +816,16 @@ logic
 </div>
 </li>
 <li><p><strong>Check template parsing</strong></p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">main</span><span class="p">,</span> <span class="n">aux</span><span class="p">,</span> <span class="n">conn</span> <span class="o">=</span> <span class="n">parse_template_parameters</span><span class="p">(</span><span class="s1">&#39;Demand&#39;</span><span class="p">,</span> <span class="s1">&#39;HeatPumpCarnot&#39;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;MAIN: </span><span class="si">{</span><span class="n">main</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;AUX: </span><span class="si">{</span><span class="n">aux</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;CONN: </span><span class="si">{</span><span class="n">conn</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">main</span><span class="p">,</span> <span class="n">aux</span><span class="p">,</span> <span class="n">conn</span> <span class="o">=</span> <span class="n">parse_template_parameters</span><span class="p">(</span><span class="s1">'Demand'</span><span class="p">,</span> <span class="s1">'HeatPumpCarnot'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"MAIN: </span><span class="si">{</span><span class="n">main</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"AUX: </span><span class="si">{</span><span class="n">aux</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"CONN: </span><span class="si">{</span><span class="n">conn</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
 </div>
 </li>
 <li><p><strong>Validate Excel structure</strong></p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_excel</span><span class="p">(</span><span class="s1">&#39;config.xlsx&#39;</span><span class="p">,</span> <span class="n">sheet_name</span><span class="o">=</span><span class="s1">&#39;Demands&#39;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="p">[[</span><span class="s1">&#39;Parameter&#39;</span><span class="p">,</span> <span class="s1">&#39;Value&#39;</span><span class="p">]]</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">20</span><span class="p">))</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_excel</span><span class="p">(</span><span class="s1">'config.xlsx'</span><span class="p">,</span> <span class="n">sheet_name</span><span class="o">=</span><span class="s1">'Demands'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="p">[[</span><span class="s1">'Parameter'</span><span class="p">,</span> <span class="s1">'Value'</span><span class="p">]]</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">20</span><span class="p">))</span>
 </pre></div>
 </div>
 </li>

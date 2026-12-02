@@ -122,25 +122,25 @@
 
 <span class="c1"># 1. Load your network</span>
 <span class="n">graph</span> <span class="o">=</span> <span class="n">ug</span><span class="o">.</span><span class="n">UESGraph</span><span class="p">()</span>
-<span class="n">graph</span><span class="o">.</span><span class="n">from_json</span><span class="p">(</span><span class="s2">&quot;network.json&quot;</span><span class="p">,</span> <span class="n">network_type</span><span class="o">=</span><span class="s2">&quot;heating&quot;</span><span class="p">)</span>
+<span class="n">graph</span><span class="o">.</span><span class="n">from_json</span><span class="p">(</span><span class="s2">"network.json"</span><span class="p">,</span> <span class="n">network_type</span><span class="o">=</span><span class="s2">"heating"</span><span class="p">)</span>
 
 <span class="c1"># 2. Set demand data and temperature differences</span>
 <span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="n">graph</span><span class="o">.</span><span class="n">nodelist_building</span><span class="p">:</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="n">graph</span><span class="o">.</span><span class="n">nodes</span><span class="p">[</span><span class="n">node</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;is_supply_heating&quot;</span><span class="p">,</span> <span class="kc">False</span><span class="p">):</span>
-        <span class="n">graph</span><span class="o">.</span><span class="n">nodes</span><span class="p">[</span><span class="n">node</span><span class="p">][</span><span class="s2">&quot;input_heat&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="mi">15000</span>  <span class="c1"># W (example: 15 kW peak load)</span>
-        <span class="n">graph</span><span class="o">.</span><span class="n">nodes</span><span class="p">[</span><span class="n">node</span><span class="p">][</span><span class="s2">&quot;dT_Network&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="mf">30.0</span>   <span class="c1"># K</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">graph</span><span class="o">.</span><span class="n">nodes</span><span class="p">[</span><span class="n">node</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"is_supply_heating"</span><span class="p">,</span> <span class="kc">False</span><span class="p">):</span>
+        <span class="n">graph</span><span class="o">.</span><span class="n">nodes</span><span class="p">[</span><span class="n">node</span><span class="p">][</span><span class="s2">"input_heat"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">15000</span>  <span class="c1"># W (example: 15 kW peak load)</span>
+        <span class="n">graph</span><span class="o">.</span><span class="n">nodes</span><span class="p">[</span><span class="n">node</span><span class="p">][</span><span class="s2">"dT_Network"</span><span class="p">]</span> <span class="o">=</span> <span class="mf">30.0</span>   <span class="c1"># K</span>
 
 <span class="c1"># 3. Size the network</span>
 <span class="n">sized_graph</span> <span class="o">=</span> <span class="n">sysm_ut</span><span class="o">.</span><span class="n">size_hydronic_network</span><span class="p">(</span>
     <span class="n">graph</span><span class="o">=</span><span class="n">graph</span><span class="p">,</span>
-    <span class="n">catalog</span><span class="o">=</span><span class="s2">&quot;isoplus&quot;</span><span class="p">,</span>
-    <span class="n">load_scenario</span><span class="o">=</span><span class="s2">&quot;peak_load&quot;</span>
+    <span class="n">catalog</span><span class="o">=</span><span class="s2">"isoplus"</span><span class="p">,</span>
+    <span class="n">load_scenario</span><span class="o">=</span><span class="s2">"peak_load"</span>
 <span class="p">)</span>
 
 <span class="c1"># 4. Analyze results</span>
 <span class="k">for</span> <span class="n">edge</span> <span class="ow">in</span> <span class="n">sized_graph</span><span class="o">.</span><span class="n">edges</span><span class="p">:</span>
     <span class="n">data</span> <span class="o">=</span> <span class="n">sized_graph</span><span class="o">.</span><span class="n">edges</span><span class="p">[</span><span class="n">edge</span><span class="p">]</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Pipe </span><span class="si">{</span><span class="n">edge</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">data</span><span class="p">[</span><span class="s1">&#39;DN&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">data</span><span class="p">[</span><span class="s1">&#39;m_flow_peak_load&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> kg/s&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Pipe </span><span class="si">{</span><span class="n">edge</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">data</span><span class="p">[</span><span class="s1">'DN'</span><span class="p">]</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">data</span><span class="p">[</span><span class="s1">'m_flow_peak_load'</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> kg/s"</span><span class="p">)</span>
 </pre></div>
 </div>
 <div class="admonition note">
@@ -201,10 +201,10 @@
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Calculate mass flows based on demand</span>
 <span class="n">graph</span> <span class="o">=</span> <span class="n">sysm_ut</span><span class="o">.</span><span class="n">estimate_m_flow_demand_based</span><span class="p">(</span>
     <span class="n">graph</span><span class="o">=</span><span class="n">graph</span><span class="p">,</span>
-    <span class="n">network_type</span><span class="o">=</span><span class="s2">&quot;heating&quot;</span><span class="p">,</span>
-    <span class="n">demand_attribute</span><span class="o">=</span><span class="s2">&quot;input_heat&quot;</span><span class="p">,</span>
-    <span class="n">load_scenario</span><span class="o">=</span><span class="s2">&quot;peak_load&quot;</span><span class="p">,</span>  <span class="c1"># or &quot;average_load&quot;</span>
-    <span class="n">dT_attribute</span><span class="o">=</span><span class="s2">&quot;dT_Network&quot;</span>
+    <span class="n">network_type</span><span class="o">=</span><span class="s2">"heating"</span><span class="p">,</span>
+    <span class="n">demand_attribute</span><span class="o">=</span><span class="s2">"input_heat"</span><span class="p">,</span>
+    <span class="n">load_scenario</span><span class="o">=</span><span class="s2">"peak_load"</span><span class="p">,</span>  <span class="c1"># or "average_load"</span>
+    <span class="n">dT_attribute</span><span class="o">=</span><span class="s2">"dT_Network"</span>
 <span class="p">)</span>
 </pre></div>
 </div>
@@ -220,10 +220,10 @@
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Full workflow: mass flows + pipe diameters</span>
 <span class="n">graph</span> <span class="o">=</span> <span class="n">sysm_ut</span><span class="o">.</span><span class="n">size_hydronic_network</span><span class="p">(</span>
     <span class="n">graph</span><span class="o">=</span><span class="n">graph</span><span class="p">,</span>
-    <span class="n">catalog</span><span class="o">=</span><span class="s2">&quot;isoplus&quot;</span><span class="p">,</span>
-    <span class="n">dT_attribute</span><span class="o">=</span><span class="s2">&quot;dT_Network&quot;</span><span class="p">,</span>
-    <span class="n">network_type</span><span class="o">=</span><span class="s2">&quot;heating&quot;</span><span class="p">,</span>
-    <span class="n">load_scenario</span><span class="o">=</span><span class="s2">&quot;peak_load&quot;</span>
+    <span class="n">catalog</span><span class="o">=</span><span class="s2">"isoplus"</span><span class="p">,</span>
+    <span class="n">dT_attribute</span><span class="o">=</span><span class="s2">"dT_Network"</span><span class="p">,</span>
+    <span class="n">network_type</span><span class="o">=</span><span class="s2">"heating"</span><span class="p">,</span>
+    <span class="n">load_scenario</span><span class="o">=</span><span class="s2">"peak_load"</span>
 <span class="p">)</span>
 </pre></div>
 </div>

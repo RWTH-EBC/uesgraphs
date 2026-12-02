@@ -92,8 +92,8 @@
            <div itemprop="articleBody">
              
   <h1>Source code for uesgraphs.examples.e7_plot_uesgraphs_example</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;Creating advanced plots of uesgraphs. Its worth to take a look at the different </span>
-<span class="sd">    outputs and how they&#39;re generated. The plots are saved in the workspace folder.&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""Creating advanced plots of uesgraphs. Its worth to take a look at the different </span>
+<span class="sd">    outputs and how they're generated. The plots are saved in the workspace folder."""</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
@@ -112,8 +112,8 @@
 
 
 <div class="viewcode-block" id="plot_example_networks"><a class="viewcode-back" href="../../../code/uesgraphs.examples.html#uesgraphs.examples.e7_plot_uesgraphs_example.plot_example_networks">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">plot_example_networks</span><span class="p">():</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Plots example networks to demo uesgraphs</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Plots example networks to demo uesgraphs</span>
+<span class="sd">    """</span>
 
     <span class="c1"># The function of example e2 is used to generate an example district.</span>
 
@@ -125,8 +125,8 @@
 
     <span class="c1"># Workspace directory is set using the make_workspace function.</span>
 
-   <span class="c1"># workspace = ut.make_workspace(&quot;demo&quot;)</span>
-    <span class="n">workspace</span> <span class="o">=</span> <span class="n">e1</span><span class="o">.</span><span class="n">workspace_example</span><span class="p">(</span><span class="s2">&quot;e7&quot;</span><span class="p">)</span>
+   <span class="c1"># workspace = ut.make_workspace("demo")</span>
+    <span class="n">workspace</span> <span class="o">=</span> <span class="n">e1</span><span class="o">.</span><span class="n">workspace_example</span><span class="p">(</span><span class="s2">"e7"</span><span class="p">)</span>
     <span class="c1"># The scaling_factor for the following plots is set.</span>
 
     <span class="n">scaling_factor</span> <span class="o">=</span> <span class="mi">10</span>
@@ -138,7 +138,7 @@
     <span class="c1"># function 15 parameters are available. Below the hole network layout is</span>
     <span class="c1"># plotted.</span>
 
-    <span class="n">save_as</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">workspace</span><span class="p">,</span> <span class="s2">&quot;e7_01_district.png&quot;</span><span class="p">)</span>
+    <span class="n">save_as</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">workspace</span><span class="p">,</span> <span class="s2">"e7_01_district.png"</span><span class="p">)</span>
     <span class="n">vis</span> <span class="o">=</span> <span class="n">ug</span><span class="o">.</span><span class="n">Visuals</span><span class="p">(</span><span class="n">example_district</span><span class="p">)</span>
     <span class="n">vis</span><span class="o">.</span><span class="n">show_network</span><span class="p">(</span><span class="n">save_as</span><span class="o">=</span><span class="n">save_as</span><span class="p">,</span> <span class="n">show_plot</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">scaling_factor</span><span class="o">=</span><span class="n">scaling_factor</span><span class="p">)</span>
 
@@ -149,8 +149,8 @@
     <span class="c1"># The heating sub network is plotted using the show_network function. In this</span>
     <span class="c1"># function 15 parameters are available.</span>
 
-    <span class="n">save_as</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">workspace</span><span class="p">,</span> <span class="s2">&quot;e7_02_heating_1.png&quot;</span><span class="p">)</span>
-    <span class="n">heating_network</span> <span class="o">=</span> <span class="n">example_district</span><span class="o">.</span><span class="n">create_subgraphs</span><span class="p">(</span><span class="s2">&quot;heating&quot;</span><span class="p">)[</span><span class="s2">&quot;default&quot;</span><span class="p">]</span>
+    <span class="n">save_as</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">workspace</span><span class="p">,</span> <span class="s2">"e7_02_heating_1.png"</span><span class="p">)</span>
+    <span class="n">heating_network</span> <span class="o">=</span> <span class="n">example_district</span><span class="o">.</span><span class="n">create_subgraphs</span><span class="p">(</span><span class="s2">"heating"</span><span class="p">)[</span><span class="s2">"default"</span><span class="p">]</span>
     <span class="n">vis_heating</span> <span class="o">=</span> <span class="n">ug</span><span class="o">.</span><span class="n">Visuals</span><span class="p">(</span><span class="n">heating_network</span><span class="p">)</span>
     <span class="n">vis_heating</span><span class="o">.</span><span class="n">show_network</span><span class="p">(</span>
         <span class="n">save_as</span><span class="o">=</span><span class="n">save_as</span><span class="p">,</span> <span class="n">show_plot</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">scaling_factor</span><span class="o">=</span><span class="n">scaling_factor</span>
@@ -163,8 +163,8 @@
     <span class="c1"># The cooling sub network is plotted using the show_network function. In</span>
     <span class="c1"># this function 15 parameter are available.</span>
 
-    <span class="n">save_as</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">workspace</span><span class="p">,</span> <span class="s2">&quot;e7_03_cooling_1.png&quot;</span><span class="p">)</span>
-    <span class="n">cooling_network</span> <span class="o">=</span> <span class="n">example_district</span><span class="o">.</span><span class="n">create_subgraphs</span><span class="p">(</span><span class="s2">&quot;cooling&quot;</span><span class="p">)[</span><span class="s2">&quot;default&quot;</span><span class="p">]</span>
+    <span class="n">save_as</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">workspace</span><span class="p">,</span> <span class="s2">"e7_03_cooling_1.png"</span><span class="p">)</span>
+    <span class="n">cooling_network</span> <span class="o">=</span> <span class="n">example_district</span><span class="o">.</span><span class="n">create_subgraphs</span><span class="p">(</span><span class="s2">"cooling"</span><span class="p">)[</span><span class="s2">"default"</span><span class="p">]</span>
     <span class="n">vis_cooling</span> <span class="o">=</span> <span class="n">ug</span><span class="o">.</span><span class="n">Visuals</span><span class="p">(</span><span class="n">cooling_network</span><span class="p">)</span>
     <span class="n">vis_cooling</span><span class="o">.</span><span class="n">show_network</span><span class="p">(</span>
         <span class="n">save_as</span><span class="o">=</span><span class="n">save_as</span><span class="p">,</span> <span class="n">show_plot</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">scaling_factor</span><span class="o">=</span><span class="n">scaling_factor</span>
@@ -173,8 +173,8 @@
     <span class="c1"># Plot heating 2 network</span>
     <span class="c1"># A second heating sub network is created and plotted.</span>
 
-    <span class="n">save_as</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">workspace</span><span class="p">,</span> <span class="s2">&quot;e7_04_heating_2.png&quot;</span><span class="p">)</span>
-    <span class="n">heating_network_2</span> <span class="o">=</span> <span class="n">example_district</span><span class="o">.</span><span class="n">create_subgraphs</span><span class="p">(</span><span class="s2">&quot;heating&quot;</span><span class="p">)[</span><span class="s2">&quot;heating_2&quot;</span><span class="p">]</span>
+    <span class="n">save_as</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">workspace</span><span class="p">,</span> <span class="s2">"e7_04_heating_2.png"</span><span class="p">)</span>
+    <span class="n">heating_network_2</span> <span class="o">=</span> <span class="n">example_district</span><span class="o">.</span><span class="n">create_subgraphs</span><span class="p">(</span><span class="s2">"heating"</span><span class="p">)[</span><span class="s2">"heating_2"</span><span class="p">]</span>
     <span class="n">vis_heating_2</span> <span class="o">=</span> <span class="n">ug</span><span class="o">.</span><span class="n">Visuals</span><span class="p">(</span><span class="n">heating_network_2</span><span class="p">)</span>
     <span class="n">vis_heating_2</span><span class="o">.</span><span class="n">show_network</span><span class="p">(</span>
         <span class="n">save_as</span><span class="o">=</span><span class="n">save_as</span><span class="p">,</span> <span class="n">show_plot</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">scaling_factor</span><span class="o">=</span><span class="n">scaling_factor</span>
@@ -183,8 +183,8 @@
     <span class="c1"># Plot cooling 2 network</span>
     <span class="c1"># A second cooling sub network is created and plotted.</span>
 
-    <span class="n">save_as</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">workspace</span><span class="p">,</span> <span class="s2">&quot;e7_05_cooling_2.png&quot;</span><span class="p">)</span>
-    <span class="n">cooling_network_2</span> <span class="o">=</span> <span class="n">example_district</span><span class="o">.</span><span class="n">create_subgraphs</span><span class="p">(</span><span class="s2">&quot;cooling&quot;</span><span class="p">)[</span><span class="s2">&quot;cooling_2&quot;</span><span class="p">]</span>
+    <span class="n">save_as</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">workspace</span><span class="p">,</span> <span class="s2">"e7_05_cooling_2.png"</span><span class="p">)</span>
+    <span class="n">cooling_network_2</span> <span class="o">=</span> <span class="n">example_district</span><span class="o">.</span><span class="n">create_subgraphs</span><span class="p">(</span><span class="s2">"cooling"</span><span class="p">)[</span><span class="s2">"cooling_2"</span><span class="p">]</span>
     <span class="n">vis_cooling_2</span> <span class="o">=</span> <span class="n">ug</span><span class="o">.</span><span class="n">Visuals</span><span class="p">(</span><span class="n">cooling_network_2</span><span class="p">)</span>
     <span class="n">vis_cooling_2</span><span class="o">.</span><span class="n">show_network</span><span class="p">(</span>
         <span class="n">save_as</span><span class="o">=</span><span class="n">save_as</span><span class="p">,</span> <span class="n">show_plot</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">scaling_factor</span><span class="o">=</span><span class="n">scaling_factor</span>
@@ -194,8 +194,8 @@
     <span class="c1"># An electricity sub network is created using the create_subgraphs function.</span>
     <span class="c1"># Afterwards it is plotted using the show_network function.</span>
 
-    <span class="n">save_as</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">workspace</span><span class="p">,</span> <span class="s2">&quot;e7_06_electricity.png&quot;</span><span class="p">)</span>
-    <span class="n">electricity_network</span> <span class="o">=</span> <span class="n">example_district</span><span class="o">.</span><span class="n">create_subgraphs</span><span class="p">(</span><span class="s2">&quot;electricity&quot;</span><span class="p">)[</span><span class="s2">&quot;default&quot;</span><span class="p">]</span>
+    <span class="n">save_as</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">workspace</span><span class="p">,</span> <span class="s2">"e7_06_electricity.png"</span><span class="p">)</span>
+    <span class="n">electricity_network</span> <span class="o">=</span> <span class="n">example_district</span><span class="o">.</span><span class="n">create_subgraphs</span><span class="p">(</span><span class="s2">"electricity"</span><span class="p">)[</span><span class="s2">"default"</span><span class="p">]</span>
     <span class="n">vis_electricity</span> <span class="o">=</span> <span class="n">ug</span><span class="o">.</span><span class="n">Visuals</span><span class="p">(</span><span class="n">electricity_network</span><span class="p">)</span>
     <span class="n">vis_electricity</span><span class="o">.</span><span class="n">show_network</span><span class="p">(</span>
         <span class="n">save_as</span><span class="o">=</span><span class="n">save_as</span><span class="p">,</span> <span class="n">show_plot</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">scaling_factor</span><span class="o">=</span><span class="n">scaling_factor</span>
@@ -205,19 +205,19 @@
     <span class="c1"># A gas sub network is created using the create_subgraphs function.</span>
     <span class="c1"># Afterwards it is plotted using the show_network function.</span>
 
-    <span class="n">save_as</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">workspace</span><span class="p">,</span> <span class="s2">&quot;e7_07_gas.png&quot;</span><span class="p">)</span>
-    <span class="n">gas_network</span> <span class="o">=</span> <span class="n">example_district</span><span class="o">.</span><span class="n">create_subgraphs</span><span class="p">(</span><span class="s2">&quot;gas&quot;</span><span class="p">)[</span><span class="s2">&quot;default&quot;</span><span class="p">]</span>
+    <span class="n">save_as</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">workspace</span><span class="p">,</span> <span class="s2">"e7_07_gas.png"</span><span class="p">)</span>
+    <span class="n">gas_network</span> <span class="o">=</span> <span class="n">example_district</span><span class="o">.</span><span class="n">create_subgraphs</span><span class="p">(</span><span class="s2">"gas"</span><span class="p">)[</span><span class="s2">"default"</span><span class="p">]</span>
     <span class="n">vis_gas</span> <span class="o">=</span> <span class="n">ug</span><span class="o">.</span><span class="n">Visuals</span><span class="p">(</span><span class="n">gas_network</span><span class="p">)</span>
     <span class="n">vis_gas</span><span class="o">.</span><span class="n">show_network</span><span class="p">(</span>
         <span class="n">save_as</span><span class="o">=</span><span class="n">save_as</span><span class="p">,</span> <span class="n">show_plot</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">scaling_factor</span><span class="o">=</span><span class="n">scaling_factor</span>
     <span class="p">)</span>
 
     <span class="c1"># Plot other networks</span>
-    <span class="c1"># A sub network called &#39;other&#39; is created using the create_subgraphs</span>
+    <span class="c1"># A sub network called 'other' is created using the create_subgraphs</span>
     <span class="c1"># function. Afterwards it is plotted using the show_network function.</span>
 
-    <span class="n">save_as</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">workspace</span><span class="p">,</span> <span class="s2">&quot;e7_08_others.png&quot;</span><span class="p">)</span>
-    <span class="n">others_network</span> <span class="o">=</span> <span class="n">example_district</span><span class="o">.</span><span class="n">create_subgraphs</span><span class="p">(</span><span class="s2">&quot;others&quot;</span><span class="p">)[</span><span class="s2">&quot;default&quot;</span><span class="p">]</span>
+    <span class="n">save_as</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">workspace</span><span class="p">,</span> <span class="s2">"e7_08_others.png"</span><span class="p">)</span>
+    <span class="n">others_network</span> <span class="o">=</span> <span class="n">example_district</span><span class="o">.</span><span class="n">create_subgraphs</span><span class="p">(</span><span class="s2">"others"</span><span class="p">)[</span><span class="s2">"default"</span><span class="p">]</span>
     <span class="n">vis_others</span> <span class="o">=</span> <span class="n">ug</span><span class="o">.</span><span class="n">Visuals</span><span class="p">(</span><span class="n">others_network</span><span class="p">)</span>
     <span class="n">vis_others</span><span class="o">.</span><span class="n">show_network</span><span class="p">(</span>
         <span class="n">save_as</span><span class="o">=</span><span class="n">save_as</span><span class="p">,</span> <span class="n">show_plot</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">scaling_factor</span><span class="o">=</span><span class="n">scaling_factor</span>
@@ -228,12 +228,12 @@
     <span class="c1"># used. Six parameters can be adjusted in this function. For generating</span>
     <span class="c1"># a 3D view without the explosion into different layers the networks</span>
     <span class="c1"># parameter is an empty list. In case of network explosion the networks</span>
-    <span class="c1"># parameter is set [&#39;all&#39;]. Instead of [&#39;all&#39;], the networks list can</span>
+    <span class="c1"># parameter is set ['all']. Instead of ['all'], the networks list can</span>
     <span class="c1"># specify which networks should be plotted. Accepted items are</span>
-    <span class="c1"># {&#39;heating&#39;, &#39;cooling&#39;, &#39;electricity&#39;, &#39;gas&#39;, &#39;others&#39;}. If the networks</span>
-    <span class="c1"># list is not specified it is set to [&#39;all&#39;].</span>
+    <span class="c1"># {'heating', 'cooling', 'electricity', 'gas', 'others'}. If the networks</span>
+    <span class="c1"># list is not specified it is set to ['all'].</span>
 
-    <span class="n">save_as</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">workspace</span><span class="p">,</span> <span class="s2">&quot;e7_09_network_3d.png&quot;</span><span class="p">)</span>
+    <span class="n">save_as</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">workspace</span><span class="p">,</span> <span class="s2">"e7_09_network_3d.png"</span><span class="p">)</span>
     <span class="n">vis</span> <span class="o">=</span> <span class="n">ug</span><span class="o">.</span><span class="n">Visuals</span><span class="p">(</span><span class="n">example_district</span><span class="p">)</span>
     <span class="n">vis</span><span class="o">.</span><span class="n">network_explosion</span><span class="p">(</span>
         <span class="n">save_as</span><span class="o">=</span><span class="n">save_as</span><span class="p">,</span>
@@ -247,13 +247,13 @@
     <span class="c1"># To generate a 3D view with network explosion the function</span>
     <span class="c1"># network_explosion is used. Six parameters can be adjusted in this</span>
     <span class="c1"># function. For generating a 3D view with the explosion into different</span>
-    <span class="c1"># layers the networks parameter is set [&#39;all&#39;]. Instead of [&#39;all&#39;], the</span>
+    <span class="c1"># layers the networks parameter is set ['all']. Instead of ['all'], the</span>
     <span class="c1"># networks list can specify which networks should be plotted. Accepted</span>
-    <span class="c1"># items are {&#39;heating&#39;, &#39;cooling&#39;, &#39;electricity&#39;, &#39;gas&#39;, &#39;others&#39;}. If the</span>
-    <span class="c1"># networks list is not specified it is set to [&#39;all&#39;]. Below the networks</span>
-    <span class="c1"># parameter is left out thus it is set to [&#39;all&#39;].</span>
+    <span class="c1"># items are {'heating', 'cooling', 'electricity', 'gas', 'others'}. If the</span>
+    <span class="c1"># networks list is not specified it is set to ['all']. Below the networks</span>
+    <span class="c1"># parameter is left out thus it is set to ['all'].</span>
 
-    <span class="n">save_as</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">workspace</span><span class="p">,</span> <span class="s2">&quot;e7_10_network_explosion.png&quot;</span><span class="p">)</span>
+    <span class="n">save_as</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">workspace</span><span class="p">,</span> <span class="s2">"e7_10_network_explosion.png"</span><span class="p">)</span>
     <span class="n">vis</span> <span class="o">=</span> <span class="n">ug</span><span class="o">.</span><span class="n">Visuals</span><span class="p">(</span><span class="n">example_district</span><span class="p">)</span>
     <span class="n">vis</span><span class="o">.</span><span class="n">network_explosion</span><span class="p">(</span>
         <span class="n">save_as</span><span class="o">=</span><span class="n">save_as</span><span class="p">,</span>
@@ -267,7 +267,7 @@
     <span class="c1"># (hours...). In these cases, the show_network function can be adjusted</span>
     <span class="c1"># by `simple=True`. This gives faster results.</span>
 
-    <span class="n">save_as</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">workspace</span><span class="p">,</span> <span class="s2">&quot;e7_11_simple.png&quot;</span><span class="p">)</span>
+    <span class="n">save_as</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">workspace</span><span class="p">,</span> <span class="s2">"e7_11_simple.png"</span><span class="p">)</span>
     <span class="n">scaling_factor</span> <span class="o">=</span> <span class="mi">50</span>
     <span class="n">vis</span> <span class="o">=</span> <span class="n">ug</span><span class="o">.</span><span class="n">Visuals</span><span class="p">(</span><span class="n">example_district</span><span class="p">)</span>
     <span class="n">fig</span> <span class="o">=</span> <span class="n">vis</span><span class="o">.</span><span class="n">show_network</span><span class="p">(</span>
@@ -277,14 +277,14 @@
     <span class="c1"># Plot diameters for two edges</span>
     <span class="c1"># To show the relative diameter of the pipe set show_diameters = True.</span>
 
-    <span class="n">save_as</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">workspace</span><span class="p">,</span> <span class="s2">&quot;e7_12_diameters.png&quot;</span><span class="p">)</span>
+    <span class="n">save_as</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">workspace</span><span class="p">,</span> <span class="s2">"e7_12_diameters.png"</span><span class="p">)</span>
     <span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="mi">12345</span><span class="p">)</span>
 
     <span class="c1"># Create a subgraph containing just the heating network.</span>
 
     <span class="n">heating_network_1</span> <span class="o">=</span> <span class="n">example_district</span><span class="o">.</span><span class="n">create_subgraphs</span><span class="p">(</span>
-        <span class="n">network_type</span><span class="o">=</span><span class="s2">&quot;heating&quot;</span><span class="p">,</span> <span class="n">all_buildings</span><span class="o">=</span><span class="kc">False</span>
-    <span class="p">)[</span><span class="s2">&quot;default&quot;</span><span class="p">]</span>
+        <span class="n">network_type</span><span class="o">=</span><span class="s2">"heating"</span><span class="p">,</span> <span class="n">all_buildings</span><span class="o">=</span><span class="kc">False</span>
+    <span class="p">)[</span><span class="s2">"default"</span><span class="p">]</span>
 
     <span class="c1"># Create a list with edges of the network and sorts the entries in</span>
     <span class="c1"># ascending order.</span>
@@ -299,8 +299,8 @@
 
     <span class="k">for</span> <span class="n">edge</span> <span class="ow">in</span> <span class="n">edgelist_sorted</span><span class="p">:</span>
         <span class="n">diameter</span> <span class="o">=</span> <span class="n">random</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="mf">0.05</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;diameter&quot;</span><span class="p">,</span> <span class="n">diameter</span><span class="p">)</span>
-        <span class="n">heating_network_1</span><span class="o">.</span><span class="n">edges</span><span class="p">[</span><span class="n">edge</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">edge</span><span class="p">[</span><span class="mi">1</span><span class="p">]][</span><span class="s2">&quot;diameter&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">diameter</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"diameter"</span><span class="p">,</span> <span class="n">diameter</span><span class="p">)</span>
+        <span class="n">heating_network_1</span><span class="o">.</span><span class="n">edges</span><span class="p">[</span><span class="n">edge</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">edge</span><span class="p">[</span><span class="mi">1</span><span class="p">]][</span><span class="s2">"diameter"</span><span class="p">]</span> <span class="o">=</span> <span class="n">diameter</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">heating_network_1</span><span class="o">.</span><span class="n">edges</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
 
     <span class="c1"># The network is plotted using the show_diameters parameter.</span>
@@ -319,14 +319,14 @@
     <span class="c1"># using show_diameters. Additional a scaling_factor_diameter is used to</span>
     <span class="c1"># scale the width of lines.</span>
 
-    <span class="n">save_as</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">workspace</span><span class="p">,</span> <span class="s2">&quot;e7_13_diameters_scaling.png&quot;</span><span class="p">)</span>
+    <span class="n">save_as</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">workspace</span><span class="p">,</span> <span class="s2">"e7_13_diameters_scaling.png"</span><span class="p">)</span>
     <span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="mi">12345</span><span class="p">)</span>
 
     <span class="c1"># A subgraph is created containing the heating network.</span>
 
     <span class="n">heating_network_1</span> <span class="o">=</span> <span class="n">example_district</span><span class="o">.</span><span class="n">create_subgraphs</span><span class="p">(</span>
-        <span class="n">network_type</span><span class="o">=</span><span class="s2">&quot;heating&quot;</span><span class="p">,</span> <span class="n">all_buildings</span><span class="o">=</span><span class="kc">False</span>
-    <span class="p">)[</span><span class="s2">&quot;default&quot;</span><span class="p">]</span>
+        <span class="n">network_type</span><span class="o">=</span><span class="s2">"heating"</span><span class="p">,</span> <span class="n">all_buildings</span><span class="o">=</span><span class="kc">False</span>
+    <span class="p">)[</span><span class="s2">"default"</span><span class="p">]</span>
 
     <span class="c1"># Creates a list with edges of the network and sorts the entries in</span>
     <span class="c1"># ascending order.</span>
@@ -341,12 +341,12 @@
 
     <span class="k">for</span> <span class="n">edge</span> <span class="ow">in</span> <span class="n">edgelist_sorted</span><span class="p">:</span>
         <span class="n">diameter</span> <span class="o">=</span> <span class="n">random</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="mf">0.05</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;diameter&quot;</span><span class="p">,</span> <span class="n">diameter</span><span class="p">)</span>
-        <span class="n">heating_network_1</span><span class="o">.</span><span class="n">edges</span><span class="p">[</span><span class="n">edge</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">edge</span><span class="p">[</span><span class="mi">1</span><span class="p">]][</span><span class="s2">&quot;diameter&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">diameter</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"diameter"</span><span class="p">,</span> <span class="n">diameter</span><span class="p">)</span>
+        <span class="n">heating_network_1</span><span class="o">.</span><span class="n">edges</span><span class="p">[</span><span class="n">edge</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">edge</span><span class="p">[</span><span class="mi">1</span><span class="p">]][</span><span class="s2">"diameter"</span><span class="p">]</span> <span class="o">=</span> <span class="n">diameter</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">heating_network_1</span><span class="o">.</span><span class="n">edges</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
 
     <span class="c1"># The subgraph is plotted using the show_diameters parameter and a</span>
-    <span class="c1"># scaling_factor_diameter of &#39;50&#39;.</span>
+    <span class="c1"># scaling_factor_diameter of '50'.</span>
 
     <span class="n">scaling_factor</span> <span class="o">=</span> <span class="mi">10</span>
     <span class="n">vis</span> <span class="o">=</span> <span class="n">ug</span><span class="o">.</span><span class="n">Visuals</span><span class="p">(</span><span class="n">heating_network_1</span><span class="p">)</span>
@@ -361,14 +361,14 @@
     <span class="c1"># Plot mass flows</span>
     <span class="c1"># Plots edge width according to flow rates in the networks</span>
 
-    <span class="n">save_as</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">workspace</span><span class="p">,</span> <span class="s2">&quot;e7_14_mass_flows.png&quot;</span><span class="p">)</span>
+    <span class="n">save_as</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">workspace</span><span class="p">,</span> <span class="s2">"e7_14_mass_flows.png"</span><span class="p">)</span>
     <span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="mi">12345</span><span class="p">)</span>
 
     <span class="c1"># A subgraph is created containing the heating network.</span>
 
     <span class="n">heating_network_1</span> <span class="o">=</span> <span class="n">example_district</span><span class="o">.</span><span class="n">create_subgraphs</span><span class="p">(</span>
-        <span class="n">network_type</span><span class="o">=</span><span class="s2">&quot;heating&quot;</span><span class="p">,</span> <span class="n">all_buildings</span><span class="o">=</span><span class="kc">False</span>
-    <span class="p">)[</span><span class="s2">&quot;default&quot;</span><span class="p">]</span>
+        <span class="n">network_type</span><span class="o">=</span><span class="s2">"heating"</span><span class="p">,</span> <span class="n">all_buildings</span><span class="o">=</span><span class="kc">False</span>
+    <span class="p">)[</span><span class="s2">"default"</span><span class="p">]</span>
 
     <span class="c1"># Creates a list with edges of the network and sorts the entries in</span>
     <span class="c1"># ascending order.</span>
@@ -383,10 +383,10 @@
 
     <span class="k">for</span> <span class="n">edge</span> <span class="ow">in</span> <span class="n">edgelist_sorted</span><span class="p">:</span>
         <span class="n">flow</span> <span class="o">=</span> <span class="n">random</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="mf">0.1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
-        <span class="n">heating_network_1</span><span class="o">.</span><span class="n">edges</span><span class="p">[</span><span class="n">edge</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">edge</span><span class="p">[</span><span class="mi">1</span><span class="p">]][</span><span class="s2">&quot;mass_flow&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">flow</span>
+        <span class="n">heating_network_1</span><span class="o">.</span><span class="n">edges</span><span class="p">[</span><span class="n">edge</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">edge</span><span class="p">[</span><span class="mi">1</span><span class="p">]][</span><span class="s2">"mass_flow"</span><span class="p">]</span> <span class="o">=</span> <span class="n">flow</span>
 
-    <span class="c1"># The subgraph &#39;heating&#39; is plotted using the show_network function.</span>
-    <span class="c1"># The show_mass_flows parameter is set &#39;True&#39; thus the pipe width is set</span>
+    <span class="c1"># The subgraph 'heating' is plotted using the show_network function.</span>
+    <span class="c1"># The show_mass_flows parameter is set 'True' thus the pipe width is set</span>
     <span class="c1"># according to the mass flow rate.</span>
 
     <span class="n">scaling_factor</span> <span class="o">=</span> <span class="mi">10</span>
@@ -400,33 +400,33 @@
     <span class="p">)</span>
 
     <span class="c1"># Plot generic extensive size</span>
-    <span class="n">save_as</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">workspace</span><span class="p">,</span> <span class="s2">&quot;e7_14_2_generic_extensive_size.png&quot;</span><span class="p">)</span>
+    <span class="n">save_as</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">workspace</span><span class="p">,</span> <span class="s2">"e7_14_2_generic_extensive_size.png"</span><span class="p">)</span>
     <span class="n">fig</span> <span class="o">=</span> <span class="n">vis</span><span class="o">.</span><span class="n">show_network</span><span class="p">(</span>
         <span class="n">save_as</span><span class="o">=</span><span class="n">save_as</span><span class="p">,</span>
         <span class="n">show_plot</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
         <span class="n">scaling_factor</span><span class="o">=</span><span class="n">scaling_factor</span><span class="p">,</span>
-        <span class="n">generic_extensive_size</span><span class="o">=</span> <span class="s2">&quot;mass_flow&quot;</span><span class="p">,</span>
-        <span class="n">ylabel</span> <span class="o">=</span> <span class="s2">&quot;mass flow [kg/s]&quot;</span><span class="p">,</span>
+        <span class="n">generic_extensive_size</span><span class="o">=</span> <span class="s2">"mass_flow"</span><span class="p">,</span>
+        <span class="n">ylabel</span> <span class="o">=</span> <span class="s2">"mass flow [kg/s]"</span><span class="p">,</span>
         <span class="n">label_size</span><span class="o">=</span><span class="mi">20</span>
     <span class="p">)</span>
 
     <span class="c1">#Possible to just make up new sizes and plot them, for example mass flow deviation</span>
-    <span class="n">save_as</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">workspace</span><span class="p">,</span> <span class="s2">&quot;e7_14_3_generic_statistics.png&quot;</span><span class="p">)</span>
+    <span class="n">save_as</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">workspace</span><span class="p">,</span> <span class="s2">"e7_14_3_generic_statistics.png"</span><span class="p">)</span>
     
     <span class="n">mass_flows</span> <span class="o">=</span> <span class="p">[]</span>
     <span class="k">for</span> <span class="n">edges</span> <span class="ow">in</span> <span class="n">edgelist_sorted</span><span class="p">:</span>
-        <span class="n">mass_flows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">heating_network_1</span><span class="o">.</span><span class="n">edges</span><span class="p">[</span><span class="n">edges</span><span class="p">][</span><span class="s2">&quot;mass_flow&quot;</span><span class="p">])</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Mass flow: </span><span class="si">{</span><span class="n">heating_network_1</span><span class="o">.</span><span class="n">edges</span><span class="p">[</span><span class="n">edges</span><span class="p">][</span><span class="s1">&#39;mass_flow&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2"> at edge </span><span class="si">{</span><span class="n">edges</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="n">mass_flows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">heating_network_1</span><span class="o">.</span><span class="n">edges</span><span class="p">[</span><span class="n">edges</span><span class="p">][</span><span class="s2">"mass_flow"</span><span class="p">])</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Mass flow: </span><span class="si">{</span><span class="n">heating_network_1</span><span class="o">.</span><span class="n">edges</span><span class="p">[</span><span class="n">edges</span><span class="p">][</span><span class="s1">'mass_flow'</span><span class="p">]</span><span class="si">}</span><span class="s2"> at edge </span><span class="si">{</span><span class="n">edges</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
     <span class="n">mean_mass_flow</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">mass_flows</span><span class="p">)</span>
     <span class="k">for</span> <span class="n">edges</span> <span class="ow">in</span> <span class="n">edgelist_sorted</span><span class="p">:</span>
-        <span class="n">heating_network_1</span><span class="o">.</span><span class="n">edges</span><span class="p">[</span><span class="n">edges</span><span class="p">][</span><span class="s2">&quot;mass_flow_deviation&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">heating_network_1</span><span class="o">.</span><span class="n">edges</span><span class="p">[</span><span class="n">edges</span><span class="p">][</span><span class="s2">&quot;mass_flow&quot;</span><span class="p">]</span> <span class="o">-</span> <span class="n">mean_mass_flow</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Mean mass flow: </span><span class="si">{</span><span class="n">mean_mass_flow</span><span class="si">}</span><span class="s2"> &quot;</span><span class="p">)</span>
+        <span class="n">heating_network_1</span><span class="o">.</span><span class="n">edges</span><span class="p">[</span><span class="n">edges</span><span class="p">][</span><span class="s2">"mass_flow_deviation"</span><span class="p">]</span> <span class="o">=</span> <span class="n">heating_network_1</span><span class="o">.</span><span class="n">edges</span><span class="p">[</span><span class="n">edges</span><span class="p">][</span><span class="s2">"mass_flow"</span><span class="p">]</span> <span class="o">-</span> <span class="n">mean_mass_flow</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Mean mass flow: </span><span class="si">{</span><span class="n">mean_mass_flow</span><span class="si">}</span><span class="s2"> "</span><span class="p">)</span>
     <span class="n">fig</span> <span class="o">=</span> <span class="n">vis</span><span class="o">.</span><span class="n">show_network</span><span class="p">(</span>
         <span class="n">save_as</span><span class="o">=</span><span class="n">save_as</span><span class="p">,</span>
         <span class="n">show_plot</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
         <span class="n">scaling_factor</span><span class="o">=</span><span class="n">scaling_factor</span><span class="p">,</span>
-        <span class="n">generic_extensive_size</span><span class="o">=</span> <span class="s2">&quot;mass_flow_deviation&quot;</span><span class="p">,</span>
-        <span class="n">ylabel</span> <span class="o">=</span> <span class="s2">&quot;mass flow deviation [kg/s]&quot;</span><span class="p">,</span>
+        <span class="n">generic_extensive_size</span><span class="o">=</span> <span class="s2">"mass_flow_deviation"</span><span class="p">,</span>
+        <span class="n">ylabel</span> <span class="o">=</span> <span class="s2">"mass flow deviation [kg/s]"</span><span class="p">,</span>
         <span class="n">label_size</span><span class="o">=</span><span class="mi">20</span>
     <span class="p">)</span>
 
@@ -434,14 +434,14 @@
     <span class="c1"># Plot temperatures</span>
     <span class="c1"># Plots edge temperatures on top of plot</span>
 
-    <span class="n">save_as</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">workspace</span><span class="p">,</span> <span class="s2">&quot;e7_15_temperatures.png&quot;</span><span class="p">)</span>
+    <span class="n">save_as</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">workspace</span><span class="p">,</span> <span class="s2">"e7_15_temperatures.png"</span><span class="p">)</span>
     <span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="mi">12345</span><span class="p">)</span>
 
     <span class="c1"># A subgraph is created containing the heating network.</span>
 
     <span class="n">heating_network_1</span> <span class="o">=</span> <span class="n">example_district</span><span class="o">.</span><span class="n">create_subgraphs</span><span class="p">(</span>
-        <span class="n">network_type</span><span class="o">=</span><span class="s2">&quot;heating&quot;</span><span class="p">,</span> <span class="n">all_buildings</span><span class="o">=</span><span class="kc">False</span>
-    <span class="p">)[</span><span class="s2">&quot;default&quot;</span><span class="p">]</span>
+        <span class="n">network_type</span><span class="o">=</span><span class="s2">"heating"</span><span class="p">,</span> <span class="n">all_buildings</span><span class="o">=</span><span class="kc">False</span>
+    <span class="p">)[</span><span class="s2">"default"</span><span class="p">]</span>
 
     <span class="c1"># Creates a list with edges of the network and sorts the entries in</span>
     <span class="c1"># ascending order.</span>
@@ -456,7 +456,7 @@
 
     <span class="k">for</span> <span class="n">edge</span> <span class="ow">in</span> <span class="n">edgelist_sorted</span><span class="p">:</span>
         <span class="n">flow</span> <span class="o">=</span> <span class="n">random</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="mf">0.1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
-        <span class="n">heating_network_1</span><span class="o">.</span><span class="n">edges</span><span class="p">[</span><span class="n">edge</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">edge</span><span class="p">[</span><span class="mi">1</span><span class="p">]][</span><span class="s2">&quot;mass_flow&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">flow</span>
+        <span class="n">heating_network_1</span><span class="o">.</span><span class="n">edges</span><span class="p">[</span><span class="n">edge</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">edge</span><span class="p">[</span><span class="mi">1</span><span class="p">]][</span><span class="s2">"mass_flow"</span><span class="p">]</span> <span class="o">=</span> <span class="n">flow</span>
 
     <span class="c1"># Creates a list of nodes of the heating network and sorts the entries in</span>
     <span class="c1"># ascending order.</span>
@@ -468,7 +468,7 @@
 
     <span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="n">nodelist_sorted</span><span class="p">:</span>
         <span class="n">temp</span> <span class="o">=</span> <span class="n">random</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
-        <span class="n">heating_network_1</span><span class="o">.</span><span class="n">nodes</span><span class="p">[</span><span class="n">node</span><span class="p">][</span><span class="s2">&quot;temperature_supply&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">temp</span>
+        <span class="n">heating_network_1</span><span class="o">.</span><span class="n">nodes</span><span class="p">[</span><span class="n">node</span><span class="p">][</span><span class="s2">"temperature_supply"</span><span class="p">]</span> <span class="o">=</span> <span class="n">temp</span>
 
     <span class="c1"># Below the parameters add_edge_temperatures are used</span>
     <span class="c1"># to plot the temperature to the network.</span>
@@ -484,26 +484,26 @@
     <span class="p">)</span>
 
     <span class="c1"># Plot generic intensive size</span>
-    <span class="n">save_as</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">workspace</span><span class="p">,</span> <span class="s2">&quot;e7_15_2_generic_intensive_size.png&quot;</span><span class="p">)</span>
+    <span class="n">save_as</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">workspace</span><span class="p">,</span> <span class="s2">"e7_15_2_generic_intensive_size.png"</span><span class="p">)</span>
     <span class="n">fig</span> <span class="o">=</span> <span class="n">vis</span><span class="o">.</span><span class="n">show_network</span><span class="p">(</span>
         <span class="n">save_as</span><span class="o">=</span><span class="n">save_as</span><span class="p">,</span>
         <span class="n">show_plot</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
         <span class="n">scaling_factor</span><span class="o">=</span><span class="n">scaling_factor</span><span class="p">,</span>
-        <span class="n">generic_intensive_size</span><span class="o">=</span> <span class="s2">&quot;temperature_supply&quot;</span><span class="p">,</span>
-        <span class="n">ylabel</span> <span class="o">=</span> <span class="s2">&quot;temperature [deg C]&quot;</span><span class="p">,</span>
+        <span class="n">generic_intensive_size</span><span class="o">=</span> <span class="s2">"temperature_supply"</span><span class="p">,</span>
+        <span class="n">ylabel</span> <span class="o">=</span> <span class="s2">"temperature [deg C]"</span><span class="p">,</span>
         <span class="n">label_size</span><span class="o">=</span><span class="mi">30</span>
     <span class="p">)</span>
 
     <span class="c1"># Plot markers</span>
     <span class="c1"># Markers are highlighting certain nodes and edges.</span>
 
-    <span class="n">save_as</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">workspace</span><span class="p">,</span> <span class="s2">&quot;e7_16_markers.png&quot;</span><span class="p">)</span>
+    <span class="n">save_as</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">workspace</span><span class="p">,</span> <span class="s2">"e7_16_markers.png"</span><span class="p">)</span>
 
     <span class="c1"># A subgraph is created containing the heating network.</span>
 
     <span class="n">heating_network_1</span> <span class="o">=</span> <span class="n">example_district</span><span class="o">.</span><span class="n">create_subgraphs</span><span class="p">(</span>
-        <span class="n">network_type</span><span class="o">=</span><span class="s2">&quot;heating&quot;</span><span class="p">,</span> <span class="n">all_buildings</span><span class="o">=</span><span class="kc">False</span>
-    <span class="p">)[</span><span class="s2">&quot;default&quot;</span><span class="p">]</span>
+        <span class="n">network_type</span><span class="o">=</span><span class="s2">"heating"</span><span class="p">,</span> <span class="n">all_buildings</span><span class="o">=</span><span class="kc">False</span>
+    <span class="p">)[</span><span class="s2">"default"</span><span class="p">]</span>
 
     <span class="c1"># Creates a list with edges of the network and sorts the entries in</span>
     <span class="c1"># ascending order.</span>
@@ -541,7 +541,7 @@
         <span class="n">scaling_factor</span><span class="o">=</span><span class="n">scaling_factor</span><span class="p">,</span>
         <span class="n">node_markers</span><span class="o">=</span><span class="p">[</span><span class="n">node_to_mark</span><span class="p">],</span>
         <span class="n">edge_markers</span><span class="o">=</span><span class="p">[</span><span class="n">edge_to_mark</span><span class="p">],</span>
-        <span class="n">labels</span><span class="o">=</span><span class="s2">&quot;name&quot;</span><span class="p">,</span>
+        <span class="n">labels</span><span class="o">=</span><span class="s2">"name"</span><span class="p">,</span>
         <span class="n">label_size</span><span class="o">=</span><span class="mi">25</span><span class="p">,</span>
     <span class="p">)</span>
 
@@ -549,14 +549,14 @@
     <span class="c1"># Shows an explosion plot of stacked networks in 3d view using</span>
     <span class="c1"># show_3d function. There are five parameter available.</span>
 
-    <span class="n">save_as</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">workspace</span><span class="p">,</span> <span class="s2">&quot;e7_17_3D.png&quot;</span><span class="p">)</span>
+    <span class="n">save_as</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">workspace</span><span class="p">,</span> <span class="s2">"e7_17_3D.png"</span><span class="p">)</span>
     <span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="mi">12345</span><span class="p">)</span>
 
     <span class="c1"># A subgraph is created containing the heating network.</span>
 
     <span class="n">heating_network_1</span> <span class="o">=</span> <span class="n">example_district</span><span class="o">.</span><span class="n">create_subgraphs</span><span class="p">(</span>
-        <span class="n">network_type</span><span class="o">=</span><span class="s2">&quot;heating&quot;</span><span class="p">,</span> <span class="n">all_buildings</span><span class="o">=</span><span class="kc">False</span>
-    <span class="p">)[</span><span class="s2">&quot;default&quot;</span><span class="p">]</span>
+        <span class="n">network_type</span><span class="o">=</span><span class="s2">"heating"</span><span class="p">,</span> <span class="n">all_buildings</span><span class="o">=</span><span class="kc">False</span>
+    <span class="p">)[</span><span class="s2">"default"</span><span class="p">]</span>
 
     <span class="c1"># Creates a list of nodes of the heating network and sorts the entries in</span>
     <span class="c1"># ascending order.</span>
@@ -568,7 +568,7 @@
 
     <span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="n">nodelist_sorted</span><span class="p">:</span>
         <span class="n">pressure</span> <span class="o">=</span> <span class="n">random</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="mf">2e5</span><span class="p">,</span> <span class="mf">3e5</span><span class="p">)</span>
-        <span class="n">heating_network_1</span><span class="o">.</span><span class="n">nodes</span><span class="p">[</span><span class="n">node</span><span class="p">][</span><span class="s2">&quot;pressure&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">pressure</span>
+        <span class="n">heating_network_1</span><span class="o">.</span><span class="n">nodes</span><span class="p">[</span><span class="n">node</span><span class="p">][</span><span class="s2">"pressure"</span><span class="p">]</span> <span class="o">=</span> <span class="n">pressure</span>
 
     <span class="c1"># The network is plotted using the show_3d function.</span>
 
@@ -577,10 +577,10 @@
 
 
 <span class="c1"># Main function</span>
-<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;*** Strating plots ***&quot;</span><span class="p">)</span>
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"*** Strating plots ***"</span><span class="p">)</span>
     <span class="n">main</span><span class="p">()</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;*** Done ***&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"*** Done ***"</span><span class="p">)</span>
 </pre></div>
 
            </div>

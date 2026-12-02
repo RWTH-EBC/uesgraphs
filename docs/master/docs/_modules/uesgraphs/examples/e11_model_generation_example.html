@@ -94,7 +94,7 @@
   <h1>Source code for uesgraphs.examples.e11_model_generation_example</h1><div class="highlight"><pre>
 <span></span><span class="c1"># -*- coding: utf-8 -*-</span>
 
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 <span class="sd">Modelica Model Generation using UESGraphs</span>
 <span class="sd">=======================================</span>
 
@@ -154,7 +154,7 @@
 <span class="sd">- Directory structure is automatically created for inputs, models, and results</span>
 <span class="sd">- Models are exported in Modelica format (.mo files)</span>
 <span class="sd">- Direct simulation in Dymola is possible, but strictly requires AixLib v2.1.0</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">datetime</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
@@ -169,17 +169,17 @@
     <span class="n">start_time</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">()</span>
 
     <span class="c1"># Make workspace</span>
-    <span class="n">workspace</span> <span class="o">=</span> <span class="n">ut</span><span class="o">.</span><span class="n">make_workspace</span><span class="p">(</span><span class="s2">&quot;uesmodel_examples&quot;</span><span class="p">)</span>
-    <span class="n">workspace</span> <span class="o">=</span> <span class="n">e1</span><span class="o">.</span><span class="n">workspace_example</span><span class="p">(</span><span class="s2">&quot;e11&quot;</span><span class="p">)</span>
-    <span class="n">dir_tests</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">workspace</span><span class="p">,</span> <span class="s2">&quot;inputs&quot;</span><span class="p">)</span>
-    <span class="n">dir_modelgen_base</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">dir_tests</span><span class="p">,</span> <span class="s2">&quot;test_modelgen&quot;</span><span class="p">))</span>
+    <span class="n">workspace</span> <span class="o">=</span> <span class="n">ut</span><span class="o">.</span><span class="n">make_workspace</span><span class="p">(</span><span class="s2">"uesmodel_examples"</span><span class="p">)</span>
+    <span class="n">workspace</span> <span class="o">=</span> <span class="n">e1</span><span class="o">.</span><span class="n">workspace_example</span><span class="p">(</span><span class="s2">"e11"</span><span class="p">)</span>
+    <span class="n">dir_tests</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">workspace</span><span class="p">,</span> <span class="s2">"inputs"</span><span class="p">)</span>
+    <span class="n">dir_modelgen_base</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">dir_tests</span><span class="p">,</span> <span class="s2">"test_modelgen"</span><span class="p">))</span>
     <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">dir_modelgen_base</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
 
     <span class="c1"># Pinola Network</span>
-    <span class="n">network_pinola</span> <span class="o">=</span> <span class="s2">&quot;Pinola&quot;</span>
+    <span class="n">network_pinola</span> <span class="o">=</span> <span class="s2">"Pinola"</span>
 
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Generating models for network </span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">network_pinola</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Generating models for network </span><span class="si">{}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">network_pinola</span><span class="p">))</span>
 
     <span class="n">e10</span><span class="o">.</span><span class="n">make_network_pinola</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">dir_modelgen_base</span><span class="p">,</span> <span class="n">network_pinola</span><span class="p">))</span>
 
@@ -192,14 +192,14 @@
 
     <span class="c1"># Generate Modelica models of Pinola Network usig model_generation_pinola</span>
     <span class="c1"># function. There are two parameters needed. The source directory with</span>
-    <span class="c1"># nodes.json &#39;dir_source&#39; and the directory to store generated models</span>
-    <span class="c1"># &#39;dir_dest&#39;.</span>
+    <span class="c1"># nodes.json 'dir_source' and the directory to store generated models</span>
+    <span class="c1"># 'dir_dest'.</span>
     <span class="n">sysm_graph_pinola</span> <span class="o">=</span> <span class="n">model_generation_pinola</span><span class="p">(</span><span class="n">dir_modelgen_pinola</span><span class="p">,</span> <span class="n">dir_model</span><span class="p">)</span>
-    <span class="n">sysut</span><span class="o">.</span><span class="n">save_system_model_to_json</span><span class="p">(</span><span class="n">sysm_graph_pinola</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">dir_model</span><span class="si">}</span><span class="s2">_sysm_graph_pinola.json&quot;</span><span class="p">)</span>
+    <span class="n">sysut</span><span class="o">.</span><span class="n">save_system_model_to_json</span><span class="p">(</span><span class="n">sysm_graph_pinola</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">dir_model</span><span class="si">}</span><span class="s2">_sysm_graph_pinola.json"</span><span class="p">)</span>
     <span class="c1"># Ibpsa Network</span>
-    <span class="n">network_ibpsa</span> <span class="o">=</span> <span class="s2">&quot;Ibpsa&quot;</span>
+    <span class="n">network_ibpsa</span> <span class="o">=</span> <span class="s2">"Ibpsa"</span>
 
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Generating models for network </span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">network_ibpsa</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Generating models for network </span><span class="si">{}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">network_ibpsa</span><span class="p">))</span>
 
     <span class="n">e10</span><span class="o">.</span><span class="n">make_network_ibpsa</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">dir_modelgen_base</span><span class="p">,</span> <span class="n">network_ibpsa</span><span class="p">))</span>
 
@@ -212,19 +212,19 @@
 
     <span class="c1"># Generate Modelica models of Ibpsa Network usig model_generation_ibpsa</span>
     <span class="c1"># function. There are two parameters needed. The source directory with</span>
-    <span class="c1"># nodes.json &#39;dir_source&#39; and the directory to store generated models</span>
-    <span class="c1"># &#39;dir_dest&#39;.</span>
+    <span class="c1"># nodes.json 'dir_source' and the directory to store generated models</span>
+    <span class="c1"># 'dir_dest'.</span>
     <span class="n">sysm_graph_ibpsa</span> <span class="o">=</span> <span class="n">model_generation_ibpsa</span><span class="p">(</span><span class="n">dir_modelgen_ibpsa</span><span class="p">,</span> <span class="n">dir_model</span><span class="p">)</span>
-    <span class="n">sysut</span><span class="o">.</span><span class="n">save_system_model_to_json</span><span class="p">(</span><span class="n">sysm_graph_ibpsa</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">dir_model</span><span class="si">}</span><span class="s2">_sysm_graph_ibpsa.json&quot;</span><span class="p">)</span>
+    <span class="n">sysut</span><span class="o">.</span><span class="n">save_system_model_to_json</span><span class="p">(</span><span class="n">sysm_graph_ibpsa</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">dir_model</span><span class="si">}</span><span class="s2">_sysm_graph_ibpsa.json"</span><span class="p">)</span>
 
 
     <span class="n">end_time</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">()</span>
     <span class="n">runtime</span> <span class="o">=</span> <span class="n">end_time</span> <span class="o">-</span> <span class="n">start_time</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;runtime:&quot;</span><span class="p">,</span> <span class="n">runtime</span><span class="p">)</span></div>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"runtime:"</span><span class="p">,</span> <span class="n">runtime</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="model_generation_pinola"><a class="viewcode-back" href="../../../code/uesgraphs.examples.html#uesgraphs.examples.e11_model_generation_example.model_generation_pinola">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">model_generation_pinola</span><span class="p">(</span><span class="n">dir_source</span><span class="p">,</span> <span class="n">dir_dest</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Run example model generation for Pinola network</span>
+<span class="w">    </span><span class="sd">"""Run example model generation for Pinola network</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -232,13 +232,13 @@
 <span class="sd">        Source directory with nodes.json</span>
 <span class="sd">    dir_dest : str</span>
 <span class="sd">        Directory to store generated models</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">graph</span> <span class="o">=</span> <span class="n">UESGraph</span><span class="p">()</span>
 
     <span class="c1"># Import network from json input file using from_json function. Below the</span>
-    <span class="c1"># network_type &#39;heating&#39; is imported.</span>
-    <span class="n">graph</span><span class="o">.</span><span class="n">from_json</span><span class="p">(</span><span class="n">path</span><span class="o">=</span><span class="n">dir_source</span><span class="p">,</span> <span class="n">network_type</span><span class="o">=</span><span class="s2">&quot;heating&quot;</span><span class="p">)</span>
-    <span class="n">graph</span><span class="o">.</span><span class="n">graph</span><span class="p">[</span><span class="s2">&quot;network_type&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;heating&quot;</span>
+    <span class="c1"># network_type 'heating' is imported.</span>
+    <span class="n">graph</span><span class="o">.</span><span class="n">from_json</span><span class="p">(</span><span class="n">path</span><span class="o">=</span><span class="n">dir_source</span><span class="p">,</span> <span class="n">network_type</span><span class="o">=</span><span class="s2">"heating"</span><span class="p">)</span>
+    <span class="n">graph</span><span class="o">.</span><span class="n">graph</span><span class="p">[</span><span class="s2">"network_type"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"heating"</span>
 
     <span class="c1"># To add data for model generation to the uesgraph the prepare_graph</span>
     <span class="c1"># funtion is used. There are thireen parameters available. Below the supply</span>
@@ -258,32 +258,32 @@
     <span class="c1"># To generate a generic Modelica model the create_model function is used.</span>
     <span class="c1"># There are 21 parameters available.</span>
     <span class="n">sysut</span><span class="o">.</span><span class="n">create_model</span><span class="p">(</span>
-        <span class="n">name</span><span class="o">=</span><span class="s2">&quot;Pinola_open_loop_dT_var&quot;</span><span class="p">,</span>
+        <span class="n">name</span><span class="o">=</span><span class="s2">"Pinola_open_loop_dT_var"</span><span class="p">,</span>
         <span class="n">save_at</span><span class="o">=</span><span class="n">dir_dest</span><span class="p">,</span>
         <span class="n">graph</span><span class="o">=</span><span class="n">graph</span><span class="p">,</span>
         <span class="n">stop_time</span><span class="o">=</span><span class="mi">603900</span><span class="p">,</span>
         <span class="n">timestep</span><span class="o">=</span><span class="mi">900</span><span class="p">,</span>
-        <span class="n">model_supply</span><span class="o">=</span><span class="s2">&quot;AixLib.Fluid.DistrictHeatingCooling.Supplies.OpenLoop.SourceIdeal&quot;</span><span class="p">,</span>
-        <span class="n">model_demand</span><span class="o">=</span><span class="s2">&quot;AixLib.Fluid.DistrictHeatingCooling.Demands.OpenLoop.VarTSupplyDp&quot;</span><span class="p">,</span>
-        <span class="n">model_pipe</span><span class="o">=</span><span class="s2">&quot;AixLib.Fluid.DistrictHeatingCooling.Pipes.PlugFlowPipeEmbedded&quot;</span><span class="p">,</span>
-        <span class="n">model_medium</span><span class="o">=</span><span class="s2">&quot;AixLib.Media.Specialized.Water.ConstantProperties_pT&quot;</span><span class="p">,</span>
-        <span class="n">model_ground</span><span class="o">=</span><span class="s2">&quot;t_ground_table&quot;</span><span class="p">,</span>
+        <span class="n">model_supply</span><span class="o">=</span><span class="s2">"AixLib.Fluid.DistrictHeatingCooling.Supplies.OpenLoop.SourceIdeal"</span><span class="p">,</span>
+        <span class="n">model_demand</span><span class="o">=</span><span class="s2">"AixLib.Fluid.DistrictHeatingCooling.Demands.OpenLoop.VarTSupplyDp"</span><span class="p">,</span>
+        <span class="n">model_pipe</span><span class="o">=</span><span class="s2">"AixLib.Fluid.DistrictHeatingCooling.Pipes.PlugFlowPipeEmbedded"</span><span class="p">,</span>
+        <span class="n">model_medium</span><span class="o">=</span><span class="s2">"AixLib.Media.Specialized.Water.ConstantProperties_pT"</span><span class="p">,</span>
+        <span class="n">model_ground</span><span class="o">=</span><span class="s2">"t_ground_table"</span><span class="p">,</span>
         <span class="n">T_nominal</span><span class="o">=</span><span class="mf">273.15</span> <span class="o">+</span> <span class="mi">80</span><span class="p">,</span>
         <span class="n">p_nominal</span><span class="o">=</span><span class="mf">5e5</span><span class="p">,</span>
     <span class="p">)</span>
     <span class="c1"># Switching to variable ground temperature with the Kusuda model. Below</span>
     <span class="c1"># the parameter model_ground is replaced by a kusuda model.</span>
     <span class="n">sysut</span><span class="o">.</span><span class="n">create_model</span><span class="p">(</span>
-        <span class="n">name</span><span class="o">=</span><span class="s2">&quot;Pinola_t_ground_var&quot;</span><span class="p">,</span>
+        <span class="n">name</span><span class="o">=</span><span class="s2">"Pinola_t_ground_var"</span><span class="p">,</span>
         <span class="n">save_at</span><span class="o">=</span><span class="n">dir_dest</span><span class="p">,</span>
         <span class="n">graph</span><span class="o">=</span><span class="n">graph</span><span class="p">,</span>
         <span class="n">stop_time</span><span class="o">=</span><span class="mi">603900</span><span class="p">,</span>
         <span class="n">timestep</span><span class="o">=</span><span class="mi">900</span><span class="p">,</span>
-        <span class="n">model_supply</span><span class="o">=</span><span class="s2">&quot;AixLib.Fluid.DistrictHeatingCooling.Supplies.OpenLoop.SourceIdeal&quot;</span><span class="p">,</span>
-        <span class="n">model_demand</span><span class="o">=</span><span class="s2">&quot;AixLib.Fluid.DistrictHeatingCooling.Demands.OpenLoop.VarTSupplyDp&quot;</span><span class="p">,</span>
-        <span class="n">model_pipe</span><span class="o">=</span><span class="s2">&quot;AixLib.Fluid.DistrictHeatingCooling.Pipes.PlugFlowPipeEmbedded&quot;</span><span class="p">,</span>
-        <span class="n">model_medium</span><span class="o">=</span><span class="s2">&quot;AixLib.Media.Specialized.Water.ConstantProperties_pT&quot;</span><span class="p">,</span>
-        <span class="n">model_ground</span><span class="o">=</span><span class="s2">&quot;t_ground_kusuda&quot;</span><span class="p">,</span>
+        <span class="n">model_supply</span><span class="o">=</span><span class="s2">"AixLib.Fluid.DistrictHeatingCooling.Supplies.OpenLoop.SourceIdeal"</span><span class="p">,</span>
+        <span class="n">model_demand</span><span class="o">=</span><span class="s2">"AixLib.Fluid.DistrictHeatingCooling.Demands.OpenLoop.VarTSupplyDp"</span><span class="p">,</span>
+        <span class="n">model_pipe</span><span class="o">=</span><span class="s2">"AixLib.Fluid.DistrictHeatingCooling.Pipes.PlugFlowPipeEmbedded"</span><span class="p">,</span>
+        <span class="n">model_medium</span><span class="o">=</span><span class="s2">"AixLib.Media.Specialized.Water.ConstantProperties_pT"</span><span class="p">,</span>
+        <span class="n">model_ground</span><span class="o">=</span><span class="s2">"t_ground_kusuda"</span><span class="p">,</span>
         <span class="n">T_nominal</span><span class="o">=</span><span class="mf">273.15</span> <span class="o">+</span> <span class="mi">80</span><span class="p">,</span>
         <span class="n">p_nominal</span><span class="o">=</span><span class="mf">5e5</span><span class="p">,</span>
     <span class="p">)</span>
@@ -306,16 +306,16 @@
     <span class="p">)</span>
 
     <span class="n">sysm_graph</span> <span class="o">=</span> <span class="n">sysut</span><span class="o">.</span><span class="n">create_model</span><span class="p">(</span>
-        <span class="n">name</span><span class="o">=</span><span class="s2">&quot;Pinola_low_temp_network&quot;</span><span class="p">,</span>
+        <span class="n">name</span><span class="o">=</span><span class="s2">"Pinola_low_temp_network"</span><span class="p">,</span>
         <span class="n">save_at</span><span class="o">=</span><span class="n">dir_dest</span><span class="p">,</span>
         <span class="n">graph</span><span class="o">=</span><span class="n">graph</span><span class="p">,</span>
         <span class="n">stop_time</span><span class="o">=</span><span class="mi">603900</span><span class="p">,</span>
         <span class="n">timestep</span><span class="o">=</span><span class="mi">900</span><span class="p">,</span>
-        <span class="n">model_supply</span><span class="o">=</span><span class="s2">&quot;AixLib.Fluid.DistrictHeatingCooling.Supplies.OpenLoop.SourceIdeal&quot;</span><span class="p">,</span>
-        <span class="n">model_demand</span><span class="o">=</span><span class="s2">&quot;AixLib.Fluid.DistrictHeatingCooling.Demands.OpenLoop.HeatPumpCarnot&quot;</span><span class="p">,</span>
-        <span class="n">model_pipe</span><span class="o">=</span><span class="s2">&quot;AixLib.Fluid.DistrictHeatingCooling.Pipes.PlugFlowPipeEmbedded&quot;</span><span class="p">,</span>
-        <span class="n">model_medium</span><span class="o">=</span><span class="s2">&quot;AixLib.Media.Specialized.Water.ConstantProperties_pT&quot;</span><span class="p">,</span>
-        <span class="n">model_ground</span><span class="o">=</span><span class="s2">&quot;t_ground_kusuda&quot;</span><span class="p">,</span>
+        <span class="n">model_supply</span><span class="o">=</span><span class="s2">"AixLib.Fluid.DistrictHeatingCooling.Supplies.OpenLoop.SourceIdeal"</span><span class="p">,</span>
+        <span class="n">model_demand</span><span class="o">=</span><span class="s2">"AixLib.Fluid.DistrictHeatingCooling.Demands.OpenLoop.HeatPumpCarnot"</span><span class="p">,</span>
+        <span class="n">model_pipe</span><span class="o">=</span><span class="s2">"AixLib.Fluid.DistrictHeatingCooling.Pipes.PlugFlowPipeEmbedded"</span><span class="p">,</span>
+        <span class="n">model_medium</span><span class="o">=</span><span class="s2">"AixLib.Media.Specialized.Water.ConstantProperties_pT"</span><span class="p">,</span>
+        <span class="n">model_ground</span><span class="o">=</span><span class="s2">"t_ground_kusuda"</span><span class="p">,</span>
         <span class="n">T_nominal</span><span class="o">=</span><span class="mf">273.15</span> <span class="o">+</span> <span class="mi">15</span><span class="p">,</span>
         <span class="n">p_nominal</span><span class="o">=</span><span class="mf">5e5</span><span class="p">,</span>
     <span class="p">)</span>
@@ -323,7 +323,7 @@
     <span class="k">return</span> <span class="n">sysm_graph</span></div>
 
 <div class="viewcode-block" id="model_generation_ibpsa"><a class="viewcode-back" href="../../../code/uesgraphs.examples.html#uesgraphs.examples.e11_model_generation_example.model_generation_ibpsa">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">model_generation_ibpsa</span><span class="p">(</span><span class="n">dir_source</span><span class="p">,</span> <span class="n">dir_dest</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Run example model generation for Ibpsa network</span>
+<span class="w">    </span><span class="sd">"""Run example model generation for Ibpsa network</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -331,13 +331,13 @@
 <span class="sd">        Source directory with nodes.json</span>
 <span class="sd">    dir_dest : str</span>
 <span class="sd">        Directory to store generated models</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">graph</span> <span class="o">=</span> <span class="n">UESGraph</span><span class="p">()</span>
 
     <span class="c1"># Import network from json input file using from_json function. Below the</span>
-    <span class="c1"># network_type &#39;heating&#39; is imported.</span>
-    <span class="n">graph</span><span class="o">.</span><span class="n">from_json</span><span class="p">(</span><span class="n">path</span><span class="o">=</span><span class="n">dir_source</span><span class="p">,</span> <span class="n">network_type</span><span class="o">=</span><span class="s2">&quot;heating&quot;</span><span class="p">)</span>
-    <span class="n">graph</span><span class="o">.</span><span class="n">graph</span><span class="p">[</span><span class="s2">&quot;network_type&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;heating&quot;</span>
+    <span class="c1"># network_type 'heating' is imported.</span>
+    <span class="n">graph</span><span class="o">.</span><span class="n">from_json</span><span class="p">(</span><span class="n">path</span><span class="o">=</span><span class="n">dir_source</span><span class="p">,</span> <span class="n">network_type</span><span class="o">=</span><span class="s2">"heating"</span><span class="p">)</span>
+    <span class="n">graph</span><span class="o">.</span><span class="n">graph</span><span class="p">[</span><span class="s2">"network_type"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"heating"</span>
 
     <span class="c1"># The uesgraph is prepared to generate a Modelica model by adding data</span>
     <span class="c1"># using the prepare_graph function.</span>
@@ -353,32 +353,32 @@
 
     <span class="c1"># A generic Modelica model is generated using the create_model function.</span>
     <span class="n">sysut</span><span class="o">.</span><span class="n">create_model</span><span class="p">(</span>
-        <span class="n">name</span><span class="o">=</span><span class="s2">&quot;Ibpsa_open_loop_dT_var&quot;</span><span class="p">,</span>
+        <span class="n">name</span><span class="o">=</span><span class="s2">"Ibpsa_open_loop_dT_var"</span><span class="p">,</span>
         <span class="n">save_at</span><span class="o">=</span><span class="n">dir_dest</span><span class="p">,</span>
         <span class="n">graph</span><span class="o">=</span><span class="n">graph</span><span class="p">,</span>
         <span class="n">stop_time</span><span class="o">=</span><span class="mi">603900</span><span class="p">,</span>
         <span class="n">timestep</span><span class="o">=</span><span class="mi">900</span><span class="p">,</span>
-        <span class="n">model_supply</span><span class="o">=</span><span class="s2">&quot;AixLib.Fluid.DistrictHeatingCooling.Supplies.OpenLoop.SourceIdeal&quot;</span><span class="p">,</span>
-        <span class="n">model_demand</span><span class="o">=</span><span class="s2">&quot;AixLib.Fluid.DistrictHeatingCooling.Demands.OpenLoop.VarTSupplyDp&quot;</span><span class="p">,</span>
-        <span class="n">model_pipe</span><span class="o">=</span><span class="s2">&quot;AixLib.Fluid.DistrictHeatingCooling.Pipes.PlugFlowPipeEmbedded&quot;</span><span class="p">,</span>
-        <span class="n">model_medium</span><span class="o">=</span><span class="s2">&quot;AixLib.Media.Specialized.Water.ConstantProperties_pT&quot;</span><span class="p">,</span>
-        <span class="n">model_ground</span><span class="o">=</span><span class="s2">&quot;t_ground_table&quot;</span><span class="p">,</span>
+        <span class="n">model_supply</span><span class="o">=</span><span class="s2">"AixLib.Fluid.DistrictHeatingCooling.Supplies.OpenLoop.SourceIdeal"</span><span class="p">,</span>
+        <span class="n">model_demand</span><span class="o">=</span><span class="s2">"AixLib.Fluid.DistrictHeatingCooling.Demands.OpenLoop.VarTSupplyDp"</span><span class="p">,</span>
+        <span class="n">model_pipe</span><span class="o">=</span><span class="s2">"AixLib.Fluid.DistrictHeatingCooling.Pipes.PlugFlowPipeEmbedded"</span><span class="p">,</span>
+        <span class="n">model_medium</span><span class="o">=</span><span class="s2">"AixLib.Media.Specialized.Water.ConstantProperties_pT"</span><span class="p">,</span>
+        <span class="n">model_ground</span><span class="o">=</span><span class="s2">"t_ground_table"</span><span class="p">,</span>
         <span class="n">T_nominal</span><span class="o">=</span><span class="mf">273.15</span> <span class="o">+</span> <span class="mi">80</span><span class="p">,</span>
         <span class="n">p_nominal</span><span class="o">=</span><span class="mf">5e5</span><span class="p">,</span>
     <span class="p">)</span>
     <span class="c1"># Switching to variable ground temperature with the Kusuda model. Below</span>
     <span class="c1"># the parameter model_ground is replaced by a kusuda model.</span>
     <span class="n">sysut</span><span class="o">.</span><span class="n">create_model</span><span class="p">(</span>
-        <span class="n">name</span><span class="o">=</span><span class="s2">&quot;Ibpsa_t_ground_var&quot;</span><span class="p">,</span>
+        <span class="n">name</span><span class="o">=</span><span class="s2">"Ibpsa_t_ground_var"</span><span class="p">,</span>
         <span class="n">save_at</span><span class="o">=</span><span class="n">dir_dest</span><span class="p">,</span>
         <span class="n">graph</span><span class="o">=</span><span class="n">graph</span><span class="p">,</span>
         <span class="n">stop_time</span><span class="o">=</span><span class="mi">603900</span><span class="p">,</span>
         <span class="n">timestep</span><span class="o">=</span><span class="mi">900</span><span class="p">,</span>
-        <span class="n">model_supply</span><span class="o">=</span><span class="s2">&quot;AixLib.Fluid.DistrictHeatingCooling.Supplies.OpenLoop.SourceIdeal&quot;</span><span class="p">,</span>
-        <span class="n">model_demand</span><span class="o">=</span><span class="s2">&quot;AixLib.Fluid.DistrictHeatingCooling.Demands.OpenLoop.VarTSupplyDp&quot;</span><span class="p">,</span>
-        <span class="n">model_pipe</span><span class="o">=</span><span class="s2">&quot;AixLib.Fluid.DistrictHeatingCooling.Pipes.PlugFlowPipeEmbedded&quot;</span><span class="p">,</span>
-        <span class="n">model_medium</span><span class="o">=</span><span class="s2">&quot;AixLib.Media.Specialized.Water.ConstantProperties_pT&quot;</span><span class="p">,</span>
-        <span class="n">model_ground</span><span class="o">=</span><span class="s2">&quot;t_ground_kusuda&quot;</span><span class="p">,</span>
+        <span class="n">model_supply</span><span class="o">=</span><span class="s2">"AixLib.Fluid.DistrictHeatingCooling.Supplies.OpenLoop.SourceIdeal"</span><span class="p">,</span>
+        <span class="n">model_demand</span><span class="o">=</span><span class="s2">"AixLib.Fluid.DistrictHeatingCooling.Demands.OpenLoop.VarTSupplyDp"</span><span class="p">,</span>
+        <span class="n">model_pipe</span><span class="o">=</span><span class="s2">"AixLib.Fluid.DistrictHeatingCooling.Pipes.PlugFlowPipeEmbedded"</span><span class="p">,</span>
+        <span class="n">model_medium</span><span class="o">=</span><span class="s2">"AixLib.Media.Specialized.Water.ConstantProperties_pT"</span><span class="p">,</span>
+        <span class="n">model_ground</span><span class="o">=</span><span class="s2">"t_ground_kusuda"</span><span class="p">,</span>
         <span class="n">T_nominal</span><span class="o">=</span><span class="mf">273.15</span> <span class="o">+</span> <span class="mi">80</span><span class="p">,</span>
         <span class="n">p_nominal</span><span class="o">=</span><span class="mf">5e5</span><span class="p">,</span>
     <span class="p">)</span>
@@ -401,16 +401,16 @@
     <span class="p">)</span>
 
     <span class="n">sysm_graph</span> <span class="o">=</span> <span class="n">sysut</span><span class="o">.</span><span class="n">create_model</span><span class="p">(</span>
-        <span class="n">name</span><span class="o">=</span><span class="s2">&quot;Ibpsa_low_temp_network&quot;</span><span class="p">,</span>
+        <span class="n">name</span><span class="o">=</span><span class="s2">"Ibpsa_low_temp_network"</span><span class="p">,</span>
         <span class="n">save_at</span><span class="o">=</span><span class="n">dir_dest</span><span class="p">,</span>
         <span class="n">graph</span><span class="o">=</span><span class="n">graph</span><span class="p">,</span>
         <span class="n">stop_time</span><span class="o">=</span><span class="mi">603900</span><span class="p">,</span>
         <span class="n">timestep</span><span class="o">=</span><span class="mi">900</span><span class="p">,</span>
-        <span class="n">model_supply</span><span class="o">=</span><span class="s2">&quot;AixLib.Fluid.DistrictHeatingCooling.Supplies.OpenLoop.SourceIdeal&quot;</span><span class="p">,</span>
-        <span class="n">model_demand</span><span class="o">=</span><span class="s2">&quot;AixLib.Fluid.DistrictHeatingCooling.Demands.OpenLoop.HeatPumpCarnot&quot;</span><span class="p">,</span>
-        <span class="n">model_pipe</span><span class="o">=</span><span class="s2">&quot;AixLib.Fluid.DistrictHeatingCooling.Pipes.PlugFlowPipeEmbedded&quot;</span><span class="p">,</span>
-        <span class="n">model_medium</span><span class="o">=</span><span class="s2">&quot;AixLib.Media.Specialized.Water.ConstantProperties_pT&quot;</span><span class="p">,</span>
-        <span class="n">model_ground</span><span class="o">=</span><span class="s2">&quot;t_ground_kusuda&quot;</span><span class="p">,</span>
+        <span class="n">model_supply</span><span class="o">=</span><span class="s2">"AixLib.Fluid.DistrictHeatingCooling.Supplies.OpenLoop.SourceIdeal"</span><span class="p">,</span>
+        <span class="n">model_demand</span><span class="o">=</span><span class="s2">"AixLib.Fluid.DistrictHeatingCooling.Demands.OpenLoop.HeatPumpCarnot"</span><span class="p">,</span>
+        <span class="n">model_pipe</span><span class="o">=</span><span class="s2">"AixLib.Fluid.DistrictHeatingCooling.Pipes.PlugFlowPipeEmbedded"</span><span class="p">,</span>
+        <span class="n">model_medium</span><span class="o">=</span><span class="s2">"AixLib.Media.Specialized.Water.ConstantProperties_pT"</span><span class="p">,</span>
+        <span class="n">model_ground</span><span class="o">=</span><span class="s2">"t_ground_kusuda"</span><span class="p">,</span>
         <span class="n">T_nominal</span><span class="o">=</span><span class="mf">273.15</span> <span class="o">+</span> <span class="mi">15</span><span class="p">,</span>
         <span class="n">p_nominal</span><span class="o">=</span><span class="mf">5e5</span><span class="p">,</span>
     <span class="p">)</span>
@@ -419,7 +419,7 @@
 
 
 <div class="viewcode-block" id="create_dirs"><a class="viewcode-back" href="../../../code/uesgraphs.examples.html#uesgraphs.examples.e11_model_generation_example.create_dirs">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">create_dirs</span><span class="p">(</span><span class="n">dir_project</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Creates `input`, `model`, `result` and `visualization` directories</span>
+<span class="w">    </span><span class="sd">"""Creates `input`, `model`, `result` and `visualization` directories</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -436,23 +436,23 @@
 <span class="sd">        Directory for result files</span>
 <span class="sd">    dir_visualization : str</span>
 <span class="sd">        Directory for plots</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">dir_project</span><span class="p">):</span>
         <span class="n">os</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">dir_project</span><span class="p">)</span>
 
-    <span class="n">dir_input</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">dir_project</span><span class="p">,</span> <span class="s2">&quot;input&quot;</span><span class="p">)</span>
+    <span class="n">dir_input</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">dir_project</span><span class="p">,</span> <span class="s2">"input"</span><span class="p">)</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">dir_input</span><span class="p">):</span>
         <span class="n">os</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">dir_input</span><span class="p">)</span>
-    <span class="n">dir_result</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">dir_project</span><span class="p">,</span> <span class="s2">&quot;result&quot;</span><span class="p">)</span>
+    <span class="n">dir_result</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">dir_project</span><span class="p">,</span> <span class="s2">"result"</span><span class="p">)</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">dir_result</span><span class="p">):</span>
         <span class="n">os</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">dir_result</span><span class="p">)</span>
-    <span class="n">dir_model</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">dir_project</span><span class="p">,</span> <span class="s2">&quot;model&quot;</span><span class="p">)</span>
+    <span class="n">dir_model</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">dir_project</span><span class="p">,</span> <span class="s2">"model"</span><span class="p">)</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">dir_model</span><span class="p">):</span>
         <span class="n">os</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">dir_model</span><span class="p">)</span>
-    <span class="n">dir_visualization</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">dir_project</span><span class="p">,</span> <span class="s2">&quot;visualization&quot;</span><span class="p">)</span>
+    <span class="n">dir_visualization</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">dir_project</span><span class="p">,</span> <span class="s2">"visualization"</span><span class="p">)</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">dir_visualization</span><span class="p">):</span>
         <span class="n">os</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">dir_visualization</span><span class="p">)</span>
-    <span class="n">dir_design</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">dir_input</span><span class="p">,</span> <span class="s2">&quot;design&quot;</span><span class="p">)</span>
+    <span class="n">dir_design</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">dir_input</span><span class="p">,</span> <span class="s2">"design"</span><span class="p">)</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">dir_design</span><span class="p">):</span>
         <span class="n">os</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">dir_design</span><span class="p">)</span>
 
@@ -461,7 +461,7 @@
 
 
 <span class="c1"># Main function</span>
-<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
     <span class="n">main</span><span class="p">()</span>
 </pre></div>
 

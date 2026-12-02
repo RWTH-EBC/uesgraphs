@@ -92,7 +92,7 @@
            <div itemprop="articleBody">
              
   <h1>Source code for uesgraphs.examples.e5_add_street_nodes_example</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;Usage of street nodes&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""Usage of street nodes"""</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">shapely.geometry</span><span class="w"> </span><span class="kn">import</span> <span class="n">Point</span>
@@ -106,11 +106,11 @@
 
 
 <div class="viewcode-block" id="street_nodes"><a class="viewcode-back" href="../../../code/uesgraphs.examples.html#uesgraphs.examples.e5_add_street_nodes_example.street_nodes">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">street_nodes</span><span class="p">():</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Tests the street nodes implementation</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Tests the street nodes implementation</span>
+<span class="sd">    """</span>
 
     <span class="c1"># Generate a workspace path.</span>
-    <span class="n">workspace</span> <span class="o">=</span> <span class="n">e1</span><span class="o">.</span><span class="n">workspace_example</span><span class="p">(</span><span class="s2">&quot;e5&quot;</span><span class="p">)</span>
+    <span class="n">workspace</span> <span class="o">=</span> <span class="n">e1</span><span class="o">.</span><span class="n">workspace_example</span><span class="p">(</span><span class="s2">"e5"</span><span class="p">)</span>
 
     <span class="c1"># Create two points</span>
 
@@ -143,11 +143,11 @@
     <span class="c1"># Printout street node names.</span>
 
     <span class="k">for</span> <span class="n">street_node</span> <span class="ow">in</span> <span class="n">this_district</span><span class="o">.</span><span class="n">nodelist_street</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Street node:&quot;</span><span class="p">,</span> <span class="n">street_node</span><span class="p">,</span> <span class="n">this_district</span><span class="o">.</span><span class="n">node</span><span class="p">[</span><span class="n">street_node</span><span class="p">])</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"Street node:"</span><span class="p">,</span> <span class="n">street_node</span><span class="p">,</span> <span class="n">this_district</span><span class="o">.</span><span class="n">node</span><span class="p">[</span><span class="n">street_node</span><span class="p">])</span>
 
     <span class="c1"># Storage path for visuals of streets.</span>
 
-    <span class="n">save_as</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">workspace</span><span class="p">,</span> <span class="s2">&quot;e5_Streets.png&quot;</span><span class="p">)</span>
+    <span class="n">save_as</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">workspace</span><span class="p">,</span> <span class="s2">"e5_Streets.png"</span><span class="p">)</span>
 
     <span class="c1"># To visualize the district network ug.Visuals is used. The visualization</span>
     <span class="c1"># output will be following the graph layout specified in the input uesgraph.</span>
@@ -160,10 +160,10 @@
 
 
 <span class="c1"># Main function</span>
-<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;**** Creating graph with street nodes ***&quot;</span><span class="p">)</span>
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"**** Creating graph with street nodes ***"</span><span class="p">)</span>
     <span class="n">main</span><span class="p">()</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;*** Done ***&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"*** Done ***"</span><span class="p">)</span>
 </pre></div>
 
            </div>

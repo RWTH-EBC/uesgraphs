@@ -107,7 +107,7 @@
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">uesgraphs.analyze.analysis_pp</span><span class="w"> </span><span class="kn">import</span> <span class="n">analysis_pp</span>
 
 <span class="c1"># 1. Import network from GeoJSON</span>
-<span class="n">sim_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">workspace</span><span class="p">,</span> <span class="s2">&quot;models&quot;</span><span class="p">,</span> <span class="s2">&quot;Sim20260402_101253&quot;</span><span class="p">)</span>
+<span class="n">sim_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">workspace</span><span class="p">,</span> <span class="s2">"models"</span><span class="p">,</span> <span class="s2">"Sim20260402_101253"</span><span class="p">)</span>
 
 <span class="c1"># 2. Generate pandapipes simulation</span>
 <span class="n">analysis</span> <span class="o">=</span> <span class="n">analysis_pp</span><span class="p">(</span><span class="n">root_path</span><span class="o">=</span><span class="n">Path</span><span class="p">(</span><span class="n">sim_path</span><span class="p">))</span>
@@ -122,7 +122,7 @@
 <span class="n">analysis</span><span class="o">.</span><span class="n">pipe_plots</span><span class="p">()</span>
 
 <span class="c1"># Retransforms the mass flow, in- and oultet temperatures and heat loss for all pipes to the geojson</span>
-<span class="n">analysis</span><span class="o">.</span><span class="n">retransform_pipe_geojson_data</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="n">sim_path</span><span class="p">)</span> <span class="o">/</span><span class="s2">&quot;network_full_new_simulation.geojson&quot;</span><span class="p">)</span>
+<span class="n">analysis</span><span class="o">.</span><span class="n">retransform_pipe_geojson_data</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="n">sim_path</span><span class="p">)</span> <span class="o">/</span><span class="s2">"network_full_new_simulation.geojson"</span><span class="p">)</span>
 
 <span class="c1"># Visualizes the mass flow, pressure drops, temperatures and pressures for the supply and return side in the network at a specific time step</span>
 <span class="n">analysis</span><span class="o">.</span><span class="n">visualize_network_results</span><span class="p">(</span><span class="n">time_index</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>

@@ -139,12 +139,12 @@
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">uesgraphs.systemmodels.templates</span><span class="w"> </span><span class="kn">import</span> <span class="n">UESTemplates</span>
 
 <span class="c1"># Example: Generate template for StaticPipe model</span>
-<span class="n">model_name</span> <span class="o">=</span> <span class="s2">&quot;AixLib.Fluid.DistrictHeatingCooling.Pipes.StaticPipe&quot;</span>
-<span class="n">model_type</span> <span class="o">=</span> <span class="s2">&quot;Pipe&quot;</span>
+<span class="n">model_name</span> <span class="o">=</span> <span class="s2">"AixLib.Fluid.DistrictHeatingCooling.Pipes.StaticPipe"</span>
+<span class="n">model_type</span> <span class="o">=</span> <span class="s2">"Pipe"</span>
 
 <span class="n">template</span> <span class="o">=</span> <span class="n">UESTemplates</span><span class="p">(</span><span class="n">model_name</span><span class="o">=</span><span class="n">model_name</span><span class="p">,</span> <span class="n">model_type</span><span class="o">=</span><span class="n">model_type</span><span class="p">)</span>
-<span class="n">template</span><span class="o">.</span><span class="n">generate_new_template</span><span class="p">(</span><span class="n">path_library</span><span class="o">=</span><span class="s2">&quot;path/to/AixLib/package.mo&quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Template saved at: </span><span class="si">{</span><span class="n">template</span><span class="o">.</span><span class="n">save_path</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="n">template</span><span class="o">.</span><span class="n">generate_new_template</span><span class="p">(</span><span class="n">path_library</span><span class="o">=</span><span class="s2">"path/to/AixLib/package.mo"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Template saved at: </span><span class="si">{</span><span class="n">template</span><span class="o">.</span><span class="n">save_path</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -154,19 +154,19 @@
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">uesgraphs.systemmodels.templates</span><span class="w"> </span><span class="kn">import</span> <span class="n">UESTemplates</span>
 
 <span class="n">models</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">&quot;Pipe&quot;</span><span class="p">:</span> <span class="p">[</span>
-        <span class="s2">&quot;AixLib.Fluid.DistrictHeatingCooling.Pipes.StaticPipe&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;AixLib.Fluid.FixedResistances.PlugFlowPipe&quot;</span><span class="p">,</span>
+    <span class="s2">"Pipe"</span><span class="p">:</span> <span class="p">[</span>
+        <span class="s2">"AixLib.Fluid.DistrictHeatingCooling.Pipes.StaticPipe"</span><span class="p">,</span>
+        <span class="s2">"AixLib.Fluid.FixedResistances.PlugFlowPipe"</span><span class="p">,</span>
     <span class="p">],</span>
-    <span class="s2">&quot;Demand&quot;</span><span class="p">:</span> <span class="p">[</span>
-        <span class="s2">&quot;AixLib.Fluid.DistrictHeatingCooling.Demands.OpenLoop.VarTSupplyDp&quot;</span><span class="p">,</span>
+    <span class="s2">"Demand"</span><span class="p">:</span> <span class="p">[</span>
+        <span class="s2">"AixLib.Fluid.DistrictHeatingCooling.Demands.OpenLoop.VarTSupplyDp"</span><span class="p">,</span>
     <span class="p">]</span>
 <span class="p">}</span>
 
 <span class="n">results</span> <span class="o">=</span> <span class="n">UESTemplates</span><span class="o">.</span><span class="n">generate_bulk</span><span class="p">(</span>
     <span class="n">models</span><span class="p">,</span>
-    <span class="n">library_path</span><span class="o">=</span><span class="s2">&quot;/path/to/AixLib/package.mo&quot;</span><span class="p">,</span>
-    <span class="n">workspace</span><span class="o">=</span><span class="s2">&quot;./templates&quot;</span>
+    <span class="n">library_path</span><span class="o">=</span><span class="s2">"/path/to/AixLib/package.mo"</span><span class="p">,</span>
+    <span class="n">workspace</span><span class="o">=</span><span class="s2">"./templates"</span>
 <span class="p">)</span>
 </pre></div>
 </div>

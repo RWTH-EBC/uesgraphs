@@ -126,21 +126,21 @@
      <span class="n">network_path</span><span class="o">=</span><span class="n">network_geojson</span><span class="p">,</span>
      <span class="n">buildings_path</span><span class="o">=</span><span class="n">buildings_geojson</span><span class="p">,</span>
      <span class="n">supply_path</span><span class="o">=</span><span class="n">supply_geojson</span><span class="p">,</span>
-     <span class="n">name</span><span class="o">=</span><span class="s1">&#39;simple_district&#39;</span><span class="p">,</span>
-     <span class="n">save_path</span><span class="o">=</span><span class="s2">&quot;./output&quot;</span><span class="p">,</span>
+     <span class="n">name</span><span class="o">=</span><span class="s1">'simple_district'</span><span class="p">,</span>
+     <span class="n">save_path</span><span class="o">=</span><span class="s2">"./output"</span><span class="p">,</span>
      <span class="n">generate_visualizations</span><span class="o">=</span><span class="kc">False</span>
  <span class="p">)</span>
 
 <span class="c1"># 2. Generate pandapipes simulation</span>
 <span class="n">uesgraph_to_pandapipes</span><span class="p">(</span>
     <span class="n">uesgraph</span><span class="o">=</span><span class="n">graph</span><span class="p">,</span>
-    <span class="n">sim_setup_path</span><span class="o">=</span><span class="s2">&quot;config.xlsx&quot;</span><span class="p">,</span>               <span class="c1"># Excel configuration</span>
-    <span class="n">workspace</span><span class="o">=</span><span class="s2">&quot;./output&quot;</span><span class="p">,</span>                       <span class="c1"># Output directory</span>
+    <span class="n">sim_setup_path</span><span class="o">=</span><span class="s2">"config.xlsx"</span><span class="p">,</span>               <span class="c1"># Excel configuration</span>
+    <span class="n">workspace</span><span class="o">=</span><span class="s2">"./output"</span><span class="p">,</span>                       <span class="c1"># Output directory</span>
     <span class="n">simplification_level</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>                     <span class="c1"># Network simplification (0 = none)</span>
-    <span class="n">input_heating</span><span class="o">=</span><span class="s2">&quot;demands_heating.csv&quot;</span><span class="p">,</span>        <span class="c1"># Heating demand profile</span>
-    <span class="n">input_dhw</span><span class="o">=</span><span class="s2">&quot;demands_dhw.csv&quot;</span><span class="p">,</span>                <span class="c1"># DHW demand profile</span>
-    <span class="n">input_cooling</span><span class="o">=</span><span class="s2">&quot;demands_cooling.csv&quot;</span><span class="p">,</span>        <span class="c1"># Cooling demand profile</span>
-    <span class="n">ground_temp_path</span><span class="o">=</span><span class="s2">&quot;ground_temperature.csv&quot;</span>   <span class="c1"># Ground temperature data</span>
+    <span class="n">input_heating</span><span class="o">=</span><span class="s2">"demands_heating.csv"</span><span class="p">,</span>        <span class="c1"># Heating demand profile</span>
+    <span class="n">input_dhw</span><span class="o">=</span><span class="s2">"demands_dhw.csv"</span><span class="p">,</span>                <span class="c1"># DHW demand profile</span>
+    <span class="n">input_cooling</span><span class="o">=</span><span class="s2">"demands_cooling.csv"</span><span class="p">,</span>        <span class="c1"># Cooling demand profile</span>
+    <span class="n">ground_temp_path</span><span class="o">=</span><span class="s2">"ground_temperature.csv"</span>   <span class="c1"># Ground temperature data</span>
 <span class="p">)</span>
 </pre></div>
 </div>
@@ -149,14 +149,14 @@
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">uesgraphs.systemmodels_pp.utilities</span><span class="w"> </span><span class="kn">import</span> <span class="n">uesgraph_to_pandapipes</span>
 
 <span class="n">uesgraph_to_pandapipes</span><span class="p">(</span>
-    <span class="n">uesgraph</span><span class="o">=</span><span class="s2">&quot;network.json&quot;</span><span class="p">,</span>        <span class="c1"># Your existing JSON file</span>
-    <span class="n">sim_setup_path</span><span class="o">=</span><span class="s2">&quot;config.xlsx&quot;</span><span class="p">,</span>
-    <span class="n">workspace</span><span class="o">=</span><span class="s2">&quot;./output&quot;</span><span class="p">,</span>
+    <span class="n">uesgraph</span><span class="o">=</span><span class="s2">"network.json"</span><span class="p">,</span>        <span class="c1"># Your existing JSON file</span>
+    <span class="n">sim_setup_path</span><span class="o">=</span><span class="s2">"config.xlsx"</span><span class="p">,</span>
+    <span class="n">workspace</span><span class="o">=</span><span class="s2">"./output"</span><span class="p">,</span>
     <span class="n">simplification_level</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
-    <span class="n">input_heating</span><span class="o">=</span><span class="s2">&quot;demands_heating.csv&quot;</span><span class="p">,</span>
-    <span class="n">input_dhw</span><span class="o">=</span><span class="s2">&quot;demands_dhw.csv&quot;</span><span class="p">,</span>
-    <span class="n">input_cooling</span><span class="o">=</span><span class="s2">&quot;demands_cooling.csv&quot;</span><span class="p">,</span>
-    <span class="n">ground_temp_path</span><span class="o">=</span><span class="s2">&quot;ground_temperature.csv&quot;</span>
+    <span class="n">input_heating</span><span class="o">=</span><span class="s2">"demands_heating.csv"</span><span class="p">,</span>
+    <span class="n">input_dhw</span><span class="o">=</span><span class="s2">"demands_dhw.csv"</span><span class="p">,</span>
+    <span class="n">input_cooling</span><span class="o">=</span><span class="s2">"demands_cooling.csv"</span><span class="p">,</span>
+    <span class="n">ground_temp_path</span><span class="o">=</span><span class="s2">"ground_temperature.csv"</span>
 <span class="p">)</span>
 </pre></div>
 </div>

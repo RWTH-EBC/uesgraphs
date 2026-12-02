@@ -98,14 +98,14 @@
 <span class="kn">import</span><span class="w"> </span><span class="nn">importlib.metadata</span>
 
 <span class="k">try</span><span class="p">:</span>
-    <span class="n">__version__</span> <span class="o">=</span> <span class="n">importlib</span><span class="o">.</span><span class="n">metadata</span><span class="o">.</span><span class="n">version</span><span class="p">(</span><span class="s2">&quot;uesgraphs&quot;</span><span class="p">)</span>
+    <span class="n">__version__</span> <span class="o">=</span> <span class="n">importlib</span><span class="o">.</span><span class="n">metadata</span><span class="o">.</span><span class="n">version</span><span class="p">(</span><span class="s2">"uesgraphs"</span><span class="p">)</span>
 <span class="k">except</span> <span class="n">importlib</span><span class="o">.</span><span class="n">metadata</span><span class="o">.</span><span class="n">PackageNotFoundError</span><span class="p">:</span>
     <span class="c1"># Fallback for development installations or when package is not installed</span>
-    <span class="n">__version__</span> <span class="o">=</span> <span class="s2">&quot;0.0.0+unknown&quot;</span>
+    <span class="n">__version__</span> <span class="o">=</span> <span class="s2">"0.0.0+unknown"</span>
 
 <span class="c1">#Aixlib compatibility</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">_get_aixlib_version</span><span class="p">():</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Reads the compatible AixLib version to this uesgraphs installation from pyproject.toml file.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Reads the compatible AixLib version to this uesgraphs installation from pyproject.toml file."""</span>
     <span class="k">try</span><span class="p">:</span>
         <span class="kn">import</span><span class="w"> </span><span class="nn">tomllib</span> <span class="c1"># Python 3.11+</span>
     <span class="k">except</span> <span class="ne">ImportError</span><span class="p">:</span>
@@ -114,22 +114,22 @@
     <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 
     <span class="k">try</span><span class="p">:</span>
-        <span class="n">path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">parent</span> <span class="o">/</span> <span class="s2">&quot;pyproject.toml&quot;</span>
-        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="s2">&quot;rb&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="n">path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">parent</span> <span class="o">/</span> <span class="s2">"pyproject.toml"</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="s2">"rb"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
             <span class="n">data</span> <span class="o">=</span> <span class="n">tomllib</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">data</span><span class="p">[</span><span class="s2">&quot;tool&quot;</span><span class="p">][</span><span class="s2">&quot;aixlib&quot;</span><span class="p">][</span><span class="s2">&quot;compatible_aixlib_version&quot;</span><span class="p">]</span>
+        <span class="k">return</span> <span class="n">data</span><span class="p">[</span><span class="s2">"tool"</span><span class="p">][</span><span class="s2">"aixlib"</span><span class="p">][</span><span class="s2">"compatible_aixlib_version"</span><span class="p">]</span>
     <span class="k">except</span> <span class="p">(</span><span class="ne">FileNotFoundError</span><span class="p">,</span> <span class="ne">KeyError</span><span class="p">):</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Warning: Could not read compatible AixLib version from pyproject.toml at </span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">.&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Warning: Could not read compatible AixLib version from pyproject.toml at </span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">."</span><span class="p">)</span>
         <span class="k">return</span> <span class="kc">None</span>
     
 <span class="c1"># Set the compatible AixLib version</span>
 <span class="n">__compatible_aixlib_version</span> <span class="o">=</span> <span class="n">_get_aixlib_version</span><span class="p">()</span>
 
 <div class="viewcode-block" id="get_versioning_info"><a class="viewcode-back" href="../code/uesgraphs.html#uesgraphs.get_versioning_info">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">get_versioning_info</span><span class="p">():</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Returns the versioning information of uesgraphs.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Returns the versioning information of uesgraphs."""</span>
     <span class="k">return</span> <span class="p">{</span>
-        <span class="s2">&quot;uesgraphs_version&quot;</span><span class="p">:</span> <span class="n">__version__</span><span class="p">,</span>
-        <span class="s2">&quot;compatible_aixlib_version&quot;</span><span class="p">:</span> <span class="n">__compatible_aixlib_version</span>
+        <span class="s2">"uesgraphs_version"</span><span class="p">:</span> <span class="n">__version__</span><span class="p">,</span>
+        <span class="s2">"compatible_aixlib_version"</span><span class="p">:</span> <span class="n">__compatible_aixlib_version</span>
     <span class="p">}</span></div>
 </pre></div>
 

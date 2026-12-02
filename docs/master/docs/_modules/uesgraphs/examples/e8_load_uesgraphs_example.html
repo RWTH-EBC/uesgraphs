@@ -93,7 +93,7 @@
              
   <h1>Source code for uesgraphs.examples.e8_load_uesgraphs_example</h1><div class="highlight"><pre>
 <span></span>
-<span class="sd">&quot;&quot;&quot;How to load UESGraphs from JSON and OSM files.&quot;&quot;&quot;</span>
+<span class="sd">"""How to load UESGraphs from JSON and OSM files."""</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">uesgraphs</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ug</span>
@@ -101,11 +101,11 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">uesgraphs.examples</span><span class="w"> </span><span class="kn">import</span> <span class="n">e1_readme_example</span> <span class="k">as</span> <span class="n">e1</span>
 
 <div class="viewcode-block" id="main"><a class="viewcode-back" href="../../../code/uesgraphs.examples.html#uesgraphs.examples.e8_load_uesgraphs_example.main">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Main function.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Main function."""</span>
     <span class="n">load_json</span><span class="p">()</span>
     <span class="n">osm_import</span> <span class="o">=</span> <span class="n">load_osm</span><span class="p">()</span>
     <span class="n">ug</span><span class="o">.</span><span class="n">Visuals</span><span class="p">(</span><span class="n">osm_import</span><span class="p">)</span><span class="o">.</span><span class="n">show_network</span><span class="p">(</span>
-        <span class="n">save_as</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">e1</span><span class="o">.</span><span class="n">workspace_example</span><span class="p">(</span><span class="s2">&quot;e8&quot;</span><span class="p">),</span> <span class="s2">&quot;e8_osm_import.png&quot;</span><span class="p">),</span> <span class="n">scaling_factor</span><span class="o">=</span><span class="mi">30</span>
+        <span class="n">save_as</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">e1</span><span class="o">.</span><span class="n">workspace_example</span><span class="p">(</span><span class="s2">"e8"</span><span class="p">),</span> <span class="s2">"e8_osm_import.png"</span><span class="p">),</span> <span class="n">scaling_factor</span><span class="o">=</span><span class="mi">30</span>
     <span class="p">)</span>
 
     <span class="n">graph</span> <span class="o">=</span> <span class="n">ug</span><span class="o">.</span><span class="n">UESGraph</span><span class="p">()</span>
@@ -113,44 +113,44 @@
 
 
 <div class="viewcode-block" id="load_json"><a class="viewcode-back" href="../../../code/uesgraphs.examples.html#uesgraphs.examples.e8_load_uesgraphs_example.load_json">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">load_json</span><span class="p">():</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Loads a nodes.json and plots it.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Loads a nodes.json and plots it."""</span>
 
     <span class="c1"># Path to JSON file.</span>
 
     <span class="n">dir_this</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="vm">__file__</span><span class="p">))</span>
     <span class="n">dir_src</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">dir_this</span><span class="p">))</span>
-    <span class="n">dir_data</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">dir_src</span><span class="p">,</span> <span class="s2">&quot;data&quot;</span><span class="p">))</span>
-    <span class="n">abs_file</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">dir_data</span><span class="p">,</span> <span class="s2">&quot;only_heating.json&quot;</span><span class="p">))</span>
+    <span class="n">dir_data</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">dir_src</span><span class="p">,</span> <span class="s2">"data"</span><span class="p">))</span>
+    <span class="n">abs_file</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">dir_data</span><span class="p">,</span> <span class="s2">"only_heating.json"</span><span class="p">))</span>
 
     <span class="n">example_district</span> <span class="o">=</span> <span class="n">ug</span><span class="o">.</span><span class="n">UESGraph</span><span class="p">()</span>
 
     <span class="c1"># To import the network data from a JSON file the from_json function is</span>
     <span class="c1"># used. This function contains three parameters. In path the information</span>
     <span class="c1"># where to find input file is given. network_type specifies the type of</span>
-    <span class="c1"># the destination network as {&#39;heating&#39;, &#39;cooling&#39;, &#39;electricity&#39;, &#39;gas&#39;,</span>
-    <span class="c1"># &#39;others&#39;}. The third parameter check_overlap is &#39;false&#39; by default. To</span>
+    <span class="c1"># the destination network as {'heating', 'cooling', 'electricity', 'gas',</span>
+    <span class="c1"># 'others'}. The third parameter check_overlap is 'false' by default. To</span>
     <span class="c1"># check if network node positions overlap existing network nodes set it</span>
-    <span class="c1"># &#39;true&#39;. Below a JSON file is imported from &#39;abs_file&#39; as a heating</span>
+    <span class="c1"># 'true'. Below a JSON file is imported from 'abs_file' as a heating</span>
     <span class="c1"># network.</span>
 
-    <span class="n">example_district</span><span class="o">.</span><span class="n">from_json</span><span class="p">(</span><span class="n">path</span><span class="o">=</span><span class="n">abs_file</span><span class="p">,</span> <span class="n">network_type</span><span class="o">=</span><span class="s2">&quot;heating&quot;</span><span class="p">)</span>
+    <span class="n">example_district</span><span class="o">.</span><span class="n">from_json</span><span class="p">(</span><span class="n">path</span><span class="o">=</span><span class="n">abs_file</span><span class="p">,</span> <span class="n">network_type</span><span class="o">=</span><span class="s2">"heating"</span><span class="p">)</span>
 
-    <span class="n">workspace</span> <span class="o">=</span> <span class="n">e1</span><span class="o">.</span><span class="n">workspace_example</span><span class="p">(</span><span class="s2">&quot;e8&quot;</span><span class="p">)</span>
-    <span class="c1"># For a custom name change None to &quot;Your custom name&quot;</span>
+    <span class="n">workspace</span> <span class="o">=</span> <span class="n">e1</span><span class="o">.</span><span class="n">workspace_example</span><span class="p">(</span><span class="s2">"e8"</span><span class="p">)</span>
+    <span class="c1"># For a custom name change None to "Your custom name"</span>
 
     <span class="n">scaling_factor</span> <span class="o">=</span> <span class="mi">10</span>
 
     <span class="c1"># Plot full network layout</span>
 
-    <span class="n">save_as</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">workspace</span><span class="p">,</span> <span class="s2">&quot;e8_example_district.png&quot;</span><span class="p">)</span>
+    <span class="n">save_as</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">workspace</span><span class="p">,</span> <span class="s2">"e8_example_district.png"</span><span class="p">)</span>
     <span class="n">vis</span> <span class="o">=</span> <span class="n">ug</span><span class="o">.</span><span class="n">Visuals</span><span class="p">(</span><span class="n">example_district</span><span class="p">)</span>
     <span class="n">vis</span><span class="o">.</span><span class="n">show_network</span><span class="p">(</span><span class="n">save_as</span><span class="o">=</span><span class="n">save_as</span><span class="p">,</span> <span class="n">show_plot</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">scaling_factor</span><span class="o">=</span><span class="n">scaling_factor</span><span class="p">)</span>
 
-    <span class="nb">print</span><span class="p">(</span><span class="n">example_district</span><span class="o">.</span><span class="n">calc_network_length</span><span class="p">(</span><span class="s2">&quot;heating&quot;</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">example_district</span><span class="o">.</span><span class="n">calc_network_length</span><span class="p">(</span><span class="s2">"heating"</span><span class="p">))</span>
 
     <span class="c1"># Plot simple network layout</span>
 
-    <span class="n">save_as</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">workspace</span><span class="p">,</span> <span class="s2">&quot;e8_simplified_district.png&quot;</span><span class="p">)</span>
+    <span class="n">save_as</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">workspace</span><span class="p">,</span> <span class="s2">"e8_simplified_district.png"</span><span class="p">)</span>
     <span class="n">vis</span> <span class="o">=</span> <span class="n">ug</span><span class="o">.</span><span class="n">Visuals</span><span class="p">(</span><span class="n">example_district</span><span class="p">)</span>
     <span class="n">vis</span><span class="o">.</span><span class="n">show_network</span><span class="p">(</span>
         <span class="n">save_as</span><span class="o">=</span><span class="n">save_as</span><span class="p">,</span> <span class="n">show_plot</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">scaling_factor</span><span class="o">=</span><span class="n">scaling_factor</span><span class="p">,</span> <span class="n">simple</span><span class="o">=</span><span class="kc">True</span>
@@ -160,14 +160,14 @@
 
 
 <div class="viewcode-block" id="load_osm"><a class="viewcode-back" href="../../../code/uesgraphs.examples.html#uesgraphs.examples.e8_load_uesgraphs_example.load_osm">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">load_osm</span><span class="p">():</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Loads an osm file and plots it.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Loads an osm file and plots it."""</span>
 
     <span class="c1"># Path to OSM file.</span>
 
     <span class="n">dir_this</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="vm">__file__</span><span class="p">))</span>
     <span class="n">dir_src</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">dir_this</span><span class="p">))</span>
-    <span class="n">dir_data</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">dir_src</span><span class="p">,</span> <span class="s2">&quot;data&quot;</span><span class="p">))</span>
-    <span class="n">abs_file</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">dir_data</span><span class="p">,</span> <span class="s2">&quot;campus_melaten.osm&quot;</span><span class="p">))</span>
+    <span class="n">dir_data</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">dir_src</span><span class="p">,</span> <span class="s2">"data"</span><span class="p">))</span>
+    <span class="n">abs_file</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">dir_data</span><span class="p">,</span> <span class="s2">"campus_melaten.osm"</span><span class="p">))</span>
 
     <span class="n">example_district</span> <span class="o">=</span> <span class="n">ug</span><span class="o">.</span><span class="n">UESGraph</span><span class="p">()</span>
 
@@ -178,20 +178,20 @@
     <span class="c1"># the city boundary will be extracted from the osm file and only nodes</span>
     <span class="c1"># within this boundary will be accepted. The transform_positions parameter</span>
     <span class="c1"># decides whether the position data should be transfomed to coordinates</span>
-    <span class="c1"># using metric system. By default it is set &#39;true&#39;. If it is set &#39;false&#39;</span>
+    <span class="c1"># using metric system. By default it is set 'true'. If it is set 'false'</span>
     <span class="c1"># the positions will remain in longitude and latitude as read from the</span>
     <span class="c1"># OSM file.</span>
 
-    <span class="n">example_district</span><span class="o">.</span><span class="n">from_osm</span><span class="p">(</span><span class="n">osm_file</span><span class="o">=</span><span class="n">abs_file</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;Melaten&quot;</span><span class="p">,</span> <span class="n">check_boundary</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">example_district</span><span class="o">.</span><span class="n">from_osm</span><span class="p">(</span><span class="n">osm_file</span><span class="o">=</span><span class="n">abs_file</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"Melaten"</span><span class="p">,</span> <span class="n">check_boundary</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 
     <span class="k">return</span> <span class="n">example_district</span></div>
 
 
 <span class="c1"># Main function</span>
-<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;*** Loading dhc graph ***&quot;</span><span class="p">)</span>
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"*** Loading dhc graph ***"</span><span class="p">)</span>
     <span class="n">main</span><span class="p">()</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;*** Done ***&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"*** Done ***"</span><span class="p">)</span>
 </pre></div>
 
            </div>

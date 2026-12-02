@@ -95,7 +95,7 @@
 <span></span><span class="kn">import</span><span class="w"> </span><span class="nn">itertools</span>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">get_pipes_for_node</span><span class="p">(</span><span class="n">graph_sysm</span><span class="p">,</span> <span class="n">node_id</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Identifies all pipes in the system model graph connected to a specified node in the</span>
 <span class="sd">    uesgraphs</span>
 <span class="sd">    Args:</span>
@@ -104,15 +104,15 @@
 <span class="sd">                                     connections are edges</span>
 <span class="sd">        node_id (str): The ID or name of the node for which to find connected pipes</span>
 <span class="sd">    </span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">relevant_pipes</span> <span class="o">=</span> <span class="p">[]</span>
     <span class="k">for</span> <span class="n">pipe</span> <span class="ow">in</span> <span class="n">graph_sysm</span><span class="o">.</span><span class="n">nodelist_pipe</span><span class="p">:</span>
-        <span class="k">if</span> <span class="n">graph_sysm</span><span class="o">.</span><span class="n">nodes</span><span class="p">[</span><span class="n">pipe</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;node_0&quot;</span><span class="p">)</span> <span class="o">==</span> <span class="n">node_id</span> <span class="ow">or</span> <span class="n">graph_sysm</span><span class="o">.</span><span class="n">nodes</span><span class="p">[</span><span class="n">pipe</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;node_1&quot;</span><span class="p">)</span> <span class="o">==</span> <span class="n">node_id</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">graph_sysm</span><span class="o">.</span><span class="n">nodes</span><span class="p">[</span><span class="n">pipe</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"node_0"</span><span class="p">)</span> <span class="o">==</span> <span class="n">node_id</span> <span class="ow">or</span> <span class="n">graph_sysm</span><span class="o">.</span><span class="n">nodes</span><span class="p">[</span><span class="n">pipe</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"node_1"</span><span class="p">)</span> <span class="o">==</span> <span class="n">node_id</span><span class="p">:</span>
             <span class="n">relevant_pipes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">pipe</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">relevant_pipes</span>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">get_ports_for_network_node</span><span class="p">(</span><span class="n">graph_sysm</span><span class="p">,</span> <span class="n">pipe_nodes_sysm</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Identifies all unique connection ports for a set of pipes that form a node in the UES graph.</span>
 
 <span class="sd">    This function addresses the mapping between two different graph representations:</span>
@@ -135,7 +135,7 @@
 <span class="sd">    Returns:</span>
 <span class="sd">        set: All unique port identifiers where these pipes connect, representing points </span>
 <span class="sd">             with identical states in the physical model</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="c1"># Collect all unique ports connected to this node (set avoids duplicates)</span>
     <span class="n">ports_per_node</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
 
@@ -145,13 +145,13 @@
         <span class="k">if</span> <span class="n">graph_sysm</span><span class="o">.</span><span class="n">has_edge</span><span class="p">(</span><span class="n">edge1</span><span class="p">,</span> <span class="n">edge2</span><span class="p">):</span>
             <span class="c1"># Add the connection ports to our collection</span>
             <span class="c1"># These ports represent points with identical state in the model</span>
-            <span class="n">ports_per_node</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">graph_sysm</span><span class="o">.</span><span class="n">edges</span><span class="p">[</span><span class="n">edge1</span><span class="p">,</span> <span class="n">edge2</span><span class="p">][</span><span class="s1">&#39;con1&#39;</span><span class="p">])</span>
-            <span class="n">ports_per_node</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">graph_sysm</span><span class="o">.</span><span class="n">edges</span><span class="p">[</span><span class="n">edge1</span><span class="p">,</span> <span class="n">edge2</span><span class="p">][</span><span class="s1">&#39;con2&#39;</span><span class="p">])</span>
+            <span class="n">ports_per_node</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">graph_sysm</span><span class="o">.</span><span class="n">edges</span><span class="p">[</span><span class="n">edge1</span><span class="p">,</span> <span class="n">edge2</span><span class="p">][</span><span class="s1">'con1'</span><span class="p">])</span>
+            <span class="n">ports_per_node</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">graph_sysm</span><span class="o">.</span><span class="n">edges</span><span class="p">[</span><span class="n">edge1</span><span class="p">,</span> <span class="n">edge2</span><span class="p">][</span><span class="s1">'con2'</span><span class="p">])</span>
             
     <span class="k">return</span> <span class="n">ports_per_node</span>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">get_ports_for_bldg_node</span><span class="p">(</span><span class="n">graph_sysm</span><span class="p">,</span><span class="n">name</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Identifies the connection ports for a building node (consumer or supplier).</span>
 <span class="sd">    </span>
 <span class="sd">    Building nodes are special terminal nodes that have only one pipe connection.</span>
@@ -164,24 +164,24 @@
 <span class="sd">        name: str: The name of the building node for which to find connected ports</span>
 <span class="sd">    Returns:</span>
 <span class="sd">        set: A set of ports connected to the building node</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">for</span> <span class="n">bldg_model</span> <span class="ow">in</span> <span class="n">graph_sysm</span><span class="o">.</span><span class="n">nodelist_building</span><span class="p">:</span>
         <span class="n">ports_per_bldg</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
         <span class="c1"># Find the building node in system model graph that matches the uesgraph node</span>
-        <span class="k">if</span> <span class="n">name</span> <span class="o">==</span> <span class="n">graph_sysm</span><span class="o">.</span><span class="n">nodes</span><span class="p">[</span><span class="n">bldg_model</span><span class="p">][</span><span class="s2">&quot;name&quot;</span><span class="p">]:</span>
+        <span class="k">if</span> <span class="n">name</span> <span class="o">==</span> <span class="n">graph_sysm</span><span class="o">.</span><span class="n">nodes</span><span class="p">[</span><span class="n">bldg_model</span><span class="p">][</span><span class="s2">"name"</span><span class="p">]:</span>
             <span class="c1"># Get the edges connected to the building node</span>
             <span class="n">adj_edges</span> <span class="o">=</span> <span class="n">graph_sysm</span><span class="o">.</span><span class="n">edges</span><span class="p">(</span><span class="n">bldg_model</span><span class="p">)</span>
             <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">adj_edges</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
-                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Interesting case, cause multiple pipes are connected to building </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Interesting case, cause multiple pipes are connected to building </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
             <span class="c1"># Since edges in the system models graph correspond to nodes in uesgraph both connections </span>
                 <span class="c1"># should get the same simulation results</span>
             <span class="k">for</span> <span class="n">edge</span> <span class="ow">in</span> <span class="n">adj_edges</span><span class="p">:</span>
-                <span class="n">ports_per_bldg</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">graph_sysm</span><span class="o">.</span><span class="n">edges</span><span class="p">[</span><span class="n">edge</span><span class="p">][</span><span class="s1">&#39;con1&#39;</span><span class="p">])</span>
-                <span class="n">ports_per_bldg</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">graph_sysm</span><span class="o">.</span><span class="n">edges</span><span class="p">[</span><span class="n">edge</span><span class="p">][</span><span class="s1">&#39;con2&#39;</span><span class="p">])</span>
+                <span class="n">ports_per_bldg</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">graph_sysm</span><span class="o">.</span><span class="n">edges</span><span class="p">[</span><span class="n">edge</span><span class="p">][</span><span class="s1">'con1'</span><span class="p">])</span>
+                <span class="n">ports_per_bldg</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">graph_sysm</span><span class="o">.</span><span class="n">edges</span><span class="p">[</span><span class="n">edge</span><span class="p">][</span><span class="s1">'con2'</span><span class="p">])</span>
             <span class="k">return</span> <span class="n">ports_per_bldg</span>
         
 <span class="k">def</span><span class="w"> </span><span class="nf">validate_structural_node_port_mapping</span><span class="p">(</span><span class="n">uesgraph</span><span class="p">,</span> <span class="n">node_to_ports_mapping</span><span class="p">):</span>
-<span class="w">   </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">   </span><span class="sd">"""</span>
 <span class="sd">   Validates the structural integrity of the node-to-ports mapping.</span>
 <span class="sd">   </span>
 <span class="sd">   This function performs a structural validation only, checking that:</span>
@@ -199,24 +199,24 @@
 <span class="sd">   Raises:</span>
 <span class="sd">       ValueError: If any structural validation criteria are not met, with specific</span>
 <span class="sd">                  details about which nodes failed validation and why</span>
-<span class="sd">   &quot;&quot;&quot;</span>
+<span class="sd">   """</span>
    <span class="c1"># Check 1: All nodes from the UES graph must be present in the mapping</span>
    <span class="n">missing_nodes</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">uesgraph</span><span class="o">.</span><span class="n">nodes</span><span class="p">)</span> <span class="o">-</span> <span class="nb">set</span><span class="p">(</span><span class="n">node_to_ports_mapping</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
    <span class="k">if</span> <span class="n">missing_nodes</span><span class="p">:</span>
-       <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Missing port mappings for nodes: </span><span class="si">{</span><span class="n">missing_nodes</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+       <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Missing port mappings for nodes: </span><span class="si">{</span><span class="n">missing_nodes</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
    
    <span class="c1"># Check 2: All nodes should have at least two ports (minimum requirement for connections)</span>
    <span class="n">invalid_nodes</span> <span class="o">=</span> <span class="p">[]</span>
    <span class="k">for</span> <span class="n">node</span><span class="p">,</span> <span class="n">ports</span> <span class="ow">in</span> <span class="n">node_to_ports_mapping</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
        <span class="c1"># Every connection needs at least two ports</span>
        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">ports</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
-           <span class="n">invalid_nodes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Node </span><span class="si">{</span><span class="n">node</span><span class="si">}</span><span class="s2"> has only </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">ports</span><span class="p">)</span><span class="si">}</span><span class="s2"> ports, minimum required is 2&quot;</span><span class="p">)</span>
+           <span class="n">invalid_nodes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Node </span><span class="si">{</span><span class="n">node</span><span class="si">}</span><span class="s2"> has only </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">ports</span><span class="p">)</span><span class="si">}</span><span class="s2"> ports, minimum required is 2"</span><span class="p">)</span>
    
    <span class="k">if</span> <span class="n">invalid_nodes</span><span class="p">:</span>
-       <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Structural validation failed:</span><span class="se">\n</span><span class="s2">&quot;</span> <span class="o">+</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">invalid_nodes</span><span class="p">))</span>
+       <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Structural validation failed:</span><span class="se">\n</span><span class="s2">"</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">invalid_nodes</span><span class="p">))</span>
    
 <div class="viewcode-block" id="map_system_model_to_uesgraph"><a class="viewcode-back" href="../../../../code/uesgraphs.analyze.html#uesgraphs.analyze.map_system_model_to_uesgraph">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">map_system_model_to_uesgraph</span><span class="p">(</span><span class="n">graph_sysm</span><span class="p">,</span><span class="n">uesgraph</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Maps each node in the UES graph to its corresponding ports in the system model graph.</span>
 <span class="sd">    </span>
 <span class="sd">    This function handles the transformation between two different graph representations:</span>
@@ -237,23 +237,23 @@
 <span class="sd">        </span>
 <span class="sd">    Raises:</span>
 <span class="sd">        ValueError: If a non-building node has only one pipe connection (open end)</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">node_to_ports_mapping</span> <span class="o">=</span> <span class="p">{}</span>
     
     <span class="c1"># Iterate over all nodes in the UES graph</span>
     <span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="n">uesgraph</span><span class="o">.</span><span class="n">nodes</span><span class="p">:</span>
-        <span class="n">name</span> <span class="o">=</span> <span class="n">uesgraph</span><span class="o">.</span><span class="n">nodes</span><span class="p">[</span><span class="n">node</span><span class="p">][</span><span class="s2">&quot;name&quot;</span><span class="p">]</span>
+        <span class="n">name</span> <span class="o">=</span> <span class="n">uesgraph</span><span class="o">.</span><span class="n">nodes</span><span class="p">[</span><span class="n">node</span><span class="p">][</span><span class="s2">"name"</span><span class="p">]</span>
         <span class="c1"># Get all pipes connected to this node in the system model</span>
         <span class="n">relevant_pipes</span> <span class="o">=</span> <span class="n">get_pipes_for_node</span><span class="p">(</span><span class="n">graph_sysm</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
-        <span class="c1">#print(f&quot;For node {node} found {relevant_pipes} pipes&quot;)</span>
+        <span class="c1">#print(f"For node {node} found {relevant_pipes} pipes")</span>
         
         <span class="c1"># Handle based on the number of connected pipes</span>
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">relevant_pipes</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
             <span class="c1"># Terminal nodes should only be buildings (consumers or suppliers)</span>
-            <span class="k">if</span> <span class="n">uesgraph</span><span class="o">.</span><span class="n">nodes</span><span class="p">[</span><span class="n">node</span><span class="p">][</span><span class="s2">&quot;node_type&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;building&quot;</span><span class="p">:</span>    
+            <span class="k">if</span> <span class="n">uesgraph</span><span class="o">.</span><span class="n">nodes</span><span class="p">[</span><span class="n">node</span><span class="p">][</span><span class="s2">"node_type"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"building"</span><span class="p">:</span>    
                 <span class="n">node_to_ports_mapping</span><span class="p">[</span><span class="n">node</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">get_ports_for_bldg_node</span><span class="p">(</span><span class="n">graph_sysm</span><span class="p">,</span> <span class="n">name</span><span class="p">))</span>
             <span class="k">else</span><span class="p">:</span>
-                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Node </span><span class="si">{</span><span class="n">node</span><span class="si">}</span><span class="s2"> has an open end, meaning just one pipe is connected to it, while its not a consumer or supplier&quot;</span><span class="p">)</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Node </span><span class="si">{</span><span class="n">node</span><span class="si">}</span><span class="s2"> has an open end, meaning just one pipe is connected to it, while its not a consumer or supplier"</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="c1"># For junction nodes, find all unique ports connected to the pipes</span>
             <span class="n">node_to_ports_mapping</span><span class="p">[</span><span class="n">node</span><span class="p">]</span><span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">get_ports_for_network_node</span><span class="p">(</span><span class="n">graph_sysm</span><span class="p">,</span> <span class="n">relevant_pipes</span><span class="p">))</span>

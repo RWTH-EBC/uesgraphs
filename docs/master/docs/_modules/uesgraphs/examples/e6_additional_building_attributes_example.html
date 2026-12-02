@@ -92,7 +92,7 @@
            <div itemprop="articleBody">
              
   <h1>Source code for uesgraphs.examples.e6_additional_building_attributes_example</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;Demonstration for adding additional attributes to building nodes (only terminal output)&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""Demonstration for adding additional attributes to building nodes (only terminal output)"""</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">shapely.geometry</span><span class="w"> </span><span class="kn">import</span> <span class="n">Point</span>
@@ -106,7 +106,7 @@
 
 
 <div class="viewcode-block" id="additional_attrib"><a class="viewcode-back" href="../../../code/uesgraphs.examples.html#uesgraphs.examples.e6_additional_building_attributes_example.additional_attrib">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">additional_attrib</span><span class="p">():</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Demonstration for adding additional attributes to building nodes</span>
+<span class="w">    </span><span class="sd">"""Demonstration for adding additional attributes to building nodes</span>
 
 <span class="sd">    This approach can be used to enhance the functionality of an uesgraph</span>
 <span class="sd">    with additional attributes, e.g. assigning a building object to a</span>
@@ -115,7 +115,7 @@
 <span class="sd">    Additional advise: Nodes and edges of an uesgraph can be treated similar.</span>
 <span class="sd">    Important is to understand the given dictionary structure and the idea</span>
 <span class="sd">    of also adding additional attributes to edges/nodes/buildings</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="n">this_district</span> <span class="o">=</span> <span class="n">ug</span><span class="o">.</span><span class="n">UESGraph</span><span class="p">()</span>
 
@@ -125,7 +125,7 @@
 
     <span class="c1"># An additional attribute is added to building_1.</span>
 
-    <span class="n">this_district</span><span class="o">.</span><span class="n">nodes</span><span class="p">[</span><span class="n">building_1</span><span class="p">][</span><span class="s2">&quot;building&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;building_object_goes_here&quot;</span>
+    <span class="n">this_district</span><span class="o">.</span><span class="n">nodes</span><span class="p">[</span><span class="n">building_1</span><span class="p">][</span><span class="s2">"building"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"building_object_goes_here"</span>
 
     <span class="c1"># The attributes of building_1 are printed.</span>
 
@@ -133,10 +133,10 @@
 
 
 <span class="c1"># Main function</span>
-<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;*** Adding additional attributes to building in graph ***&quot;</span><span class="p">)</span>
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"*** Adding additional attributes to building in graph ***"</span><span class="p">)</span>
     <span class="n">main</span><span class="p">()</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;*** Done ***&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"*** Done ***"</span><span class="p">)</span>
 </pre></div>
 
            </div>

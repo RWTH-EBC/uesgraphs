@@ -92,14 +92,14 @@
            <div itemprop="articleBody">
              
   <h1>Source code for uesgraphs.teaser_integration.simulate</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;Module to control multiprocessing of simulation of TEASER buildings.</span>
+<span></span><span class="sd">"""Module to control multiprocessing of simulation of TEASER buildings.</span>
 
 <span class="sd">You need to set a couple of environment variables for you conda environment to</span>
 <span class="sd">use this module:</span>
 
 <span class="sd">PYTHONPATH</span>
 
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">multiprocessing</span>
@@ -107,7 +107,7 @@
 <span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
 
 <div class="viewcode-block" id="set_up_terminal_logger"><a class="viewcode-back" href="../../../code/uesgraphs.teaser_integration.html#uesgraphs.teaser_integration.simulate.set_up_terminal_logger">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">set_up_terminal_logger</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">level</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">INFO</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">logging</span><span class="o">.</span><span class="n">Logger</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Set up a simple console-only logger for small functions.</span>
 
 <span class="sd">    Args:</span>
@@ -116,7 +116,7 @@
 
 <span class="sd">    Returns:</span>
 <span class="sd">        Configured console logger</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
 
     <span class="c1"># Avoid duplicate handlers if called multiple times</span>
@@ -127,7 +127,7 @@
 
     <span class="c1"># Console handler only</span>
     <span class="n">console_handler</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">StreamHandler</span><span class="p">()</span>
-    <span class="n">formatter</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">Formatter</span><span class="p">(</span><span class="s1">&#39;</span><span class="si">%(name)s</span><span class="s1"> - </span><span class="si">%(levelname)s</span><span class="s1"> - </span><span class="si">%(message)s</span><span class="s1">&#39;</span><span class="p">)</span>
+    <span class="n">formatter</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">Formatter</span><span class="p">(</span><span class="s1">'</span><span class="si">%(name)s</span><span class="s1"> - </span><span class="si">%(levelname)s</span><span class="s1"> - </span><span class="si">%(message)s</span><span class="s1">'</span><span class="p">)</span>
     <span class="n">console_handler</span><span class="o">.</span><span class="n">setFormatter</span><span class="p">(</span><span class="n">formatter</span><span class="p">)</span>
     <span class="n">logger</span><span class="o">.</span><span class="n">addHandler</span><span class="p">(</span><span class="n">console_handler</span><span class="p">)</span>
 
@@ -143,7 +143,7 @@
 
 
 <div class="viewcode-block" id="WorkerSimulation"><a class="viewcode-back" href="../../../code/uesgraphs.teaser_integration.html#uesgraphs.teaser_integration.simulate.WorkerSimulation">[docs]</a><span class="k">class</span><span class="w"> </span><span class="nc">WorkerSimulation</span><span class="p">(</span><span class="n">multiprocessing</span><span class="o">.</span><span class="n">Process</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Helper class to enable simulation in a JoinableQueue.</span>
+<span class="w">    </span><span class="sd">"""Helper class to enable simulation in a JoinableQueue.</span>
 
 <span class="sd">    This class inherits from multiprocessing.Proccess. Pass over your</span>
 <span class="sd">    simulation function and  all parameters that are necessary for this</span>
@@ -171,7 +171,7 @@
 <span class="sd">        Output interval of the simulation</span>
 <span class="sd">    solver : string</span>
 <span class="sd">        Used solver in Dymola. All Dymola solvers are supported(default:</span>
-<span class="sd">        &#39;Dassl&#39;</span>
+<span class="sd">        'Dassl'</span>
 <span class="sd">    tolerance : float</span>
 <span class="sd">        Tolerance of used solver</span>
 <span class="sd">    process_number : int</span>
@@ -181,7 +181,7 @@
 <span class="sd">    result_queue : multiprocessing.JoinableQueue()</span>
 <span class="sd">        JoinableQueue instance for each worker.</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
 <div class="viewcode-block" id="WorkerSimulation.__init__"><a class="viewcode-back" href="../../../code/uesgraphs.teaser_integration.html#uesgraphs.teaser_integration.simulate.WorkerSimulation.__init__">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
@@ -199,7 +199,7 @@
         <span class="n">result_queue</span><span class="p">,</span>
         <span class="n">aixlib_path</span><span class="p">,</span>
     <span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Init function of WorkerSimulation.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Init function of WorkerSimulation."""</span>
         <span class="n">multiprocessing</span><span class="o">.</span><span class="n">Process</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">sim_function</span> <span class="o">=</span> <span class="n">sim_function</span>
@@ -217,7 +217,7 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">aixlib_path</span> <span class="o">=</span> <span class="n">aixlib_path</span></div>
 
 <div class="viewcode-block" id="WorkerSimulation.run"><a class="viewcode-back" href="../../../code/uesgraphs.teaser_integration.html#uesgraphs.teaser_integration.simulate.WorkerSimulation.run">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Run the specified simulation function with all parameters.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Run the specified simulation function with all parameters."""</span>
         <span class="n">res_tmp</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">sim_function</span><span class="p">(</span>
             <span class="n">sim_part</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">sim_part</span><span class="p">,</span>
             <span class="n">prj</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">prj</span><span class="p">,</span>
@@ -247,7 +247,7 @@
     <span class="n">process_number</span><span class="p">,</span>
     <span class="n">aixlib_path</span><span class="p">,</span>
 <span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Simulate building models in serial using Dymola.</span>
+<span class="w">    </span><span class="sd">"""Simulate building models in serial using Dymola.</span>
 
 <span class="sd">    This function simulates all buidlings given in the building_query_set in</span>
 <span class="sd">    serial(one after another). This function can be used for parallel</span>
@@ -280,7 +280,7 @@
 <span class="sd">        Output interval of the simulation</span>
 <span class="sd">    solver : string</span>
 <span class="sd">        Used solver in Dymola. All Dymola solvers are supported(default:</span>
-<span class="sd">        &#39;Dassl&#39;</span>
+<span class="sd">        'Dassl'</span>
 <span class="sd">    tolerance : float</span>
 <span class="sd">        Tolerance of used solver</span>
 <span class="sd">    process_number : int</span>
@@ -288,13 +288,13 @@
 <span class="sd">        None which indicates that no multuprocessing is used. Otherwise please</span>
 <span class="sd">        set an individual number for every process that is used.</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
-    <span class="n">logger</span> <span class="o">=</span><span class="n">set_up_terminal_logger</span><span class="p">(</span><span class="s2">&quot;simulate_worker_&quot;</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">process_number</span><span class="p">))</span>
+    <span class="n">logger</span> <span class="o">=</span><span class="n">set_up_terminal_logger</span><span class="p">(</span><span class="s2">"simulate_worker_"</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">process_number</span><span class="p">))</span>
     <span class="n">SIMULATIONS_BEFORE_RESTART</span> <span class="o">=</span> <span class="mi">20</span>
 
     <span class="n">dir_result</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">results_path</span><span class="p">,</span> <span class="n">prj</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
-    <span class="n">dir_temp</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">results_path</span><span class="p">,</span> <span class="s2">&quot;temp&quot;</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">process_number</span><span class="p">))</span>
+    <span class="n">dir_temp</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">results_path</span><span class="p">,</span> <span class="s2">"temp"</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">process_number</span><span class="p">))</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">dir_result</span><span class="p">):</span>
         <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">dir_result</span><span class="p">)</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">dir_temp</span><span class="p">):</span>
@@ -309,15 +309,15 @@
                 <span class="k">pass</span>
             <span class="n">dymola</span> <span class="o">=</span> <span class="n">DymolaInterface</span><span class="p">()</span>
             <span class="n">dymola</span><span class="o">.</span><span class="n">openModel</span><span class="p">(</span>
-                <span class="n">path</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">aixlib_path</span><span class="p">,</span> <span class="s2">&quot;package.mo&quot;</span><span class="p">)</span>
+                <span class="n">path</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">aixlib_path</span><span class="p">,</span> <span class="s2">"package.mo"</span><span class="p">)</span>
             <span class="p">)</span>
 
-            <span class="n">dymola</span><span class="o">.</span><span class="n">openModel</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">model_path</span><span class="p">,</span> <span class="n">prj</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="s2">&quot;package.mo&quot;</span><span class="p">))</span>
+            <span class="n">dymola</span><span class="o">.</span><span class="n">openModel</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">model_path</span><span class="p">,</span> <span class="n">prj</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="s2">"package.mo"</span><span class="p">))</span>
 
             <span class="n">dymola</span><span class="o">.</span><span class="n">cd</span><span class="p">(</span><span class="n">Dir</span><span class="o">=</span><span class="n">dir_temp</span><span class="p">)</span>
 
-        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;simulate building </span><span class="si">{}</span><span class="s2"> in progres&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">bldg</span><span class="o">.</span><span class="n">name</span><span class="p">))</span>
-        <span class="n">model_name</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="si">%s</span><span class="s2">.</span><span class="si">%s</span><span class="s2">.</span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">prj</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">bldg</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">bldg</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"simulate building </span><span class="si">{}</span><span class="s2"> in progres"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">bldg</span><span class="o">.</span><span class="n">name</span><span class="p">))</span>
+        <span class="n">model_name</span> <span class="o">=</span> <span class="s2">"</span><span class="si">%s</span><span class="s2">.</span><span class="si">%s</span><span class="s2">.</span><span class="si">%s</span><span class="s2">"</span> <span class="o">%</span> <span class="p">(</span><span class="n">prj</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">bldg</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">bldg</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
         <span class="n">dymola</span><span class="o">.</span><span class="n">translateModel</span><span class="p">(</span><span class="n">model_name</span><span class="p">)</span>
 
         <span class="c1"># Simulate the model</span>
@@ -333,7 +333,7 @@
         <span class="p">)</span>
 
         <span class="k">if</span> <span class="n">output</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">is</span> <span class="kc">False</span><span class="p">:</span>
-            <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Simulation failed. Below is the translation log.&quot;</span><span class="p">)</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Simulation failed. Below is the translation log."</span><span class="p">)</span>
             <span class="n">log</span> <span class="o">=</span> <span class="n">dymola</span><span class="o">.</span><span class="n">getLastError</span><span class="p">()</span>
             <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="n">log</span><span class="p">)</span>
 
@@ -347,16 +347,16 @@
     <span class="n">sim_function</span><span class="p">,</span>
     <span class="n">prj</span><span class="p">,</span>
     <span class="n">number_of_workers</span><span class="o">=</span><span class="n">multiprocessing</span><span class="o">.</span><span class="n">cpu_count</span><span class="p">()</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span>
-    <span class="n">model_path</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">expanduser</span><span class="p">(</span><span class="s2">&quot;~&quot;</span><span class="p">),</span> <span class="s2">&quot;TEASEROutput&quot;</span><span class="p">),</span>
-    <span class="n">results_path</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">expanduser</span><span class="p">(</span><span class="s2">&quot;~&quot;</span><span class="p">),</span> <span class="s2">&quot;djangoteaserout&quot;</span><span class="p">),</span>
+    <span class="n">model_path</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">expanduser</span><span class="p">(</span><span class="s2">"~"</span><span class="p">),</span> <span class="s2">"TEASEROutput"</span><span class="p">),</span>
+    <span class="n">results_path</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">expanduser</span><span class="p">(</span><span class="s2">"~"</span><span class="p">),</span> <span class="s2">"djangoteaserout"</span><span class="p">),</span>
     <span class="n">start_time</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
     <span class="n">stop_time</span><span class="o">=</span><span class="mf">31532400.0</span><span class="p">,</span>
     <span class="n">output_interval</span><span class="o">=</span><span class="mf">3600.0</span><span class="p">,</span>
-    <span class="n">method</span><span class="o">=</span><span class="s2">&quot;Dassl&quot;</span><span class="p">,</span>
+    <span class="n">method</span><span class="o">=</span><span class="s2">"Dassl"</span><span class="p">,</span>
     <span class="n">tolerance</span><span class="o">=</span><span class="mf">0.0001</span><span class="p">,</span>
     <span class="n">aixlib_path</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
 <span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Simulate multiple buildings in a JoinableQueue.</span>
+<span class="w">    </span><span class="sd">"""Simulate multiple buildings in a JoinableQueue.</span>
 
 <span class="sd">    This function simulates all buidlings given in the building_query_set. It</span>
 <span class="sd">    uses JoinableQueue for multiprocessing.</span>
@@ -389,11 +389,11 @@
 <span class="sd">        Output interval of the simulation</span>
 <span class="sd">    solver : string</span>
 <span class="sd">        Used solver in Dymola. All Dymola solvers are supported(default:</span>
-<span class="sd">        &#39;Dassl&#39;</span>
+<span class="sd">        'Dassl'</span>
 <span class="sd">    tolerance : float</span>
 <span class="sd">        Tolerance of used solver</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">workers</span> <span class="o">=</span> <span class="p">[]</span>
 
     <span class="n">list_office</span> <span class="o">=</span> <span class="p">[]</span>
@@ -403,7 +403,7 @@
     <span class="n">simulation_parts</span> <span class="o">=</span> <span class="p">[]</span>
 
     <span class="k">for</span> <span class="n">bldg</span> <span class="ow">in</span> <span class="n">prj</span><span class="o">.</span><span class="n">buildings</span><span class="p">:</span>
-        <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">bldg</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;Office&quot;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">bldg</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"Office"</span><span class="p">:</span>
             <span class="n">list_office</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">bldg</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">list_other</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">bldg</span><span class="p">)</span>

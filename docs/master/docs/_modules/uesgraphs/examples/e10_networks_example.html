@@ -94,7 +94,7 @@
   <h1>Source code for uesgraphs.examples.e10_networks_example</h1><div class="highlight"><pre>
 <span></span>
 <span class="c1"># -*- coding: utf-8 -*-</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 <span class="sd">Example Network Generator for UESGraphs</span>
 <span class="sd">=====================================</span>
 
@@ -104,7 +104,7 @@
 
 <span class="sd">Main Features:</span>
 <span class="sd">-------------</span>
-<span class="sd">* Generation of two example networks: &#39;Pinola&#39; and &#39;IBPSA&#39;</span>
+<span class="sd">* Generation of two example networks: 'Pinola' and 'IBPSA'</span>
 <span class="sd">* Coordinate transformation for Modelica compatibility</span>
 <span class="sd">* Time series data generation for temperatures and heat inputs</span>
 <span class="sd">* Network topology creation with detailed pipe specifications</span>
@@ -148,7 +148,7 @@
 <span class="sd">- Time series data uses 900-second time steps</span>
 <span class="sd">- Coordinates are automatically adjusted for Modelica model generation</span>
 <span class="sd">- Network parameters are based on realistic district heating system values</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">datetime</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
@@ -162,13 +162,13 @@
     <span class="n">start_time</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">()</span>
 
     <span class="c1"># Make workspace</span>
-    <span class="n">workspace</span> <span class="o">=</span> <span class="n">ut</span><span class="o">.</span><span class="n">make_workspace</span><span class="p">(</span><span class="s2">&quot;uesmodel_examples&quot;</span><span class="p">)</span>
-    <span class="n">workspace</span> <span class="o">=</span> <span class="n">e1</span><span class="o">.</span><span class="n">workspace_example</span><span class="p">(</span><span class="s2">&quot;e10&quot;</span><span class="p">)</span>
-    <span class="n">dir_tests</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">workspace</span><span class="p">,</span> <span class="s2">&quot;tests&quot;</span><span class="p">)</span>
-    <span class="n">dir_modelgen</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">dir_tests</span><span class="p">,</span> <span class="s2">&quot;test_modelgen&quot;</span><span class="p">)</span>
+    <span class="n">workspace</span> <span class="o">=</span> <span class="n">ut</span><span class="o">.</span><span class="n">make_workspace</span><span class="p">(</span><span class="s2">"uesmodel_examples"</span><span class="p">)</span>
+    <span class="n">workspace</span> <span class="o">=</span> <span class="n">e1</span><span class="o">.</span><span class="n">workspace_example</span><span class="p">(</span><span class="s2">"e10"</span><span class="p">)</span>
+    <span class="n">dir_tests</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">workspace</span><span class="p">,</span> <span class="s2">"tests"</span><span class="p">)</span>
+    <span class="n">dir_modelgen</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">dir_tests</span><span class="p">,</span> <span class="s2">"test_modelgen"</span><span class="p">)</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">workspace</span><span class="p">)</span>
     <span class="c1"># Make Pinola network</span>
-    <span class="n">dir_pinola</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">dir_modelgen</span><span class="p">,</span> <span class="s2">&quot;Pinola&quot;</span><span class="p">)</span>
+    <span class="n">dir_pinola</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">dir_modelgen</span><span class="p">,</span> <span class="s2">"Pinola"</span><span class="p">)</span>
     <span class="n">dir_pinola</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">dir_pinola</span><span class="p">)</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">dir_pinola</span><span class="p">):</span>
         <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">dir_pinola</span><span class="p">)</span>
@@ -176,7 +176,7 @@
     <span class="n">make_network_pinola</span><span class="p">(</span><span class="n">dir_dest</span><span class="o">=</span><span class="n">dir_pinola</span><span class="p">)</span>
 
     <span class="c1"># Make Ibpsa network</span>
-    <span class="n">dir_ibpsa</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">dir_modelgen</span><span class="p">,</span> <span class="s2">&quot;Ibpsa&quot;</span><span class="p">)</span>
+    <span class="n">dir_ibpsa</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">dir_modelgen</span><span class="p">,</span> <span class="s2">"Ibpsa"</span><span class="p">)</span>
     <span class="n">dir_ibpsa</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">dir_ibpsa</span><span class="p">)</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">dir_ibpsa</span><span class="p">):</span>
         <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">dir_ibpsa</span><span class="p">)</span>
@@ -186,11 +186,11 @@
     <span class="c1"># Print out runtime</span>
     <span class="n">end_time</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">()</span>
     <span class="n">runtime</span> <span class="o">=</span> <span class="n">end_time</span> <span class="o">-</span> <span class="n">start_time</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;runtime:&quot;</span><span class="p">,</span> <span class="n">runtime</span><span class="p">)</span></div>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"runtime:"</span><span class="p">,</span> <span class="n">runtime</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="convert_positions"><a class="viewcode-back" href="../../../code/uesgraphs.examples.html#uesgraphs.examples.e10_networks_example.convert_positions">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">convert_positions</span><span class="p">(</span><span class="n">ues_network</span><span class="p">,</span> <span class="n">width_set</span><span class="o">=</span><span class="mi">4000</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Translate node positions onto a Modelica-ready canvas</span>
+<span class="w">    </span><span class="sd">"""Translate node positions onto a Modelica-ready canvas</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -203,7 +203,7 @@
 <span class="sd">    -------</span>
 <span class="sd">    ues_network : uesgraphs.uesgraph.UESGraph object</span>
 <span class="sd">        An uesgraphs representation of the cooling network</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="c1"># Width and height of ues_network before translation</span>
     <span class="n">width_before</span> <span class="o">=</span> <span class="n">ues_network</span><span class="o">.</span><span class="n">max_position</span><span class="o">.</span><span class="n">x</span> <span class="o">-</span> <span class="n">ues_network</span><span class="o">.</span><span class="n">min_position</span><span class="o">.</span><span class="n">x</span>
@@ -217,13 +217,13 @@
 
     <span class="c1"># New node positions are calculated</span>
     <span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="n">ues_network</span><span class="o">.</span><span class="n">nodes</span><span class="p">():</span>
-        <span class="n">dx</span> <span class="o">=</span> <span class="n">ues_network</span><span class="o">.</span><span class="n">node</span><span class="p">[</span><span class="n">node</span><span class="p">][</span><span class="s2">&quot;position&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">x</span> <span class="o">-</span> <span class="n">ues_network</span><span class="o">.</span><span class="n">min_position</span><span class="o">.</span><span class="n">x</span>
-        <span class="n">dy</span> <span class="o">=</span> <span class="n">ues_network</span><span class="o">.</span><span class="n">node</span><span class="p">[</span><span class="n">node</span><span class="p">][</span><span class="s2">&quot;position&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">y</span> <span class="o">-</span> <span class="n">ues_network</span><span class="o">.</span><span class="n">min_position</span><span class="o">.</span><span class="n">y</span>
+        <span class="n">dx</span> <span class="o">=</span> <span class="n">ues_network</span><span class="o">.</span><span class="n">node</span><span class="p">[</span><span class="n">node</span><span class="p">][</span><span class="s2">"position"</span><span class="p">]</span><span class="o">.</span><span class="n">x</span> <span class="o">-</span> <span class="n">ues_network</span><span class="o">.</span><span class="n">min_position</span><span class="o">.</span><span class="n">x</span>
+        <span class="n">dy</span> <span class="o">=</span> <span class="n">ues_network</span><span class="o">.</span><span class="n">node</span><span class="p">[</span><span class="n">node</span><span class="p">][</span><span class="s2">"position"</span><span class="p">]</span><span class="o">.</span><span class="n">y</span> <span class="o">-</span> <span class="n">ues_network</span><span class="o">.</span><span class="n">min_position</span><span class="o">.</span><span class="n">y</span>
 
         <span class="n">x_new</span> <span class="o">=</span> <span class="n">dx</span> <span class="o">/</span> <span class="n">width_before</span> <span class="o">*</span> <span class="n">width_after</span>
         <span class="n">y_new</span> <span class="o">=</span> <span class="n">dy</span> <span class="o">/</span> <span class="n">height_before</span> <span class="o">*</span> <span class="n">height_after</span>
 
-        <span class="n">ues_network</span><span class="o">.</span><span class="n">node</span><span class="p">[</span><span class="n">node</span><span class="p">][</span><span class="s2">&quot;position&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">Point</span><span class="p">(</span><span class="n">x_new</span><span class="p">,</span> <span class="n">y_new</span><span class="p">)</span>
+        <span class="n">ues_network</span><span class="o">.</span><span class="n">node</span><span class="p">[</span><span class="n">node</span><span class="p">][</span><span class="s2">"position"</span><span class="p">]</span> <span class="o">=</span> <span class="n">Point</span><span class="p">(</span><span class="n">x_new</span><span class="p">,</span> <span class="n">y_new</span><span class="p">)</span>
 
     <span class="c1"># New minimum and maximum position are set</span>
     <span class="n">ues_network</span><span class="o">.</span><span class="n">min_position</span> <span class="o">=</span> <span class="n">Point</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
@@ -233,7 +233,7 @@
 
 
 <div class="viewcode-block" id="make_network_ibpsa"><a class="viewcode-back" href="../../../code/uesgraphs.examples.html#uesgraphs.examples.e10_networks_example.make_network_ibpsa">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">make_network_ibpsa</span><span class="p">(</span><span class="n">dir_dest</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Creates a graph corresponding to the `PlugFlowAIT` model in IBPSA</span>
+<span class="w">    </span><span class="sd">"""Creates a graph corresponding to the `PlugFlowAIT` model in IBPSA</span>
 
 <span class="sd">    The Modelica IBPSA Library (and thus AixLib, too) contains a benchmark</span>
 <span class="sd">    network that was also used in the following paper:</span>
@@ -253,27 +253,27 @@
 <span class="sd">    -------</span>
 <span class="sd">    graph_network : uesgraphs.uesgraph.UESGraph</span>
 <span class="sd">        Graph of the network</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="n">graph_network</span> <span class="o">=</span> <span class="n">UESGraph</span><span class="p">()</span>
 
     <span class="c1"># Generate a heat supply building</span>
     <span class="n">supply</span> <span class="o">=</span> <span class="n">graph_network</span><span class="o">.</span><span class="n">add_building</span><span class="p">(</span>
-        <span class="n">name</span><span class="o">=</span><span class="s2">&quot;supply&quot;</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="n">Point</span><span class="p">(</span><span class="mi">20</span> <span class="o">+</span> <span class="mi">115</span><span class="p">,</span> <span class="mi">38</span><span class="p">),</span> <span class="n">is_supply_heating</span><span class="o">=</span><span class="kc">True</span>
+        <span class="n">name</span><span class="o">=</span><span class="s2">"supply"</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="n">Point</span><span class="p">(</span><span class="mi">20</span> <span class="o">+</span> <span class="mi">115</span><span class="p">,</span> <span class="mi">38</span><span class="p">),</span> <span class="n">is_supply_heating</span><span class="o">=</span><span class="kc">True</span>
     <span class="p">)</span>
 
     <span class="c1"># Generate three demand buildings</span>
-    <span class="n">point_2</span> <span class="o">=</span> <span class="n">graph_network</span><span class="o">.</span><span class="n">add_building</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;point_2&quot;</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="n">Point</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">38</span> <span class="o">+</span> <span class="mi">76</span><span class="p">))</span>
-    <span class="n">point_3</span> <span class="o">=</span> <span class="n">graph_network</span><span class="o">.</span><span class="n">add_building</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;point_3&quot;</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="n">Point</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
-    <span class="n">point_4</span> <span class="o">=</span> <span class="n">graph_network</span><span class="o">.</span><span class="n">add_building</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;point_4&quot;</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="n">Point</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">38</span> <span class="o">+</span> <span class="mi">29</span><span class="p">))</span>
+    <span class="n">point_2</span> <span class="o">=</span> <span class="n">graph_network</span><span class="o">.</span><span class="n">add_building</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"point_2"</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="n">Point</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">38</span> <span class="o">+</span> <span class="mi">76</span><span class="p">))</span>
+    <span class="n">point_3</span> <span class="o">=</span> <span class="n">graph_network</span><span class="o">.</span><span class="n">add_building</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"point_3"</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="n">Point</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+    <span class="n">point_4</span> <span class="o">=</span> <span class="n">graph_network</span><span class="o">.</span><span class="n">add_building</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"point_4"</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="n">Point</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">38</span> <span class="o">+</span> <span class="mi">29</span><span class="p">))</span>
     <span class="c1"># excluded = graph_network.add_building(</span>
-    <span class="c1">#     name=&#39;excluded&#39;,</span>
+    <span class="c1">#     name='excluded',</span>
     <span class="c1">#     position=Point(20+115, 38+20),</span>
     <span class="c1"># )</span>
 
     <span class="c1"># Create two heating network nodes</span>
-    <span class="n">hn_2</span> <span class="o">=</span> <span class="n">graph_network</span><span class="o">.</span><span class="n">add_network_node</span><span class="p">(</span><span class="s2">&quot;heating&quot;</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="n">Point</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">38</span><span class="p">))</span>
-    <span class="n">hn_3</span> <span class="o">=</span> <span class="n">graph_network</span><span class="o">.</span><span class="n">add_network_node</span><span class="p">(</span><span class="s2">&quot;heating&quot;</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="n">Point</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">38</span><span class="p">))</span>
+    <span class="n">hn_2</span> <span class="o">=</span> <span class="n">graph_network</span><span class="o">.</span><span class="n">add_network_node</span><span class="p">(</span><span class="s2">"heating"</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="n">Point</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">38</span><span class="p">))</span>
+    <span class="n">hn_3</span> <span class="o">=</span> <span class="n">graph_network</span><span class="o">.</span><span class="n">add_network_node</span><span class="p">(</span><span class="s2">"heating"</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="n">Point</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">38</span><span class="p">))</span>
 
     <span class="c1"># Connect buildings and network nodes</span>
     <span class="n">graph_network</span><span class="o">.</span><span class="n">add_edge</span><span class="p">(</span>
@@ -281,7 +281,7 @@
         <span class="n">hn_2</span><span class="p">,</span>
         <span class="n">diameter</span><span class="o">=</span><span class="mf">0.0825</span><span class="p">,</span>
         <span class="n">length</span><span class="o">=</span><span class="mi">115</span><span class="p">,</span>
-        <span class="n">name</span><span class="o">=</span><span class="s2">&quot;pipe1&quot;</span><span class="p">,</span>
+        <span class="n">name</span><span class="o">=</span><span class="s2">"pipe1"</span><span class="p">,</span>
         <span class="n">m_flow_nom</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span>
         <span class="n">cPip</span><span class="o">=</span><span class="mi">500</span><span class="p">,</span>
         <span class="n">rhoPip</span><span class="o">=</span><span class="mi">8000</span><span class="p">,</span>
@@ -293,7 +293,7 @@
         <span class="n">point_4</span><span class="p">,</span>
         <span class="n">diameter</span><span class="o">=</span><span class="mf">0.0337</span> <span class="o">-</span> <span class="mi">2</span> <span class="o">*</span> <span class="mf">0.0032</span><span class="p">,</span>
         <span class="n">length</span><span class="o">=</span><span class="mi">29</span><span class="p">,</span>
-        <span class="n">name</span><span class="o">=</span><span class="s2">&quot;pipe4&quot;</span><span class="p">,</span>
+        <span class="n">name</span><span class="o">=</span><span class="s2">"pipe4"</span><span class="p">,</span>
         <span class="n">m_flow_nom</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span>
         <span class="n">cPip</span><span class="o">=</span><span class="mi">500</span><span class="p">,</span>
         <span class="n">rhoPip</span><span class="o">=</span><span class="mi">8000</span><span class="p">,</span>
@@ -305,7 +305,7 @@
         <span class="n">hn_3</span><span class="p">,</span>
         <span class="n">diameter</span><span class="o">=</span><span class="mf">0.0825</span><span class="p">,</span>
         <span class="n">length</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span>
-        <span class="n">name</span><span class="o">=</span><span class="s2">&quot;pipe5&quot;</span><span class="p">,</span>
+        <span class="n">name</span><span class="o">=</span><span class="s2">"pipe5"</span><span class="p">,</span>
         <span class="n">m_flow_nom</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span>
         <span class="n">cPip</span><span class="o">=</span><span class="mi">500</span><span class="p">,</span>
         <span class="n">rhoPip</span><span class="o">=</span><span class="mi">8000</span><span class="p">,</span>
@@ -317,7 +317,7 @@
         <span class="n">point_2</span><span class="p">,</span>
         <span class="n">diameter</span><span class="o">=</span><span class="mf">0.0337</span> <span class="o">-</span> <span class="mi">2</span> <span class="o">*</span> <span class="mf">0.0032</span><span class="p">,</span>
         <span class="n">length</span><span class="o">=</span><span class="mi">76</span><span class="p">,</span>
-        <span class="n">name</span><span class="o">=</span><span class="s2">&quot;pipe2&quot;</span><span class="p">,</span>
+        <span class="n">name</span><span class="o">=</span><span class="s2">"pipe2"</span><span class="p">,</span>
         <span class="n">m_flow_nom</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span>
         <span class="n">cPip</span><span class="o">=</span><span class="mi">500</span><span class="p">,</span>
         <span class="n">rhoPip</span><span class="o">=</span><span class="mi">8000</span><span class="p">,</span>
@@ -329,7 +329,7 @@
         <span class="n">point_3</span><span class="p">,</span>
         <span class="n">diameter</span><span class="o">=</span><span class="mf">0.0337</span> <span class="o">-</span> <span class="mi">2</span> <span class="o">*</span> <span class="mf">0.0032</span><span class="p">,</span>
         <span class="n">length</span><span class="o">=</span><span class="mi">38</span><span class="p">,</span>
-        <span class="n">name</span><span class="o">=</span><span class="s2">&quot;pipe3&quot;</span><span class="p">,</span>
+        <span class="n">name</span><span class="o">=</span><span class="s2">"pipe3"</span><span class="p">,</span>
         <span class="n">m_flow_nom</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span>
         <span class="n">cPip</span><span class="o">=</span><span class="mi">500</span><span class="p">,</span>
         <span class="n">rhoPip</span><span class="o">=</span><span class="mi">8000</span><span class="p">,</span>
@@ -338,10 +338,10 @@
     <span class="p">)</span>
 
     <span class="c1"># Make output workspace</span>
-    <span class="n">dest</span> <span class="o">=</span> <span class="n">ut</span><span class="o">.</span><span class="n">make_workspace</span><span class="p">(</span><span class="n">name_workspace</span><span class="o">=</span><span class="s2">&quot;uesmodel_examples&quot;</span><span class="p">)</span>
-    <span class="n">dir_exne</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">dest</span><span class="p">,</span> <span class="s2">&quot;example-networks&quot;</span><span class="p">)</span>
-    <span class="n">dir_IBPSA</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">dir_exne</span><span class="p">,</span> <span class="s2">&quot;IBPSA_AIT&quot;</span><span class="p">)</span>
-    <span class="n">dir_ibpsa</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">dir_IBPSA</span><span class="p">,</span> <span class="s2">&quot;ibpsa&quot;</span><span class="p">)</span>
+    <span class="n">dest</span> <span class="o">=</span> <span class="n">ut</span><span class="o">.</span><span class="n">make_workspace</span><span class="p">(</span><span class="n">name_workspace</span><span class="o">=</span><span class="s2">"uesmodel_examples"</span><span class="p">)</span>
+    <span class="n">dir_exne</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">dest</span><span class="p">,</span> <span class="s2">"example-networks"</span><span class="p">)</span>
+    <span class="n">dir_IBPSA</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">dir_exne</span><span class="p">,</span> <span class="s2">"IBPSA_AIT"</span><span class="p">)</span>
+    <span class="n">dir_ibpsa</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">dir_IBPSA</span><span class="p">,</span> <span class="s2">"ibpsa"</span><span class="p">)</span>
     <span class="n">dir_ibpsa</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">dir_ibpsa</span><span class="p">)</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">dir_ibpsa</span><span class="p">):</span>
         <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">dir_ibpsa</span><span class="p">)</span>
@@ -349,58 +349,58 @@
     <span class="c1"># Generate a JSON file of the UESGraph</span>
     <span class="n">graph_network</span><span class="o">.</span><span class="n">to_json</span><span class="p">(</span>
         <span class="n">path</span><span class="o">=</span><span class="n">dir_ibpsa</span><span class="p">,</span>
-        <span class="n">name</span><span class="o">=</span><span class="s2">&quot;IBPSA_AIT&quot;</span><span class="p">,</span>
-        <span class="n">description</span><span class="o">=</span><span class="s2">&quot;IBPSA_AIT example for uesmodels&quot;</span><span class="p">,</span>
+        <span class="n">name</span><span class="o">=</span><span class="s2">"IBPSA_AIT"</span><span class="p">,</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"IBPSA_AIT example for uesmodels"</span><span class="p">,</span>
         <span class="n">all_data</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
     <span class="p">)</span>
 
     <span class="c1"># Add time series data to graph for direct usage</span>
     <span class="c1"># Set Pressure of supply building</span>
-    <span class="n">graph_network</span><span class="o">.</span><span class="n">node</span><span class="p">[</span><span class="n">supply</span><span class="p">][</span><span class="s2">&quot;p_supply&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="mf">3e5</span><span class="p">]</span>  <span class="c1"># Pa</span>
+    <span class="n">graph_network</span><span class="o">.</span><span class="n">node</span><span class="p">[</span><span class="n">supply</span><span class="p">][</span><span class="s2">"p_supply"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="mf">3e5</span><span class="p">]</span>  <span class="c1"># Pa</span>
 
     <span class="c1"># Set supply temperature using get_temperature_supply function</span>
     <span class="c1"># time step 900 s</span>
-    <span class="n">graph_network</span><span class="o">.</span><span class="n">node</span><span class="p">[</span><span class="n">supply</span><span class="p">][</span><span class="s2">&quot;T_supply&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">get_temperature_supply</span><span class="p">()</span>
+    <span class="n">graph_network</span><span class="o">.</span><span class="n">node</span><span class="p">[</span><span class="n">supply</span><span class="p">][</span><span class="s2">"T_supply"</span><span class="p">]</span> <span class="o">=</span> <span class="n">get_temperature_supply</span><span class="p">()</span>
 
     <span class="c1"># Heat inputs from PlugFlowAIT simulation with dT_design = 30 and cp = 4184</span>
     <span class="c1"># time step 900 s</span>
     <span class="n">map_input_heat</span> <span class="o">=</span> <span class="n">get_input_heat</span><span class="p">()</span>
 
     <span class="c1"># Connect input heat data to each building</span>
-    <span class="n">graph_network</span><span class="o">.</span><span class="n">node</span><span class="p">[</span><span class="n">point_2</span><span class="p">][</span><span class="s2">&quot;input_heat&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">map_input_heat</span><span class="p">[</span><span class="s2">&quot;point_2&quot;</span><span class="p">]</span>
-    <span class="n">graph_network</span><span class="o">.</span><span class="n">node</span><span class="p">[</span><span class="n">point_3</span><span class="p">][</span><span class="s2">&quot;input_heat&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">map_input_heat</span><span class="p">[</span><span class="s2">&quot;point_3&quot;</span><span class="p">]</span>
-    <span class="n">graph_network</span><span class="o">.</span><span class="n">node</span><span class="p">[</span><span class="n">point_4</span><span class="p">][</span><span class="s2">&quot;input_heat&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">map_input_heat</span><span class="p">[</span><span class="s2">&quot;point_4&quot;</span><span class="p">]</span>
+    <span class="n">graph_network</span><span class="o">.</span><span class="n">node</span><span class="p">[</span><span class="n">point_2</span><span class="p">][</span><span class="s2">"input_heat"</span><span class="p">]</span> <span class="o">=</span> <span class="n">map_input_heat</span><span class="p">[</span><span class="s2">"point_2"</span><span class="p">]</span>
+    <span class="n">graph_network</span><span class="o">.</span><span class="n">node</span><span class="p">[</span><span class="n">point_3</span><span class="p">][</span><span class="s2">"input_heat"</span><span class="p">]</span> <span class="o">=</span> <span class="n">map_input_heat</span><span class="p">[</span><span class="s2">"point_3"</span><span class="p">]</span>
+    <span class="n">graph_network</span><span class="o">.</span><span class="n">node</span><span class="p">[</span><span class="n">point_4</span><span class="p">][</span><span class="s2">"input_heat"</span><span class="p">]</span> <span class="o">=</span> <span class="n">map_input_heat</span><span class="p">[</span><span class="s2">"point_4"</span><span class="p">]</span>
 
     <span class="c1"># Set ground temperature using get_temperature_ground function</span>
     <span class="c1"># time step 900 s</span>
-    <span class="n">graph_network</span><span class="o">.</span><span class="n">graph</span><span class="p">[</span><span class="s2">&quot;T_ground&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">get_temperature_ground</span><span class="p">()</span>
+    <span class="n">graph_network</span><span class="o">.</span><span class="n">graph</span><span class="p">[</span><span class="s2">"T_ground"</span><span class="p">]</span> <span class="o">=</span> <span class="n">get_temperature_ground</span><span class="p">()</span>
 
     <span class="c1"># Additional data</span>
     <span class="n">dT_design</span> <span class="o">=</span> <span class="mi">30</span>
     <span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="n">graph_network</span><span class="o">.</span><span class="n">nodelist_building</span><span class="p">:</span>
         <span class="k">if</span> <span class="p">(</span>
-            <span class="ow">not</span> <span class="n">graph_network</span><span class="o">.</span><span class="n">nodes</span><span class="p">[</span><span class="n">node</span><span class="p">][</span><span class="s2">&quot;is_supply_heating&quot;</span><span class="p">]</span>
-            <span class="ow">and</span> <span class="ow">not</span> <span class="n">graph_network</span><span class="o">.</span><span class="n">nodes</span><span class="p">[</span><span class="n">node</span><span class="p">][</span><span class="s2">&quot;is_supply_cooling&quot;</span><span class="p">]</span>
+            <span class="ow">not</span> <span class="n">graph_network</span><span class="o">.</span><span class="n">nodes</span><span class="p">[</span><span class="n">node</span><span class="p">][</span><span class="s2">"is_supply_heating"</span><span class="p">]</span>
+            <span class="ow">and</span> <span class="ow">not</span> <span class="n">graph_network</span><span class="o">.</span><span class="n">nodes</span><span class="p">[</span><span class="n">node</span><span class="p">][</span><span class="s2">"is_supply_cooling"</span><span class="p">]</span>
         <span class="p">):</span>
-            <span class="n">graph_network</span><span class="o">.</span><span class="n">nodes</span><span class="p">[</span><span class="n">node</span><span class="p">][</span><span class="s2">&quot;dT_design&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">dT_design</span>
+            <span class="n">graph_network</span><span class="o">.</span><span class="n">nodes</span><span class="p">[</span><span class="n">node</span><span class="p">][</span><span class="s2">"dT_design"</span><span class="p">]</span> <span class="o">=</span> <span class="n">dT_design</span>
 
     <span class="n">fac</span> <span class="o">=</span> <span class="mi">1</span>
     <span class="n">dIns</span> <span class="o">=</span> <span class="mf">0.045</span>
     <span class="n">kIns</span> <span class="o">=</span> <span class="mf">0.024</span>
     <span class="k">for</span> <span class="n">edge</span> <span class="ow">in</span> <span class="n">graph_network</span><span class="o">.</span><span class="n">edges</span><span class="p">():</span>
-        <span class="n">graph_network</span><span class="o">.</span><span class="n">edges</span><span class="p">[</span><span class="n">edge</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">edge</span><span class="p">[</span><span class="mi">1</span><span class="p">]][</span><span class="s2">&quot;fac&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">fac</span>
-        <span class="n">graph_network</span><span class="o">.</span><span class="n">edges</span><span class="p">[</span><span class="n">edge</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">edge</span><span class="p">[</span><span class="mi">1</span><span class="p">]][</span><span class="s2">&quot;dIns&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">dIns</span>
-        <span class="n">graph_network</span><span class="o">.</span><span class="n">edges</span><span class="p">[</span><span class="n">edge</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">edge</span><span class="p">[</span><span class="mi">1</span><span class="p">]][</span><span class="s2">&quot;kIns&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">kIns</span>
+        <span class="n">graph_network</span><span class="o">.</span><span class="n">edges</span><span class="p">[</span><span class="n">edge</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">edge</span><span class="p">[</span><span class="mi">1</span><span class="p">]][</span><span class="s2">"fac"</span><span class="p">]</span> <span class="o">=</span> <span class="n">fac</span>
+        <span class="n">graph_network</span><span class="o">.</span><span class="n">edges</span><span class="p">[</span><span class="n">edge</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">edge</span><span class="p">[</span><span class="mi">1</span><span class="p">]][</span><span class="s2">"dIns"</span><span class="p">]</span> <span class="o">=</span> <span class="n">dIns</span>
+        <span class="n">graph_network</span><span class="o">.</span><span class="n">edges</span><span class="p">[</span><span class="n">edge</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">edge</span><span class="p">[</span><span class="mi">1</span><span class="p">]][</span><span class="s2">"kIns"</span><span class="p">]</span> <span class="o">=</span> <span class="n">kIns</span>
 
     <span class="c1"># Translate node positions onto a Modelica-ready canvas using</span>
-    <span class="c1"># convert_positions function. Below the parameter &#39;width_set&#39; is 400.</span>
+    <span class="c1"># convert_positions function. Below the parameter 'width_set' is 400.</span>
     <span class="n">convert_positions</span><span class="p">(</span><span class="n">graph_network</span><span class="p">,</span> <span class="n">width_set</span><span class="o">=</span><span class="mi">400</span><span class="p">)</span>
 
     <span class="c1"># Export graph to json</span>
     <span class="n">graph_network</span><span class="o">.</span><span class="n">to_json</span><span class="p">(</span>
         <span class="n">path</span><span class="o">=</span><span class="n">dir_dest</span><span class="p">,</span>
         <span class="n">name</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-        <span class="n">description</span><span class="o">=</span><span class="s2">&quot;Input graph with data of the Ibpsa network&quot;</span><span class="p">,</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Input graph with data of the Ibpsa network"</span><span class="p">,</span>
         <span class="n">all_data</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
     <span class="p">)</span>
 
@@ -408,7 +408,7 @@
 
 
 <div class="viewcode-block" id="make_network_pinola"><a class="viewcode-back" href="../../../code/uesgraphs.examples.html#uesgraphs.examples.e10_networks_example.make_network_pinola">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">make_network_pinola</span><span class="p">(</span><span class="n">dir_dest</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Creates a graph of the &quot;Pinola&quot; network</span>
+<span class="w">    </span><span class="sd">"""Creates a graph of the "Pinola" network</span>
 
 <span class="sd">    The Modelica IBPSA Library (and thus AixLib, too) contains a benchmark</span>
 <span class="sd">    network that was also used in the following paper:</span>
@@ -429,27 +429,27 @@
 <span class="sd">    -------</span>
 <span class="sd">    graph_network : uesgraphs.uesgraph.UESGraph</span>
 <span class="sd">        Graph of the network</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="n">graph_network</span> <span class="o">=</span> <span class="n">UESGraph</span><span class="p">()</span>
 
     <span class="c1"># Generate heat supply buildings</span>
     <span class="n">supply_heating_1</span> <span class="o">=</span> <span class="n">graph_network</span><span class="o">.</span><span class="n">add_building</span><span class="p">(</span>
-        <span class="n">name</span><span class="o">=</span><span class="s2">&quot;S1&quot;</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="n">Point</span><span class="p">(</span><span class="o">-</span><span class="mi">250</span><span class="p">,</span> <span class="mi">100</span><span class="p">),</span> <span class="n">is_supply_heating</span><span class="o">=</span><span class="kc">True</span>
+        <span class="n">name</span><span class="o">=</span><span class="s2">"S1"</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="n">Point</span><span class="p">(</span><span class="o">-</span><span class="mi">250</span><span class="p">,</span> <span class="mi">100</span><span class="p">),</span> <span class="n">is_supply_heating</span><span class="o">=</span><span class="kc">True</span>
     <span class="p">)</span>
     <span class="n">supply_heating_2</span> <span class="o">=</span> <span class="n">graph_network</span><span class="o">.</span><span class="n">add_building</span><span class="p">(</span>
-        <span class="n">name</span><span class="o">=</span><span class="s2">&quot;S2&quot;</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="n">Point</span><span class="p">(</span><span class="mi">750</span><span class="p">,</span> <span class="o">-</span><span class="mi">200</span><span class="p">),</span> <span class="n">is_supply_heating</span><span class="o">=</span><span class="kc">True</span>
+        <span class="n">name</span><span class="o">=</span><span class="s2">"S2"</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="n">Point</span><span class="p">(</span><span class="mi">750</span><span class="p">,</span> <span class="o">-</span><span class="mi">200</span><span class="p">),</span> <span class="n">is_supply_heating</span><span class="o">=</span><span class="kc">True</span>
     <span class="p">)</span>
 
     <span class="c1"># Generate three demand buildings</span>
-    <span class="n">B1</span> <span class="o">=</span> <span class="n">graph_network</span><span class="o">.</span><span class="n">add_building</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;B1&quot;</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="n">Point</span><span class="p">(</span><span class="o">-</span><span class="mi">80</span><span class="p">,</span> <span class="mi">370</span><span class="p">))</span>
-    <span class="n">B2</span> <span class="o">=</span> <span class="n">graph_network</span><span class="o">.</span><span class="n">add_building</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;B2&quot;</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="n">Point</span><span class="p">(</span><span class="mi">500</span><span class="p">,</span> <span class="mi">550</span><span class="p">))</span>
-    <span class="n">B3</span> <span class="o">=</span> <span class="n">graph_network</span><span class="o">.</span><span class="n">add_building</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;B3&quot;</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="n">Point</span><span class="p">(</span><span class="mi">800</span><span class="p">,</span> <span class="mi">50</span><span class="p">))</span>
+    <span class="n">B1</span> <span class="o">=</span> <span class="n">graph_network</span><span class="o">.</span><span class="n">add_building</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"B1"</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="n">Point</span><span class="p">(</span><span class="o">-</span><span class="mi">80</span><span class="p">,</span> <span class="mi">370</span><span class="p">))</span>
+    <span class="n">B2</span> <span class="o">=</span> <span class="n">graph_network</span><span class="o">.</span><span class="n">add_building</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"B2"</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="n">Point</span><span class="p">(</span><span class="mi">500</span><span class="p">,</span> <span class="mi">550</span><span class="p">))</span>
+    <span class="n">B3</span> <span class="o">=</span> <span class="n">graph_network</span><span class="o">.</span><span class="n">add_building</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"B3"</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="n">Point</span><span class="p">(</span><span class="mi">800</span><span class="p">,</span> <span class="mi">50</span><span class="p">))</span>
 
     <span class="c1"># Generate three heating network nodes</span>
-    <span class="n">hn_1</span> <span class="o">=</span> <span class="n">graph_network</span><span class="o">.</span><span class="n">add_network_node</span><span class="p">(</span><span class="s2">&quot;heating&quot;</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="n">Point</span><span class="p">(</span><span class="mi">00</span><span class="p">,</span> <span class="mi">300</span><span class="p">))</span>
-    <span class="n">hn_2</span> <span class="o">=</span> <span class="n">graph_network</span><span class="o">.</span><span class="n">add_network_node</span><span class="p">(</span><span class="s2">&quot;heating&quot;</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="n">Point</span><span class="p">(</span><span class="mi">500</span><span class="p">,</span> <span class="mi">450</span><span class="p">))</span>
-    <span class="n">hn_3</span> <span class="o">=</span> <span class="n">graph_network</span><span class="o">.</span><span class="n">add_network_node</span><span class="p">(</span><span class="s2">&quot;heating&quot;</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="n">Point</span><span class="p">(</span><span class="mi">700</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+    <span class="n">hn_1</span> <span class="o">=</span> <span class="n">graph_network</span><span class="o">.</span><span class="n">add_network_node</span><span class="p">(</span><span class="s2">"heating"</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="n">Point</span><span class="p">(</span><span class="mi">00</span><span class="p">,</span> <span class="mi">300</span><span class="p">))</span>
+    <span class="n">hn_2</span> <span class="o">=</span> <span class="n">graph_network</span><span class="o">.</span><span class="n">add_network_node</span><span class="p">(</span><span class="s2">"heating"</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="n">Point</span><span class="p">(</span><span class="mi">500</span><span class="p">,</span> <span class="mi">450</span><span class="p">))</span>
+    <span class="n">hn_3</span> <span class="o">=</span> <span class="n">graph_network</span><span class="o">.</span><span class="n">add_network_node</span><span class="p">(</span><span class="s2">"heating"</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="n">Point</span><span class="p">(</span><span class="mi">700</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
 
     <span class="c1"># Connect heat supply buldings, demand buildings and network nodes by edges</span>
     <span class="n">graph_network</span><span class="o">.</span><span class="n">add_edge</span><span class="p">(</span>
@@ -458,17 +458,17 @@
         <span class="n">pipeID</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
         <span class="n">diameter</span><span class="o">=</span><span class="mf">0.0825</span><span class="p">,</span>
         <span class="n">length</span><span class="o">=</span><span class="mi">155</span><span class="p">,</span>
-        <span class="n">name</span><span class="o">=</span><span class="s2">&quot;pipe1&quot;</span><span class="p">,</span>
+        <span class="n">name</span><span class="o">=</span><span class="s2">"pipe1"</span><span class="p">,</span>
         <span class="n">m_flow_nom</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span>
     <span class="p">)</span>
     <span class="n">graph_network</span><span class="o">.</span><span class="n">add_edge</span><span class="p">(</span>
-        <span class="n">hn_2</span><span class="p">,</span> <span class="n">hn_1</span><span class="p">,</span> <span class="n">pipeID</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">diameter</span><span class="o">=</span><span class="mf">0.0825</span><span class="p">,</span> <span class="n">length</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;pipe2&quot;</span><span class="p">,</span> <span class="n">m_flow_nom</span><span class="o">=</span><span class="mf">0.3</span>
+        <span class="n">hn_2</span><span class="p">,</span> <span class="n">hn_1</span><span class="p">,</span> <span class="n">pipeID</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">diameter</span><span class="o">=</span><span class="mf">0.0825</span><span class="p">,</span> <span class="n">length</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"pipe2"</span><span class="p">,</span> <span class="n">m_flow_nom</span><span class="o">=</span><span class="mf">0.3</span>
     <span class="p">)</span>
     <span class="n">graph_network</span><span class="o">.</span><span class="n">add_edge</span><span class="p">(</span>
-        <span class="n">hn_2</span><span class="p">,</span> <span class="n">hn_3</span><span class="p">,</span> <span class="n">pipeID</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">diameter</span><span class="o">=</span><span class="mf">0.0825</span><span class="p">,</span> <span class="n">length</span><span class="o">=</span><span class="mi">70</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;pipe3&quot;</span><span class="p">,</span> <span class="n">m_flow_nom</span><span class="o">=</span><span class="mf">0.3</span>
+        <span class="n">hn_2</span><span class="p">,</span> <span class="n">hn_3</span><span class="p">,</span> <span class="n">pipeID</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">diameter</span><span class="o">=</span><span class="mf">0.0825</span><span class="p">,</span> <span class="n">length</span><span class="o">=</span><span class="mi">70</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"pipe3"</span><span class="p">,</span> <span class="n">m_flow_nom</span><span class="o">=</span><span class="mf">0.3</span>
     <span class="p">)</span>
     <span class="n">graph_network</span><span class="o">.</span><span class="n">add_edge</span><span class="p">(</span>
-        <span class="n">hn_3</span><span class="p">,</span> <span class="n">hn_1</span><span class="p">,</span> <span class="n">pipeID</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">diameter</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span> <span class="n">length</span><span class="o">=</span><span class="mi">45</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;pipe4&quot;</span><span class="p">,</span> <span class="n">m_flow_nom</span><span class="o">=</span><span class="mf">0.3</span>
+        <span class="n">hn_3</span><span class="p">,</span> <span class="n">hn_1</span><span class="p">,</span> <span class="n">pipeID</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">diameter</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span> <span class="n">length</span><span class="o">=</span><span class="mi">45</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"pipe4"</span><span class="p">,</span> <span class="n">m_flow_nom</span><span class="o">=</span><span class="mf">0.3</span>
     <span class="p">)</span>
     <span class="n">graph_network</span><span class="o">.</span><span class="n">add_edge</span><span class="p">(</span>
         <span class="n">hn_3</span><span class="p">,</span>
@@ -476,7 +476,7 @@
         <span class="n">pipeID</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
         <span class="n">diameter</span><span class="o">=</span><span class="mf">0.0825</span><span class="p">,</span>
         <span class="n">length</span><span class="o">=</span><span class="mi">175</span><span class="p">,</span>
-        <span class="n">name</span><span class="o">=</span><span class="s2">&quot;pipe5&quot;</span><span class="p">,</span>
+        <span class="n">name</span><span class="o">=</span><span class="s2">"pipe5"</span><span class="p">,</span>
         <span class="n">m_flow_nom</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span>
     <span class="p">)</span>
     <span class="n">graph_network</span><span class="o">.</span><span class="n">add_edge</span><span class="p">(</span>
@@ -485,7 +485,7 @@
         <span class="n">pipeID</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span>
         <span class="n">diameter</span><span class="o">=</span><span class="mf">0.0337</span> <span class="o">-</span> <span class="mi">2</span> <span class="o">*</span> <span class="mf">0.0032</span><span class="p">,</span>
         <span class="n">length</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span>
-        <span class="n">name</span><span class="o">=</span><span class="s2">&quot;pipe6&quot;</span><span class="p">,</span>
+        <span class="n">name</span><span class="o">=</span><span class="s2">"pipe6"</span><span class="p">,</span>
         <span class="n">m_flow_nom</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span>
     <span class="p">)</span>
     <span class="n">graph_network</span><span class="o">.</span><span class="n">add_edge</span><span class="p">(</span>
@@ -494,7 +494,7 @@
         <span class="n">pipeID</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span>
         <span class="n">diameter</span><span class="o">=</span><span class="mf">0.0337</span> <span class="o">-</span> <span class="mi">2</span> <span class="o">*</span> <span class="mf">0.0032</span><span class="p">,</span>
         <span class="n">length</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span>
-        <span class="n">name</span><span class="o">=</span><span class="s2">&quot;pipe7&quot;</span><span class="p">,</span>
+        <span class="n">name</span><span class="o">=</span><span class="s2">"pipe7"</span><span class="p">,</span>
         <span class="n">m_flow_nom</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span>
     <span class="p">)</span>
     <span class="n">graph_network</span><span class="o">.</span><span class="n">add_edge</span><span class="p">(</span>
@@ -503,21 +503,21 @@
         <span class="n">pipeID</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span>
         <span class="n">diameter</span><span class="o">=</span><span class="mf">0.0337</span> <span class="o">-</span> <span class="mi">2</span> <span class="o">*</span> <span class="mf">0.0032</span><span class="p">,</span>
         <span class="n">length</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span>
-        <span class="n">name</span><span class="o">=</span><span class="s2">&quot;pipe8&quot;</span><span class="p">,</span>
+        <span class="n">name</span><span class="o">=</span><span class="s2">"pipe8"</span><span class="p">,</span>
         <span class="n">m_flow_nom</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span>
     <span class="p">)</span>
 
     <span class="c1"># Set names of heating network nodes</span>
-    <span class="n">graph_network</span><span class="o">.</span><span class="n">node</span><span class="p">[</span><span class="n">hn_1</span><span class="p">][</span><span class="s2">&quot;name&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;N1&quot;</span>
-    <span class="n">graph_network</span><span class="o">.</span><span class="n">node</span><span class="p">[</span><span class="n">hn_2</span><span class="p">][</span><span class="s2">&quot;name&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;N2&quot;</span>
-    <span class="n">graph_network</span><span class="o">.</span><span class="n">node</span><span class="p">[</span><span class="n">hn_3</span><span class="p">][</span><span class="s2">&quot;name&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;N3&quot;</span>
+    <span class="n">graph_network</span><span class="o">.</span><span class="n">node</span><span class="p">[</span><span class="n">hn_1</span><span class="p">][</span><span class="s2">"name"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"N1"</span>
+    <span class="n">graph_network</span><span class="o">.</span><span class="n">node</span><span class="p">[</span><span class="n">hn_2</span><span class="p">][</span><span class="s2">"name"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"N2"</span>
+    <span class="n">graph_network</span><span class="o">.</span><span class="n">node</span><span class="p">[</span><span class="n">hn_3</span><span class="p">][</span><span class="s2">"name"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"N3"</span>
 
     <span class="c1"># Export graph without time-series data</span>
     <span class="c1"># Make output workspace</span>
-    <span class="n">dest</span> <span class="o">=</span> <span class="n">ut</span><span class="o">.</span><span class="n">make_workspace</span><span class="p">(</span><span class="n">name_workspace</span><span class="o">=</span><span class="s2">&quot;uesmodel_examples&quot;</span><span class="p">)</span>
-    <span class="n">dir_exne</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">dest</span><span class="p">,</span> <span class="s2">&quot;example-networks&quot;</span><span class="p">)</span>
-    <span class="n">dir_Pino</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">dir_exne</span><span class="p">,</span> <span class="s2">&quot;Pino&quot;</span><span class="p">)</span>
-    <span class="n">dir_pino</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">dir_Pino</span><span class="p">,</span> <span class="s2">&quot;pino&quot;</span><span class="p">)</span>
+    <span class="n">dest</span> <span class="o">=</span> <span class="n">ut</span><span class="o">.</span><span class="n">make_workspace</span><span class="p">(</span><span class="n">name_workspace</span><span class="o">=</span><span class="s2">"uesmodel_examples"</span><span class="p">)</span>
+    <span class="n">dir_exne</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">dest</span><span class="p">,</span> <span class="s2">"example-networks"</span><span class="p">)</span>
+    <span class="n">dir_Pino</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">dir_exne</span><span class="p">,</span> <span class="s2">"Pino"</span><span class="p">)</span>
+    <span class="n">dir_pino</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">dir_Pino</span><span class="p">,</span> <span class="s2">"pino"</span><span class="p">)</span>
     <span class="n">dir_pino</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">dir_pino</span><span class="p">)</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">dir_pino</span><span class="p">):</span>
         <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">dir_pino</span><span class="p">)</span>
@@ -525,58 +525,58 @@
     <span class="c1"># Generate a JSON file of the UESGraph</span>
     <span class="n">graph_network</span><span class="o">.</span><span class="n">to_json</span><span class="p">(</span>
         <span class="n">path</span><span class="o">=</span><span class="n">dir_pino</span><span class="p">,</span>
-        <span class="n">name</span><span class="o">=</span><span class="s2">&quot;Pino&quot;</span><span class="p">,</span>
-        <span class="n">description</span><span class="o">=</span><span class="s2">&quot;Pino example for uesmodels&quot;</span><span class="p">,</span>
+        <span class="n">name</span><span class="o">=</span><span class="s2">"Pino"</span><span class="p">,</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Pino example for uesmodels"</span><span class="p">,</span>
         <span class="n">all_data</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
     <span class="p">)</span>
 
     <span class="c1"># Add time series data to graph for direct usage</span>
     <span class="c1"># Add pressure of supply buildings</span>
-    <span class="n">graph_network</span><span class="o">.</span><span class="n">node</span><span class="p">[</span><span class="n">supply_heating_1</span><span class="p">][</span><span class="s2">&quot;p_supply&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="mf">3e5</span><span class="p">]</span>  <span class="c1"># Pa</span>
-    <span class="n">graph_network</span><span class="o">.</span><span class="n">node</span><span class="p">[</span><span class="n">supply_heating_2</span><span class="p">][</span><span class="s2">&quot;p_supply&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="mf">3e5</span><span class="p">]</span>  <span class="c1"># Pa</span>
+    <span class="n">graph_network</span><span class="o">.</span><span class="n">node</span><span class="p">[</span><span class="n">supply_heating_1</span><span class="p">][</span><span class="s2">"p_supply"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="mf">3e5</span><span class="p">]</span>  <span class="c1"># Pa</span>
+    <span class="n">graph_network</span><span class="o">.</span><span class="n">node</span><span class="p">[</span><span class="n">supply_heating_2</span><span class="p">][</span><span class="s2">"p_supply"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="mf">3e5</span><span class="p">]</span>  <span class="c1"># Pa</span>
 
     <span class="c1"># Generate supply temperature of supply buildings using</span>
     <span class="c1"># get_temperature_supply function</span>
     <span class="n">T_supply</span> <span class="o">=</span> <span class="n">get_temperature_supply</span><span class="p">()</span>
-    <span class="n">graph_network</span><span class="o">.</span><span class="n">node</span><span class="p">[</span><span class="n">supply_heating_1</span><span class="p">][</span><span class="s2">&quot;T_supply&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">T_supply</span>
-    <span class="n">graph_network</span><span class="o">.</span><span class="n">node</span><span class="p">[</span><span class="n">supply_heating_2</span><span class="p">][</span><span class="s2">&quot;T_supply&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">T_supply</span>
+    <span class="n">graph_network</span><span class="o">.</span><span class="n">node</span><span class="p">[</span><span class="n">supply_heating_1</span><span class="p">][</span><span class="s2">"T_supply"</span><span class="p">]</span> <span class="o">=</span> <span class="n">T_supply</span>
+    <span class="n">graph_network</span><span class="o">.</span><span class="n">node</span><span class="p">[</span><span class="n">supply_heating_2</span><span class="p">][</span><span class="s2">"T_supply"</span><span class="p">]</span> <span class="o">=</span> <span class="n">T_supply</span>
 
     <span class="c1"># Heat inputs from PlugFlowAIT simulation with dT_design = 30 and cp = 4184</span>
     <span class="n">map_input_heat</span> <span class="o">=</span> <span class="n">get_input_heat</span><span class="p">()</span>
 
-    <span class="n">graph_network</span><span class="o">.</span><span class="n">node</span><span class="p">[</span><span class="n">B1</span><span class="p">][</span><span class="s2">&quot;input_heat&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">map_input_heat</span><span class="p">[</span><span class="s2">&quot;point_2&quot;</span><span class="p">]</span>
-    <span class="n">graph_network</span><span class="o">.</span><span class="n">node</span><span class="p">[</span><span class="n">B2</span><span class="p">][</span><span class="s2">&quot;input_heat&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">map_input_heat</span><span class="p">[</span><span class="s2">&quot;point_3&quot;</span><span class="p">]</span>
-    <span class="n">graph_network</span><span class="o">.</span><span class="n">node</span><span class="p">[</span><span class="n">B3</span><span class="p">][</span><span class="s2">&quot;input_heat&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">map_input_heat</span><span class="p">[</span><span class="s2">&quot;point_4&quot;</span><span class="p">]</span>
+    <span class="n">graph_network</span><span class="o">.</span><span class="n">node</span><span class="p">[</span><span class="n">B1</span><span class="p">][</span><span class="s2">"input_heat"</span><span class="p">]</span> <span class="o">=</span> <span class="n">map_input_heat</span><span class="p">[</span><span class="s2">"point_2"</span><span class="p">]</span>
+    <span class="n">graph_network</span><span class="o">.</span><span class="n">node</span><span class="p">[</span><span class="n">B2</span><span class="p">][</span><span class="s2">"input_heat"</span><span class="p">]</span> <span class="o">=</span> <span class="n">map_input_heat</span><span class="p">[</span><span class="s2">"point_3"</span><span class="p">]</span>
+    <span class="n">graph_network</span><span class="o">.</span><span class="n">node</span><span class="p">[</span><span class="n">B3</span><span class="p">][</span><span class="s2">"input_heat"</span><span class="p">]</span> <span class="o">=</span> <span class="n">map_input_heat</span><span class="p">[</span><span class="s2">"point_4"</span><span class="p">]</span>
 
     <span class="c1"># Set ground temperature using get_temperature_ground function</span>
-    <span class="n">graph_network</span><span class="o">.</span><span class="n">graph</span><span class="p">[</span><span class="s2">&quot;T_ground&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">get_temperature_ground</span><span class="p">()</span>
+    <span class="n">graph_network</span><span class="o">.</span><span class="n">graph</span><span class="p">[</span><span class="s2">"T_ground"</span><span class="p">]</span> <span class="o">=</span> <span class="n">get_temperature_ground</span><span class="p">()</span>
 
     <span class="c1"># Additional data</span>
     <span class="n">dT_design</span> <span class="o">=</span> <span class="mi">30</span>
     <span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="n">graph_network</span><span class="o">.</span><span class="n">nodelist_building</span><span class="p">:</span>
         <span class="k">if</span> <span class="p">(</span>
-            <span class="ow">not</span> <span class="n">graph_network</span><span class="o">.</span><span class="n">nodes</span><span class="p">[</span><span class="n">node</span><span class="p">][</span><span class="s2">&quot;is_supply_heating&quot;</span><span class="p">]</span>
-            <span class="ow">and</span> <span class="ow">not</span> <span class="n">graph_network</span><span class="o">.</span><span class="n">nodes</span><span class="p">[</span><span class="n">node</span><span class="p">][</span><span class="s2">&quot;is_supply_cooling&quot;</span><span class="p">]</span>
+            <span class="ow">not</span> <span class="n">graph_network</span><span class="o">.</span><span class="n">nodes</span><span class="p">[</span><span class="n">node</span><span class="p">][</span><span class="s2">"is_supply_heating"</span><span class="p">]</span>
+            <span class="ow">and</span> <span class="ow">not</span> <span class="n">graph_network</span><span class="o">.</span><span class="n">nodes</span><span class="p">[</span><span class="n">node</span><span class="p">][</span><span class="s2">"is_supply_cooling"</span><span class="p">]</span>
         <span class="p">):</span>
-            <span class="n">graph_network</span><span class="o">.</span><span class="n">nodes</span><span class="p">[</span><span class="n">node</span><span class="p">][</span><span class="s2">&quot;dT_design&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">dT_design</span>
+            <span class="n">graph_network</span><span class="o">.</span><span class="n">nodes</span><span class="p">[</span><span class="n">node</span><span class="p">][</span><span class="s2">"dT_design"</span><span class="p">]</span> <span class="o">=</span> <span class="n">dT_design</span>
 
     <span class="n">fac</span> <span class="o">=</span> <span class="mi">1</span>
     <span class="n">dIns</span> <span class="o">=</span> <span class="mf">0.045</span>
     <span class="n">kIns</span> <span class="o">=</span> <span class="mf">0.024</span>
     <span class="k">for</span> <span class="n">edge</span> <span class="ow">in</span> <span class="n">graph_network</span><span class="o">.</span><span class="n">edges</span><span class="p">():</span>
-        <span class="n">graph_network</span><span class="o">.</span><span class="n">edges</span><span class="p">[</span><span class="n">edge</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">edge</span><span class="p">[</span><span class="mi">1</span><span class="p">]][</span><span class="s2">&quot;fac&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">fac</span>
-        <span class="n">graph_network</span><span class="o">.</span><span class="n">edges</span><span class="p">[</span><span class="n">edge</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">edge</span><span class="p">[</span><span class="mi">1</span><span class="p">]][</span><span class="s2">&quot;dIns&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">dIns</span>
-        <span class="n">graph_network</span><span class="o">.</span><span class="n">edges</span><span class="p">[</span><span class="n">edge</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">edge</span><span class="p">[</span><span class="mi">1</span><span class="p">]][</span><span class="s2">&quot;kIns&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">kIns</span>
+        <span class="n">graph_network</span><span class="o">.</span><span class="n">edges</span><span class="p">[</span><span class="n">edge</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">edge</span><span class="p">[</span><span class="mi">1</span><span class="p">]][</span><span class="s2">"fac"</span><span class="p">]</span> <span class="o">=</span> <span class="n">fac</span>
+        <span class="n">graph_network</span><span class="o">.</span><span class="n">edges</span><span class="p">[</span><span class="n">edge</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">edge</span><span class="p">[</span><span class="mi">1</span><span class="p">]][</span><span class="s2">"dIns"</span><span class="p">]</span> <span class="o">=</span> <span class="n">dIns</span>
+        <span class="n">graph_network</span><span class="o">.</span><span class="n">edges</span><span class="p">[</span><span class="n">edge</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">edge</span><span class="p">[</span><span class="mi">1</span><span class="p">]][</span><span class="s2">"kIns"</span><span class="p">]</span> <span class="o">=</span> <span class="n">kIns</span>
 
     <span class="c1"># Translate node positions onto a Modelica-ready canvas using</span>
-    <span class="c1"># convert_positions function. Below the parameter &#39;width_set&#39; is 400.</span>
+    <span class="c1"># convert_positions function. Below the parameter 'width_set' is 400.</span>
     <span class="n">convert_positions</span><span class="p">(</span><span class="n">graph_network</span><span class="p">,</span> <span class="n">width_set</span><span class="o">=</span><span class="mi">400</span><span class="p">)</span>
 
     <span class="c1"># Export graph to json</span>
     <span class="n">graph_network</span><span class="o">.</span><span class="n">to_json</span><span class="p">(</span>
         <span class="n">path</span><span class="o">=</span><span class="n">dir_dest</span><span class="p">,</span>
         <span class="n">name</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-        <span class="n">description</span><span class="o">=</span><span class="s2">&quot;Input graph with data of the Pinola network&quot;</span><span class="p">,</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Input graph with data of the Pinola network"</span><span class="p">,</span>
         <span class="n">all_data</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
     <span class="p">)</span>
 
@@ -584,8 +584,8 @@
 
 
 <div class="viewcode-block" id="get_temperature_ground"><a class="viewcode-back" href="../../../code/uesgraphs.examples.html#uesgraphs.examples.e10_networks_example.get_temperature_ground">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">get_temperature_ground</span><span class="p">():</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Returns a time series of ground temperature from IBPSA example</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Returns a time series of ground temperature from IBPSA example</span>
+<span class="sd">    """</span>
     <span class="n">T_ground</span> <span class="o">=</span> <span class="p">[</span>
         <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">276.79999</span><span class="p">],</span>
         <span class="p">[</span><span class="mf">900.0</span><span class="p">,</span> <span class="mf">276.79999</span><span class="p">],</span>
@@ -1267,8 +1267,8 @@
 
 
 <div class="viewcode-block" id="get_temperature_supply"><a class="viewcode-back" href="../../../code/uesgraphs.examples.html#uesgraphs.examples.e10_networks_example.get_temperature_supply">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">get_temperature_supply</span><span class="p">():</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Returns a time series of supply temperature from IBPSA example</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Returns a time series of supply temperature from IBPSA example</span>
+<span class="sd">    """</span>
     <span class="n">T_supply</span> <span class="o">=</span> <span class="p">[</span>
         <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">371.79901</span><span class="p">],</span>
         <span class="p">[</span><span class="mf">900.0</span><span class="p">,</span> <span class="mf">371.79901</span><span class="p">],</span>
@@ -1950,10 +1950,10 @@
 
 
 <div class="viewcode-block" id="get_input_heat"><a class="viewcode-back" href="../../../code/uesgraphs.examples.html#uesgraphs.examples.e10_networks_example.get_input_heat">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">get_input_heat</span><span class="p">():</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return the map for heat input</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Return the map for heat input</span>
+<span class="sd">    """</span>
     <span class="n">map_input_heat</span> <span class="o">=</span> <span class="p">{</span>
-        <span class="s2">&quot;point_2&quot;</span><span class="p">:</span> <span class="p">[</span>
+        <span class="s2">"point_2"</span><span class="p">:</span> <span class="p">[</span>
             <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">21087.36</span><span class="p">],</span>
             <span class="p">[</span><span class="mf">900.0</span><span class="p">,</span> <span class="mf">12426.47987448</span><span class="p">],</span>
             <span class="p">[</span><span class="mf">1800.0</span><span class="p">,</span> <span class="mf">11171.28025104</span><span class="p">],</span>
@@ -2627,7 +2627,7 @@
             <span class="p">[</span><span class="mf">603000.0</span><span class="p">,</span> <span class="mf">11924.39987448</span><span class="p">],</span>
             <span class="p">[</span><span class="mf">603900.0</span><span class="p">,</span> <span class="mf">11924.39987448</span><span class="p">],</span>
         <span class="p">],</span>
-        <span class="s2">&quot;point_3&quot;</span><span class="p">:</span> <span class="p">[</span>
+        <span class="s2">"point_3"</span><span class="p">:</span> <span class="p">[</span>
             <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">3640.07987448</span><span class="p">],</span>
             <span class="p">[</span><span class="mf">900.0</span><span class="p">,</span> <span class="mf">3514.56012552</span><span class="p">],</span>
             <span class="p">[</span><span class="mf">1800.0</span><span class="p">,</span> <span class="mf">3891.11987448</span><span class="p">],</span>
@@ -3301,7 +3301,7 @@
             <span class="p">[</span><span class="mf">603000.0</span><span class="p">,</span> <span class="mf">3263.52012552</span><span class="p">],</span>
             <span class="p">[</span><span class="mf">603900.0</span><span class="p">,</span> <span class="mf">3012.48</span><span class="p">],</span>
         <span class="p">],</span>
-        <span class="s2">&quot;point_4&quot;</span><span class="p">:</span> <span class="p">[</span>
+        <span class="s2">"point_4"</span><span class="p">:</span> <span class="p">[</span>
             <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1631.7599999999998</span><span class="p">],</span>
             <span class="p">[</span><span class="mf">900.0</span><span class="p">,</span> <span class="mf">1506.24</span><span class="p">],</span>
             <span class="p">[</span><span class="mf">1800.0</span><span class="p">,</span> <span class="mf">1506.24</span><span class="p">],</span>
@@ -3984,7 +3984,7 @@
 
 
 <span class="c1"># Main function</span>
-<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
     <span class="n">main</span><span class="p">()</span>
 </pre></div>
 

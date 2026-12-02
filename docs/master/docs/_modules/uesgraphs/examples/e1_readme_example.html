@@ -92,7 +92,7 @@
            <div itemprop="articleBody">
              
   <h1>Source code for uesgraphs.examples.e1_readme_example</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;Creating and Visualizing a Simple Heating Network from the readme.md with uesgraphs&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""Creating and Visualizing a Simple Heating Network from the readme.md with uesgraphs"""</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">shapely.geometry</span><span class="w"> </span><span class="kn">import</span> <span class="n">Point</span>
@@ -105,10 +105,10 @@
 
 
 <div class="viewcode-block" id="example_readme"><a class="viewcode-back" href="../../../code/uesgraphs.examples.html#uesgraphs.examples.e1_readme_example.example_readme">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">example_readme</span><span class="p">():</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;The example given in the README.md file</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""The example given in the README.md file</span>
+<span class="sd">    """</span>
 
-    <span class="n">workspace</span> <span class="o">=</span> <span class="n">workspace_example</span><span class="p">(</span><span class="s2">&quot;e1&quot;</span><span class="p">)</span>
+    <span class="n">workspace</span> <span class="o">=</span> <span class="n">workspace_example</span><span class="p">(</span><span class="s2">"e1"</span><span class="p">)</span>
 
     <span class="n">graph</span> <span class="o">=</span> <span class="n">ug</span><span class="o">.</span><span class="n">UESGraph</span><span class="p">()</span>
 
@@ -121,12 +121,12 @@
     <span class="c1"># and a demand building node called `Building 1` are added.</span>
 
     <span class="n">supply</span> <span class="o">=</span> <span class="n">graph</span><span class="o">.</span><span class="n">add_building</span><span class="p">(</span>
-        <span class="n">name</span><span class="o">=</span><span class="s2">&quot;Supply&quot;</span><span class="p">,</span>
+        <span class="n">name</span><span class="o">=</span><span class="s2">"Supply"</span><span class="p">,</span>
         <span class="n">position</span><span class="o">=</span><span class="n">Point</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span>
         <span class="n">is_supply_heating</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
     <span class="n">demand</span> <span class="o">=</span> <span class="n">graph</span><span class="o">.</span><span class="n">add_building</span><span class="p">(</span>
-        <span class="n">name</span><span class="o">=</span><span class="s2">&quot;Building 1&quot;</span><span class="p">,</span>
+        <span class="n">name</span><span class="o">=</span><span class="s2">"Building 1"</span><span class="p">,</span>
         <span class="n">position</span><span class="o">=</span><span class="n">Point</span><span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="mi">15</span><span class="p">))</span>
 
     <span class="c1"># To generate a network node the function graph.add_network_node is used.</span>
@@ -137,7 +137,7 @@
     <span class="c1"># added.</span>
 
     <span class="n">heating_node</span> <span class="o">=</span> <span class="n">graph</span><span class="o">.</span><span class="n">add_network_node</span><span class="p">(</span>
-        <span class="n">network_type</span><span class="o">=</span><span class="s2">&quot;heating&quot;</span><span class="p">,</span>
+        <span class="n">network_type</span><span class="o">=</span><span class="s2">"heating"</span><span class="p">,</span>
         <span class="n">position</span><span class="o">=</span><span class="n">Point</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
 
     <span class="c1"># To connect the different nodes graph.add_edge is used. Below the supply</span>
@@ -146,17 +146,17 @@
     <span class="n">graph</span><span class="o">.</span><span class="n">add_edge</span><span class="p">(</span><span class="n">supply</span><span class="p">,</span> <span class="n">heating_node</span><span class="p">)</span>
     <span class="n">graph</span><span class="o">.</span><span class="n">add_edge</span><span class="p">(</span><span class="n">heating_node</span><span class="p">,</span> <span class="n">demand</span><span class="p">)</span>
 
-    <span class="n">save_as</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">workspace</span><span class="p">,</span> <span class="s2">&quot;e1_graph.png&quot;</span><span class="p">)</span>
+    <span class="n">save_as</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">workspace</span><span class="p">,</span> <span class="s2">"e1_graph.png"</span><span class="p">)</span>
 
     <span class="c1"># The energy system can be plotted using the following function.</span>
 
     <span class="n">vis</span> <span class="o">=</span> <span class="n">ug</span><span class="o">.</span><span class="n">Visuals</span><span class="p">(</span><span class="n">graph</span><span class="p">)</span>
     <span class="n">vis</span><span class="o">.</span><span class="n">show_network</span><span class="p">(</span><span class="n">save_as</span><span class="o">=</span><span class="n">save_as</span><span class="p">,</span> <span class="n">scaling_factor</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Graph saved as </span><span class="si">{</span><span class="n">save_as</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span></div>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Graph saved as </span><span class="si">{</span><span class="n">save_as</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="workspace_example"><a class="viewcode-back" href="../../../code/uesgraphs.examples.html#uesgraphs.examples.e1_readme_example.workspace_example">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">workspace_example</span><span class="p">(</span><span class="n">name_workspace</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Creates a local workspace with given name</span>
+<span class="w">    </span><span class="sd">"""Creates a local workspace with given name</span>
 
 <span class="sd">    If no name is given, the general workspace directory will be used</span>
 
@@ -169,10 +169,10 @@
 <span class="sd">    -------</span>
 <span class="sd">    workspace : str</span>
 <span class="sd">        Full path to the new workspace</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">this_dir</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span>
     <span class="n">ues_dir</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">this_dir</span><span class="p">))</span>
-    <span class="n">workspace</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">ues_dir</span><span class="p">,</span> <span class="s2">&quot;workspace&quot;</span><span class="p">)</span>
+    <span class="n">workspace</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">ues_dir</span><span class="p">,</span> <span class="s2">"workspace"</span><span class="p">)</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">workspace</span><span class="p">):</span>
         <span class="n">os</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">workspace</span><span class="p">)</span>
 
@@ -184,10 +184,10 @@
     <span class="k">return</span> <span class="n">workspace</span></div>
 
 <span class="c1"># Main function</span>
-<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;*** Generating example readme ***&quot;</span><span class="p">)</span>
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"*** Generating example readme ***"</span><span class="p">)</span>
     <span class="n">main</span><span class="p">()</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;*** Done ***&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"*** Done ***"</span><span class="p">)</span>
 </pre></div>
 
            </div>

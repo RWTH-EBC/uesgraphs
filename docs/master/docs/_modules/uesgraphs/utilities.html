@@ -92,7 +92,7 @@
            <div itemprop="articleBody">
              
   <h1>Source code for uesgraphs.utilities</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;Utilies: Collection of all utility functions that are useful in several classes.&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""Utilies: Collection of all utility functions that are useful in several classes."""</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
@@ -102,7 +102,7 @@
 
 
 <div class="viewcode-block" id="default_json_path"><a class="viewcode-back" href="../../code/uesgraphs.html#uesgraphs.analyze.default_json_path">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">default_json_path</span><span class="p">():</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Creates default output file UESgraphOutput in the user dictionary.</span>
 
 <span class="sd">    Paramters</span>
@@ -114,10 +114,10 @@
 <span class="sd">    -------</span>
 <span class="sd">    path : str</span>
 <span class="sd">        Path, where to save uesgraph files</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
-    <span class="n">UESgraph_default_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">expanduser</span><span class="p">(</span><span class="s2">&quot;~&quot;</span><span class="p">)</span>
-    <span class="n">UESgraph_default_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">UESgraph_default_path</span><span class="p">,</span> <span class="s2">&quot;UESgraphOutput&quot;</span><span class="p">)</span>
+    <span class="n">UESgraph_default_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">expanduser</span><span class="p">(</span><span class="s2">"~"</span><span class="p">)</span>
+    <span class="n">UESgraph_default_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">UESgraph_default_path</span><span class="p">,</span> <span class="s2">"UESgraphOutput"</span><span class="p">)</span>
     <span class="n">UESgraph_default_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">UESgraph_default_path</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">UESgraph_default_path</span><span class="p">):</span>
@@ -132,7 +132,7 @@
 
 
 <div class="viewcode-block" id="make_workspace"><a class="viewcode-back" href="../../code/uesgraphs.html#uesgraphs.analyze.make_workspace">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">make_workspace</span><span class="p">(</span><span class="n">name_workspace</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Creates a local workspace with given name</span>
+<span class="w">    </span><span class="sd">"""Creates a local workspace with given name</span>
 
 <span class="sd">    If no name is given, the general workspace directory will be used</span>
 
@@ -145,12 +145,12 @@
 <span class="sd">    -------</span>
 <span class="sd">    workspace : str</span>
 <span class="sd">        Full path to the new workspace</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="n">this_dir</span> <span class="o">=</span> <span class="n">default_json_path</span><span class="p">()</span>
 
     <span class="k">if</span> <span class="ow">not</span> <span class="n">name_workspace</span><span class="p">:</span>
-        <span class="n">workspace</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">this_dir</span><span class="p">,</span> <span class="s1">&#39;Project&#39;</span><span class="p">)</span>
+        <span class="n">workspace</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">this_dir</span><span class="p">,</span> <span class="s1">'Project'</span><span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="n">workspace</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">this_dir</span><span class="p">,</span> <span class="n">name_workspace</span><span class="p">)</span>
 
@@ -161,7 +161,7 @@
 
 
 <div class="viewcode-block" id="name_uesgraph"><a class="viewcode-back" href="../../code/uesgraphs.html#uesgraphs.analyze.name_uesgraph">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">name_uesgraph</span><span class="p">(</span><span class="n">name_workspace</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Gives the uesgraph a name</span>
+<span class="w">    </span><span class="sd">"""Gives the uesgraph a name</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -172,15 +172,15 @@
 <span class="sd">    -------</span>
 <span class="sd">    name_uesgraph : str</span>
 <span class="sd">        Name of the uesgraph according to its workspace</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">if</span> <span class="n">name_workspace</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="k">return</span> <span class="s2">&quot;Project&quot;</span>
+        <span class="k">return</span> <span class="s2">"Project"</span>
     <span class="k">return</span> <span class="n">name_workspace</span></div>
 
 
 <div class="viewcode-block" id="set_up_terminal_logger"><a class="viewcode-back" href="../../code/uesgraphs.analyze.html#uesgraphs.analyze.set_up_terminal_logger">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">set_up_terminal_logger</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">level</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">INFO</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">logging</span><span class="o">.</span><span class="n">Logger</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Set up a simple console-only logger for small functions.</span>
 <span class="sd">    </span>
 <span class="sd">    Args:</span>
@@ -189,7 +189,7 @@
 <span class="sd">        </span>
 <span class="sd">    Returns:</span>
 <span class="sd">        Configured console logger</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
     
     <span class="c1"># Avoid duplicate handlers if called multiple times</span>
@@ -200,7 +200,7 @@
     
     <span class="c1"># Console handler only</span>
     <span class="n">console_handler</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">StreamHandler</span><span class="p">()</span>
-    <span class="n">formatter</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">Formatter</span><span class="p">(</span><span class="s1">&#39;</span><span class="si">%(name)s</span><span class="s1"> - </span><span class="si">%(levelname)s</span><span class="s1"> - </span><span class="si">%(message)s</span><span class="s1">&#39;</span><span class="p">)</span>
+    <span class="n">formatter</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">Formatter</span><span class="p">(</span><span class="s1">'</span><span class="si">%(name)s</span><span class="s1"> - </span><span class="si">%(levelname)s</span><span class="s1"> - </span><span class="si">%(message)s</span><span class="s1">'</span><span class="p">)</span>
     <span class="n">console_handler</span><span class="o">.</span><span class="n">setFormatter</span><span class="p">(</span><span class="n">formatter</span><span class="p">)</span>
     <span class="n">logger</span><span class="o">.</span><span class="n">addHandler</span><span class="p">(</span><span class="n">console_handler</span><span class="p">)</span>
     
@@ -211,7 +211,7 @@
 
 
 <div class="viewcode-block" id="set_up_file_logger"><a class="viewcode-back" href="../../code/uesgraphs.analyze.html#uesgraphs.analyze.set_up_file_logger">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">set_up_file_logger</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">log_dir</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">level</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">ERROR</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">logging</span><span class="o">.</span><span class="n">Logger</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Set up a full file+console logger for major functions.</span>
 <span class="sd">    </span>
 <span class="sd">    Args:</span>
@@ -221,7 +221,7 @@
 <span class="sd">        </span>
 <span class="sd">    Returns:</span>
 <span class="sd">        Configured file+console logger</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
     
     <span class="c1"># if logger.handlers:</span>
@@ -232,13 +232,13 @@
     <span class="k">if</span> <span class="n">log_dir</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">log_dir</span> <span class="o">=</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">gettempdir</span><span class="p">()</span>
     
-    <span class="n">timestamp</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">()</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s2">&quot;%Y%m</span><span class="si">%d</span><span class="s2">_%H%M%S&quot;</span><span class="p">)</span>
-    <span class="n">log_file</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">log_dir</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">timestamp</span><span class="si">}</span><span class="s2">.log&quot;</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Logfile findable here: </span><span class="si">{</span><span class="n">log_file</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="n">timestamp</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">()</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s2">"%Y%m</span><span class="si">%d</span><span class="s2">_%H%M%S"</span><span class="p">)</span>
+    <span class="n">log_file</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">log_dir</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">timestamp</span><span class="si">}</span><span class="s2">.log"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Logfile findable here: </span><span class="si">{</span><span class="n">log_file</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
     
     <span class="c1"># File handler</span>
     <span class="n">file_handler</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">FileHandler</span><span class="p">(</span><span class="n">log_file</span><span class="p">)</span>
-    <span class="n">file_formatter</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">Formatter</span><span class="p">(</span><span class="s1">&#39;</span><span class="si">%(asctime)s</span><span class="s1"> - </span><span class="si">%(name)s</span><span class="s1"> - [</span><span class="si">%(filename)s</span><span class="s1">:</span><span class="si">%(lineno)d</span><span class="s1">] - </span><span class="si">%(levelname)s</span><span class="s1"> - </span><span class="si">%(message)s</span><span class="s1">&#39;</span><span class="p">)</span>
+    <span class="n">file_formatter</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">Formatter</span><span class="p">(</span><span class="s1">'</span><span class="si">%(asctime)s</span><span class="s1"> - </span><span class="si">%(name)s</span><span class="s1"> - [</span><span class="si">%(filename)s</span><span class="s1">:</span><span class="si">%(lineno)d</span><span class="s1">] - </span><span class="si">%(levelname)s</span><span class="s1"> - </span><span class="si">%(message)s</span><span class="s1">'</span><span class="p">)</span>
     <span class="n">file_handler</span><span class="o">.</span><span class="n">setFormatter</span><span class="p">(</span><span class="n">file_formatter</span><span class="p">)</span>
     <span class="n">logger</span><span class="o">.</span><span class="n">addHandler</span><span class="p">(</span><span class="n">file_handler</span><span class="p">)</span>
     
@@ -248,7 +248,7 @@
 
 
 <div class="viewcode-block" id="get_attribute_case_insensitive"><a class="viewcode-back" href="../../code/uesgraphs.html#uesgraphs.analyze.get_attribute_case_insensitive">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">get_attribute_case_insensitive</span><span class="p">(</span><span class="n">row</span><span class="p">,</span> <span class="n">attribute_name</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Retrieve an attribute value from a dictionary, handling case insensitivity.</span>
 <span class="sd">    </span>
 <span class="sd">    This function tries to access the attribute with the original name first,</span>
@@ -261,7 +261,7 @@
 <span class="sd">    </span>
 <span class="sd">    Returns:</span>
 <span class="sd">        The value associated with the attribute, or None if not found</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="c1"># Try the original attribute name first</span>
     <span class="k">if</span> <span class="n">attribute_name</span> <span class="ow">in</span> <span class="n">row</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">row</span><span class="p">[</span><span class="n">attribute_name</span><span class="p">]</span>
