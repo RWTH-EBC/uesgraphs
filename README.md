@@ -326,6 +326,30 @@ The BibTex for this paper is:
   journal = {Energy}
 }
 ```
+
++ (doi [10.1016/j.segy.2026.100279](https://doi.org/10.1016/j.segy.2026.100279)):
+
+> R. M. Karuvingal, K. Droste, L. Kopka, A. Butenko, K. Derzsi, J. Klingebiel, and D. Müller, “An automated hierarchical workflow for static and dynamic district heating simulation with UESgraphs v2.0.0: A case study from a German living lab project,” Smart Energy, vol. 24, p. 100279, Nov. 2026.
+
+The BibTex for this paper is:
+
+```BibTex
+@article{Karuvingal2026,
+  doi = {10.1016/j.segy.2026.100279},
+  url = {https://doi.org/10.1016/j.segy.2026.100279},
+  year = {2026},
+  month = {nov},
+  publisher = {Elsevier {BV}},
+  volume = {24},
+  pages = {100279},
+  issn = {2666-9552},
+  author = {Rahul Mohandasan Karuvingal and Kai Droste and Leon Kopka and Arkadi Butenko and Kai Derzsi and Jonas Klingebiel and Dirk M\"{u}ller},
+  title = {An automated hierarchical workflow for static and dynamic district heating simulation with {UESgraphs} v2.0.0: {A} case study from a {German} living lab project},
+  journal = {Smart Energy}
+}
+```
+
+
 ### Related Publications
 + (doi [10.3390/en151243723](https://doi.org/10.3390/en15124372)):
 
