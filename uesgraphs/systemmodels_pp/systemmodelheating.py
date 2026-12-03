@@ -432,7 +432,7 @@ class SystemModelHeating(UESGraph):
         for edge in uesgraph_input.edges():
             try:
                 from_node, to_node = edge
-                d_in, _ = self.find_pipe_parameter(uesgraph_input.edges[edge]["diameter"] * 1000)
+                d_in, _ = self.find_pipe_parameter(uesgraph_input.edges[edge]["diameter"]*1000)
                 edge_data = uesgraph_input.edges[edge]
                 heat_trans = 1 / (edge_data["dIns"]/ edge_data["kIns"])
                 loss_coefficient = self.estimate_xi(uesgraph_input.edges[edge]["length"])
@@ -444,7 +444,7 @@ class SystemModelHeating(UESGraph):
                         from_junction=junction_ids[int(f"{from_node}{idx}")],
                         to_junction=junction_ids[int(f"{to_node}{idx}")],
                         length_km=uesgraph_input.edges[edge]["length"]/1000,
-                        diameter_m=d_in,
+                        inner_diameter_mm=d_in*1000,
                         k_mm=edge_data["roughness"],
                         loss_coefficient=loss_coefficient,
                         u_w_per_m2k=heat_trans,
@@ -960,7 +960,7 @@ class SystemModelHeating(UESGraph):
         
         self.demand_data.columns = self.demand_data.columns.astype(str)
 
-        self.demand_data = self.demand_data.replace(0.0, 1e-3)
+        self.demand_data = self.demand_data.replace(0, 1e-3)
 
 
         profiles_mass_flow = pd.DataFrame()
@@ -1008,7 +1008,7 @@ class SystemModelHeating(UESGraph):
                         mdot = self.pp_network.res_pipe["mdot_to_kg_per_s"][idx]
                     else:
                         mdot = self.pp_network.res_pipe["mdot_from_kg_per_s"][idx]
-                    d_in = self.pp_network.pipe["diameter_m"][idx]
+                    d_in = self.pp_network.pipe["inner_diameter_mm"][idx]*1e-3
                     length = self.pp_network.pipe["length_km"][idx]*1000
                     sections = self.pp_network.pipe["sections"][idx]
                     T_ground = self.pp_network.pipe["text_k"][idx]
@@ -1075,7 +1075,7 @@ class SystemModelHeating(UESGraph):
                         mdot = self.pp_network.res_pipe["mdot_to_kg_per_s"][idx]
                     else:
                         mdot = self.pp_network.res_pipe["mdot_from_kg_per_s"][idx]
-                    d_in = self.pp_network.pipe["diameter_m"][idx]
+                    d_in = self.pp_network.pipe["inner_diameter_mm"][idx]*1e-3
                     length = self.pp_network.pipe["length_km"][idx]*1000
                     sections = self.pp_network.pipe["sections"][idx]
                     T_ground = self.pp_network.pipe["text_k"][idx]
