@@ -542,6 +542,41 @@ and the paths that are missing, respectively</p>
 <dd></dd></dl>
 
 <dl class="py function">
+<dt class="sig sig-object py" id="uesgraphs.systemmodels.model_generation_pipeline.align_ground_temp_to_simulation">
+<span class="sig-prename descclassname"><span class="pre">uesgraphs.systemmodels.model_generation_pipeline.</span></span><span class="sig-name descname"><span class="pre">align_ground_temp_to_simulation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ground_temp_df</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">depth</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stop_time</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timestep</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">logger</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/uesgraphs/systemmodels/model_generation_pipeline.html#align_ground_temp_to_simulation"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#uesgraphs.systemmodels.model_generation_pipeline.align_ground_temp_to_simulation" title="Permalink to this definition"></a></dt>
+<dd><p>Cut and resample ground temperatures onto the simulation time axis.</p>
+<p>The Modelica input table is written against <code class="docutils literal notranslate"><span class="pre">SystemModelHeating.time</span></code>
+(0, timestep, …, stop_time seconds after <code class="docutils literal notranslate"><span class="pre">start</span></code>). Ground data must
+therefore be matched by date, not by row position.</p>
+<ul class="simple">
+<li><p>File covers the window by date: values are interpolated in time onto
+the simulation timestamps.</p></li>
+<li><p>File covers a single calendar year that does not match (typical-year
+data such as <code class="docutils literal notranslate"><span class="pre">ground_temps_hassel.csv</span></code>): the year is repeated onto the
+simulation years (by calendar date, across the year boundary) and a
+warning is logged.</p></li>
+<li><p>Otherwise a ValueError is raised.</p></li>
+</ul>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>ground_temp_df</strong> (<em>pd.DataFrame</em>) – Ground temperatures with DatetimeIndex, one column per depth (K).</p></li>
+<li><p><strong>depth</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – Column to use, e.g. <code class="docutils literal notranslate"><span class="pre">&quot;1.0</span> <span class="pre">m&quot;</span></code>.</p></li>
+<li><p><strong>start</strong> (<em>pd.Timestamp</em>) – Timestamp of simulation time 0 (first row of the demand inputs).</p></li>
+<li><p><strong>stop_time</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Simulation stop time in seconds.</p></li>
+<li><p><strong>timestep</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Simulation timestep in seconds.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>One value per simulation timestep (<code class="docutils literal notranslate"><span class="pre">int(stop_time/timestep)</span> <span class="pre">+</span> <span class="pre">1</span></code>).</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)">list</a> of <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="uesgraphs.systemmodels.model_generation_pipeline.save_setup_params_to_csv">
 <span class="sig-prename descclassname"><span class="pre">uesgraphs.systemmodels.model_generation_pipeline.</span></span><span class="sig-name descname"><span class="pre">save_setup_params_to_csv</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">setup_params</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sim_name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sim_model_dir</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/uesgraphs/systemmodels/model_generation_pipeline.html#save_setup_params_to_csv"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#uesgraphs.systemmodels.model_generation_pipeline.save_setup_params_to_csv" title="Permalink to this definition"></a></dt>
 <dd><p>Save simulation setup parameters to a CSV file.</p>

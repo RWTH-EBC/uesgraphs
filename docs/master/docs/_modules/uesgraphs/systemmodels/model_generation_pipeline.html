@@ -357,7 +357,20 @@
 
         <span class="c1"># Extract ground temperature data (assuming ground_depth is in sim_params or use default)</span>
         <span class="n">ground_depth</span> <span class="o">=</span> <span class="n">sim_params</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'ground_depth'</span><span class="p">,</span> <span class="s1">'1.0 m'</span><span class="p">)</span>  <span class="c1"># Default fallback</span>
-        <span class="n">ground_temp_list</span> <span class="o">=</span> <span class="n">ground_temp_df</span><span class="p">[</span><span class="n">ground_depth</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+        <span class="c1"># Simulation time 0 = first row of the demand inputs (they are written</span>
+        <span class="c1"># onto the same 0, dt, 2dt, ... axis); align ground data by date to it.</span>
+        <span class="n">sim_start</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">input_heating</span><span class="p">,</span> <span class="n">index_col</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">parse_dates</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">nrows</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">sim_start</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Cannot derive simulation start from </span><span class="si">{</span><span class="n">input_heating</span><span class="si">}</span><span class="s2">: "</span>
+                             <span class="sa">f</span><span class="s2">"first index entry </span><span class="si">{</span><span class="n">sim_start</span><span class="si">!r}</span><span class="s2"> is not a timestamp"</span><span class="p">)</span>
+        <span class="n">ground_temp_list</span> <span class="o">=</span> <span class="n">align_ground_temp_to_simulation</span><span class="p">(</span>
+            <span class="n">ground_temp_df</span><span class="p">,</span>
+            <span class="n">depth</span><span class="o">=</span><span class="n">ground_depth</span><span class="p">,</span>
+            <span class="n">start</span><span class="o">=</span><span class="n">sim_start</span><span class="p">,</span>
+            <span class="n">stop_time</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">sim_params</span><span class="p">[</span><span class="s1">'stop_time'</span><span class="p">]),</span>
+            <span class="n">timestep</span><span class="o">=</span><span class="n">uesgraph</span><span class="o">.</span><span class="n">graph</span><span class="p">[</span><span class="s1">'timestep'</span><span class="p">],</span>
+            <span class="n">logger</span><span class="o">=</span><span class="n">logger</span><span class="p">,</span>
+        <span class="p">)</span>
         <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Using ground temperature data for depth </span><span class="si">{</span><span class="n">ground_depth</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
         <span class="c1"># Save simulation parameters to CSV if requested</span>
@@ -1653,9 +1666,99 @@
         <span class="k">raise</span> <span class="ne">FileNotFoundError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"CSV file not found: </span><span class="si">{</span><span class="n">ground_temp_path</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
     <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">ground_temp</span><span class="o">.</span><span class="n">index</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"CSV file is empty"</span><span class="p">)</span>
-    
-    
+
+
     <span class="k">return</span> <span class="n">ground_temp</span></div>
+
+
+<div class="viewcode-block" id="align_ground_temp_to_simulation"><a class="viewcode-back" href="../../../code/uesgraphs.systemmodels.html#uesgraphs.systemmodels.model_generation_pipeline.align_ground_temp_to_simulation">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">align_ground_temp_to_simulation</span><span class="p">(</span><span class="n">ground_temp_df</span><span class="p">,</span> <span class="n">depth</span><span class="p">,</span> <span class="n">start</span><span class="p">,</span> <span class="n">stop_time</span><span class="p">,</span> <span class="n">timestep</span><span class="p">,</span>
+                                    <span class="n">logger</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Cut and resample ground temperatures onto the simulation time axis.</span>
+
+<span class="sd">    The Modelica input table is written against ``SystemModelHeating.time``</span>
+<span class="sd">    (0, timestep, ..., stop_time seconds after ``start``). Ground data must</span>
+<span class="sd">    therefore be matched by date, not by row position.</span>
+
+<span class="sd">    - File covers the window by date: values are interpolated in time onto</span>
+<span class="sd">      the simulation timestamps.</span>
+<span class="sd">    - File covers a single calendar year that does not match (typical-year</span>
+<span class="sd">      data such as ``ground_temps_hassel.csv``): the year is repeated onto the</span>
+<span class="sd">      simulation years (by calendar date, across the year boundary) and a</span>
+<span class="sd">      warning is logged.</span>
+<span class="sd">    - Otherwise a ValueError is raised.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    ground_temp_df : pd.DataFrame</span>
+<span class="sd">        Ground temperatures with DatetimeIndex, one column per depth (K).</span>
+<span class="sd">    depth : str</span>
+<span class="sd">        Column to use, e.g. ``"1.0 m"``.</span>
+<span class="sd">    start : pd.Timestamp</span>
+<span class="sd">        Timestamp of simulation time 0 (first row of the demand inputs).</span>
+<span class="sd">    stop_time : float</span>
+<span class="sd">        Simulation stop time in seconds.</span>
+<span class="sd">    timestep : float</span>
+<span class="sd">        Simulation timestep in seconds.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    list of float</span>
+<span class="sd">        One value per simulation timestep (``int(stop_time/timestep) + 1``).</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">logger</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">depth</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">ground_temp_df</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">KeyError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Depth </span><span class="si">{</span><span class="n">depth</span><span class="si">!r}</span><span class="s2"> not in ground temperature data "</span>
+                       <span class="sa">f</span><span class="s2">"(available: </span><span class="si">{</span><span class="nb">list</span><span class="p">(</span><span class="n">ground_temp_df</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">ground_temp_df</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DatetimeIndex</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"ground temperature data needs a datetime index to be "</span>
+                         <span class="s2">"aligned to the simulation window"</span><span class="p">)</span>
+
+    <span class="n">s</span> <span class="o">=</span> <span class="n">ground_temp_df</span><span class="p">[</span><span class="n">depth</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span><span class="o">.</span><span class="n">dropna</span><span class="p">()</span>
+    <span class="n">s</span> <span class="o">=</span> <span class="n">s</span><span class="p">[</span><span class="o">~</span><span class="n">s</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">duplicated</span><span class="p">(</span><span class="n">keep</span><span class="o">=</span><span class="s2">"first"</span><span class="p">)]</span><span class="o">.</span><span class="n">sort_index</span><span class="p">()</span>
+
+    <span class="n">n_steps</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">stop_time</span> <span class="o">/</span> <span class="n">timestep</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>
+    <span class="n">target</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DatetimeIndex</span><span class="p">(</span>
+        <span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">(</span><span class="n">start</span><span class="p">)</span> <span class="o">+</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_timedelta</span><span class="p">([</span><span class="n">i</span> <span class="o">*</span> <span class="n">timestep</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_steps</span><span class="p">)],</span> <span class="n">unit</span><span class="o">=</span><span class="s2">"s"</span><span class="p">)</span>
+    <span class="p">)</span>
+
+    <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">target</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">and</span> <span class="n">s</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="n">target</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]):</span>
+        <span class="n">years</span> <span class="o">=</span> <span class="n">s</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">year</span><span class="o">.</span><span class="n">unique</span><span class="p">()</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">years</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"ground temperature data (</span><span class="si">{</span><span class="n">s</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2"> .. </span><span class="si">{</span><span class="n">s</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2">) does not cover "</span>
+                <span class="sa">f</span><span class="s2">"the simulation window (</span><span class="si">{</span><span class="n">target</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2"> .. </span><span class="si">{</span><span class="n">target</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2">)"</span>
+            <span class="p">)</span>
+        <span class="n">base</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">years</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"Ground temperature data covers only </span><span class="si">{</span><span class="n">base</span><span class="si">}</span><span class="s2">; projecting it as a typical "</span>
+            <span class="sa">f</span><span class="s2">"year onto the simulation window </span><span class="si">{</span><span class="n">target</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2"> .. </span><span class="si">{</span><span class="n">target</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span>
+        <span class="p">)</span>
+        <span class="n">parts</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">year</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">target</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">year</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="n">target</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">year</span> <span class="o">+</span> <span class="mi">2</span><span class="p">):</span>
+            <span class="n">shifted</span> <span class="o">=</span> <span class="n">s</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+            <span class="n">shifted</span><span class="o">.</span><span class="n">index</span> <span class="o">=</span> <span class="n">shifted</span><span class="o">.</span><span class="n">index</span> <span class="o">+</span> <span class="n">pd</span><span class="o">.</span><span class="n">DateOffset</span><span class="p">(</span><span class="n">years</span><span class="o">=</span><span class="n">year</span> <span class="o">-</span> <span class="n">base</span><span class="p">)</span>
+            <span class="n">parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">shifted</span><span class="p">)</span>
+        <span class="n">s</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">(</span><span class="n">parts</span><span class="p">)</span>
+        <span class="n">s</span> <span class="o">=</span> <span class="n">s</span><span class="p">[</span><span class="o">~</span><span class="n">s</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">duplicated</span><span class="p">(</span><span class="n">keep</span><span class="o">=</span><span class="s2">"first"</span><span class="p">)]</span><span class="o">.</span><span class="n">sort_index</span><span class="p">()</span>
+
+    <span class="n">aligned</span> <span class="o">=</span> <span class="n">s</span><span class="o">.</span><span class="n">reindex</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">union</span><span class="p">(</span><span class="n">target</span><span class="p">))</span><span class="o">.</span><span class="n">interpolate</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">"time"</span><span class="p">)</span><span class="o">.</span><span class="n">reindex</span><span class="p">(</span><span class="n">target</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">aligned</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">any</span><span class="p">():</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"ground temperature could not be aligned for "</span>
+                         <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">aligned</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span><span class="si">}</span><span class="s2"> simulation timesteps"</span><span class="p">)</span>
+
+    <span class="n">inside</span> <span class="o">=</span> <span class="n">s</span><span class="p">[(</span><span class="n">s</span><span class="o">.</span><span class="n">index</span> <span class="o">&gt;=</span> <span class="n">target</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">index</span> <span class="o">&lt;=</span> <span class="n">target</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])]</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">inside</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="n">max_gap</span> <span class="o">=</span> <span class="n">inside</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">to_series</span><span class="p">()</span><span class="o">.</span><span class="n">diff</span><span class="p">()</span><span class="o">.</span><span class="n">max</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">max_gap</span> <span class="o">&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timedelta</span><span class="p">(</span><span class="n">hours</span><span class="o">=</span><span class="mi">6</span><span class="p">):</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Ground temperature data has a gap of </span><span class="si">{</span><span class="n">max_gap</span><span class="si">}</span><span class="s2"> inside the "</span>
+                           <span class="sa">f</span><span class="s2">"simulation window (linearly interpolated)"</span><span class="p">)</span>
+
+    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
+        <span class="sa">f</span><span class="s2">"Ground temperature </span><span class="si">{</span><span class="n">depth</span><span class="si">}</span><span class="s2"> aligned to </span><span class="si">{</span><span class="n">target</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2"> .. </span><span class="si">{</span><span class="n">target</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2">: "</span>
+        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">aligned</span><span class="o">.</span><span class="n">min</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">273.15</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> .. </span><span class="si">{</span><span class="n">aligned</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">273.15</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> degC"</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">aligned</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span></div>
 
 <div class="viewcode-block" id="save_setup_params_to_csv"><a class="viewcode-back" href="../../../code/uesgraphs.systemmodels.html#uesgraphs.systemmodels.model_generation_pipeline.save_setup_params_to_csv">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">save_setup_params_to_csv</span><span class="p">(</span><span class="n">setup_params</span><span class="p">,</span> <span class="n">sim_name</span><span class="p">,</span> <span class="n">sim_model_dir</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
