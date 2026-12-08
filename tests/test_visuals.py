@@ -11,9 +11,22 @@ import uesgraphs as ug
 
 from uesgraphs.examples import e2_simple_dhc_example as e2
 from uesgraphs.examples import e3_add_network_example as e3
+
 import matplotlib.pyplot as plt
 
 import pytest
+
+import matplotlib
+
+# Select baseline images according to the installed Matplotlib version
+mpl_version = tuple(
+    int(part) for part in matplotlib.__version__.split(".")[:2]
+)
+
+if mpl_version < (3, 11):
+    MPL_BASELINE_DIR = "baseline_images"
+else:
+    MPL_BASELINE_DIR = f"baseline_images_{mpl_version[0]}_{mpl_version[1]}"
 
 def _test_mpl_plugin_configuration():  # Add underscore to disable
     """Verify pytest-mpl plugin is installed and configured correctly"""
@@ -53,7 +66,7 @@ def example_district():
     return example_district
 
 
-@pytest.mark.mpl_image_compare(baseline_dir='baseline_images',
+@pytest.mark.mpl_image_compare(baseline_dir=MPL_BASELINE_DIR,
                                filename='01_district.png',
                                savefig_kwargs={'dpi': 150})
 def test_basic_plot(example_district):
@@ -73,7 +86,7 @@ def test_basic_plot(example_district):
     return fig
 
 
-@pytest.mark.mpl_image_compare(baseline_dir='baseline_images',
+@pytest.mark.mpl_image_compare(baseline_dir=MPL_BASELINE_DIR,
                                filename='02_heating_1.png',
                                savefig_kwargs={'dpi': 150})
 def test_heating_network(example_district):
@@ -90,7 +103,7 @@ def test_heating_network(example_district):
     return fig
 
 
-@pytest.mark.mpl_image_compare(baseline_dir='baseline_images',
+@pytest.mark.mpl_image_compare(baseline_dir=MPL_BASELINE_DIR,
                                filename='03_cooling_1.png',
                                savefig_kwargs={'dpi': 150})
 def test_cooling_network(example_district):
@@ -108,7 +121,7 @@ def test_cooling_network(example_district):
     return fig
 
 
-@pytest.mark.mpl_image_compare(baseline_dir='baseline_images',
+@pytest.mark.mpl_image_compare(baseline_dir=MPL_BASELINE_DIR,
                                filename='04_heating_2.png',
                                savefig_kwargs={'dpi': 150})
 def test_heating_network_2(example_district):
@@ -126,7 +139,7 @@ def test_heating_network_2(example_district):
     return fig
 
 
-@pytest.mark.mpl_image_compare(baseline_dir='baseline_images',
+@pytest.mark.mpl_image_compare(baseline_dir=MPL_BASELINE_DIR,
                                filename='05_cooling_2.png',
                                savefig_kwargs={'dpi': 150})
 def test_cooling_network_2(example_district):
@@ -144,7 +157,7 @@ def test_cooling_network_2(example_district):
     return fig
 
 
-@pytest.mark.mpl_image_compare(baseline_dir='baseline_images',
+@pytest.mark.mpl_image_compare(baseline_dir=MPL_BASELINE_DIR,
                                filename='06_electricity.png',
                                savefig_kwargs={'dpi': 150})
 def test_electricity_network(example_district):
@@ -162,7 +175,7 @@ def test_electricity_network(example_district):
     return fig
 
 
-@pytest.mark.mpl_image_compare(baseline_dir='baseline_images',
+@pytest.mark.mpl_image_compare(baseline_dir=MPL_BASELINE_DIR,
                                filename='07_gas.png',
                                savefig_kwargs={'dpi': 150})
 def test_gas_network(example_district):
@@ -179,7 +192,7 @@ def test_gas_network(example_district):
     return fig
 
 
-@pytest.mark.mpl_image_compare(baseline_dir='baseline_images',
+@pytest.mark.mpl_image_compare(baseline_dir=MPL_BASELINE_DIR,
                                filename='08_others.png',
                                savefig_kwargs={'dpi': 150})
 def test_others_network(example_district):
@@ -196,7 +209,7 @@ def test_others_network(example_district):
     return fig
 
 
-@pytest.mark.mpl_image_compare(baseline_dir='baseline_images',
+@pytest.mark.mpl_image_compare(baseline_dir=MPL_BASELINE_DIR,
                                filename='09_network_3d.png',
                                savefig_kwargs={'dpi': 150})
 def test_network_explosion_base(example_district):
@@ -213,7 +226,7 @@ def test_network_explosion_base(example_district):
     return fig
 
 
-@pytest.mark.mpl_image_compare(baseline_dir='baseline_images',
+@pytest.mark.mpl_image_compare(baseline_dir=MPL_BASELINE_DIR,
                                filename='10_network_explosion.png',
                                savefig_kwargs={'dpi': 150})
 def test_network_explosion_all(example_district):
@@ -229,7 +242,7 @@ def test_network_explosion_all(example_district):
     return fig
 
 
-@pytest.mark.mpl_image_compare(baseline_dir='baseline_images',
+@pytest.mark.mpl_image_compare(baseline_dir=MPL_BASELINE_DIR,
                                filename='11_simple.png',
                                savefig_kwargs={'dpi': 150})
 def test_simple_plot(example_district):
@@ -245,7 +258,7 @@ def test_simple_plot(example_district):
     return fig
 
 
-@pytest.mark.mpl_image_compare(baseline_dir='baseline_images',
+@pytest.mark.mpl_image_compare(baseline_dir=MPL_BASELINE_DIR,
                                filename='12_diameters.png',
                                savefig_kwargs={'dpi': 150})
 def test_diameters(example_district):
@@ -282,7 +295,7 @@ def test_diameters(example_district):
     return fig
 
 
-@pytest.mark.mpl_image_compare(baseline_dir='baseline_images',
+@pytest.mark.mpl_image_compare(baseline_dir=MPL_BASELINE_DIR,
                                filename='13_diameters_scaling.png',
                                savefig_kwargs={'dpi': 150,
                                                'bbox_inches': 'tight'})
@@ -321,7 +334,7 @@ def test_diameters_scaling(example_district):
     return fig
 
 
-@pytest.mark.mpl_image_compare(baseline_dir='baseline_images',
+@pytest.mark.mpl_image_compare(baseline_dir=MPL_BASELINE_DIR,
                                filename='14_mass_flows.png',
                                savefig_kwargs={'dpi': 150,
                                                'bbox_inches': 'tight'})
@@ -357,7 +370,7 @@ def test_mass_flows(example_district):
     return fig
 
 
-@pytest.mark.mpl_image_compare(baseline_dir='baseline_images',
+@pytest.mark.mpl_image_compare(baseline_dir=MPL_BASELINE_DIR,
                                filename='15_temperatures.png',
                                tolerance=15,
                                savefig_kwargs={'dpi': 150})
@@ -404,7 +417,7 @@ def test_temperatures(example_district):
 
 @pytest.mark.skipif(sys.version_info < (3, 6),
                     reason="The labeling of nodes will vary for Python 2")
-@pytest.mark.mpl_image_compare(baseline_dir='baseline_images',
+@pytest.mark.mpl_image_compare(baseline_dir=MPL_BASELINE_DIR,
                                filename='16_markers.png',
                                savefig_kwargs={'dpi': 150})
 def test_markers(example_district):
@@ -445,7 +458,7 @@ def test_markers(example_district):
     return fig
 
 
-@pytest.mark.mpl_image_compare(baseline_dir='baseline_images',
+@pytest.mark.mpl_image_compare(baseline_dir=MPL_BASELINE_DIR,
                                filename='17_3D.png',
                                savefig_kwargs={'dpi': 150})
 def test_3D(example_district):
