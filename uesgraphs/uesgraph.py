@@ -813,61 +813,97 @@ class UESGraph(nx.Graph):
         if "input_id" in nodes["meta"]:
             self.input_ids["nodes"] = nodes["meta"]["input_id"]
 
-        node_mapping = {}
+        graph_type = nodes["meta"].get("graph_type")
+
+        if graph_type == "building_heating":
+            self.graph["graph_type"] = graph_type
+
+            for key in [
+                "position_type",
+                "position_source",
+                "coordinate_unit",
+            ]:
+                if key in nodes["meta"]:
+                    self.graph[key] = nodes["meta"][key]
+
         print("******")
         for node in nodes["nodes"]:
-            # Create position object
-            if "longitude" in node and "latitude" in node:
-                this_position = sg.Point(node["longitude"], node["latitude"])
-                node["position"] = this_position
-            elif "x" in node and "y" in node:
+
+            if graph_type == "building_heating":
+
+                # Restore schematic position
+                if "x" not in node or "y" not in node:
+                    raise ValueError(
+                        "Building graph node is missing position data."
+                    )
+
                 this_position = sg.Point(node["x"], node["y"])
-                node["position"] = this_position
+
+                # Restore node attributes without changing node types
+                node_attributes = {
+                    key: value
+                    for key, value in node.items()
+                    if key not in ("x", "y")
+                }
+
+                node_attributes["position"] = this_position
+
+                new_node = self.new_node_number()
+                self.add_node(new_node, **node_attributes)
+
             else:
-                warnings.warn("No spatial data input data for " "node {}".format(node))
+                # Create position object
+                if "longitude" in node and "latitude" in node:
+                    this_position = sg.Point(node["longitude"], node["latitude"])
+                    node["position"] = this_position
+                elif "x" in node and "y" in node:
+                    this_position = sg.Point(node["x"], node["y"])
+                    node["position"] = this_position
+                else:
+                    warnings.warn("No spatial data input data for " "node {}".format(node))
 
-            # Add buildings
-            if "building" in node["node_type"]:
-                building_id = node["name"]
-                new_node = self.add_building(name=building_id, position=this_position)
+                # Add buildings
+                if "building" in node["node_type"]:
+                    building_id = node["name"]
+                    new_node = self.add_building(name=building_id, position=this_position)
 
-            # Add supplies
-            # TODO: This currently only supports heating and cooling supplies
-            if "supply" in node["node_type"]:
-                supply_id = node["name"]
-                if "heating" in node["node_type"]:
-                    new_node = self.add_building(
-                        name=supply_id, position=this_position, is_supply_heating=True
+                # Add supplies
+                # TODO: This currently only supports heating and cooling supplies
+                if "supply" in node["node_type"]:
+                    supply_id = node["name"]
+                    if "heating" in node["node_type"]:
+                        new_node = self.add_building(
+                            name=supply_id, position=this_position, is_supply_heating=True
+                        )
+                    if "cooling" in node["node_type"]:
+                        new_node = self.add_building(
+                            name=supply_id, position=this_position, is_supply_cooling=True
+                        )
+
+                # Add network nodes
+                if "network" in node["node_type"]:
+                    new_node = self.add_network_node(
+                        network_type=network_type,
+                        name=node["name"],
+                        position=this_position,
+                        resolution=1e-9,
+                        check_overlap=check_overlap,
                     )
-                if "cooling" in node["node_type"]:
-                    new_node = self.add_building(
-                        name=supply_id, position=this_position, is_supply_cooling=True
-                    )
 
-            # Add network nodes
-            if "network" in node["node_type"]:
-                new_node = self.add_network_node(
-                    network_type=network_type,
-                    name=node["name"],
-                    position=this_position,
-                    resolution=1e-9,
-                    check_overlap=check_overlap,
-                )
-
-            # Read additional attributes that have not yet been processed
-            already_processed = [
-                "longitude",
-                "latitude",
-                "x",
-                "y",
-                "name",
-                "is_supply_heating",
-                "is_supply_cooling",
-                "node_type",
-            ]
-            for attrib in node.keys():
-                if attrib not in already_processed:
-                    self.nodes[new_node][attrib] = node[attrib]
+                # Read additional attributes that have not yet been processed
+                already_processed = [
+                    "longitude",
+                    "latitude",
+                    "x",
+                    "y",
+                    "name",
+                    "is_supply_heating",
+                    "is_supply_cooling",
+                    "node_type",
+                ]
+                for attrib in node.keys():
+                    if attrib not in already_processed:
+                        self.nodes[new_node][attrib] = node[attrib]
 
             # Add node to node mapping
             node_mapping[node["name"]] = new_node
@@ -983,6 +1019,17 @@ class UESGraph(nx.Graph):
             "input_id": str(uuid.uuid4()),
             "units": {"diameter": "m", "length": "m"},
         }
+        if self.graph.get("graph_type") == "building_heating":
+
+            meta["graph_type"] = "building_heating"
+
+            for key in [
+                "position_type",
+                "position_source",
+                "coordinate_unit",
+            ]:
+                if key in self.graph:
+                    meta[key] = self.graph[key]
 
         # Write node data from uesgraph to dict for json output
         for node in self.nodes():
@@ -992,6 +1039,9 @@ class UESGraph(nx.Graph):
                     "y": self.nodes[node]["position"].y,
                 }
             )
+            if self.graph.get("graph_type") == "building_heating" and "z" in self.nodes[node]:
+                nodes[-1]["z"] = self.nodes[node]["z"]
+
             if "name" in self.nodes[node]:
                 nodes[-1]["name"] = self.nodes[node]["name"]
             else:
@@ -1039,13 +1089,31 @@ class UESGraph(nx.Graph):
                 }
             )
 
-            if "length" in self.edges[edge[0], edge[1]]:
-                length = self.edges[edge[0], edge[1]]["length"]
+            edge_data = self.edges[edge[0], edge[1]]
+
+            if "length" in edge_data:
+                edges[-1]["length"] = edge_data["length"]
+
+            elif self.graph.get("graph_type") == "building_heating":
+                if self.graph.get("position_type") == "physical":
+
+                    pos_0 = self.nodes[edge[0]]["position"]
+                    pos_1 = self.nodes[edge[1]]["position"]
+
+                    z_0 = self.nodes[edge[0]].get("z", 0.0)
+                    z_1 = self.nodes[edge[1]].get("z", 0.0)
+
+                    dx = pos_1.x - pos_0.x
+                    dy = pos_1.y - pos_0.y
+                    dz = z_1 - z_0
+
+                    edges[-1]["length"] = math.sqrt(
+                        dx**2 + dy**2 + dz**2
+                    )
             else:
                 pos_0 = self.nodes[edge[0]]["position"]
                 pos_1 = self.nodes[edge[1]]["position"]
-                length = pos_0.distance(pos_1)
-            edges[-1]["length"] = length
+                edges[-1]["length"] = pos_0.distance(pos_1)
 
             if "diameter" in self.edges[edge[0], edge[1]]:
                 diameter = self.edges[edge[0], edge[1]]["diameter"]
@@ -1505,6 +1573,355 @@ class UESGraph(nx.Graph):
         self.network_length = self.calc_network_length("heating")
 
         print("Total network length (m): ", self.network_length)
+
+        return True
+
+    def _calculate_3d_distance(node_0, node_1):
+        p0 = node_0["position"]
+        p1 = node_1["position"]
+
+        dx = p1.x - p0.x
+        dy = p1.y - p0.y
+        dz = node_1.get("z", 0) - node_0.get("z", 0)
+
+        return math.sqrt(dx**2 + dy**2 + dz**2)
+
+    def from_building_json(self, buildings_path, building_id, dxf_path=None):
+        """
+        Import building structure from a JSON file.
+
+        Creates a standardised 3D heating network based on the
+        building structure. Apartment connections are determined
+        using wohnung_darunter and wohnung_darueber.
+
+        Without a DXF file, a standard layout with up to four
+        vertical risers is generated.
+        """
+
+        # Standard geometry parameters
+        riser_offset = 1.0
+        floor_height = 3.0
+
+        riser_directions = {
+            1: (-1.0, 0.0),  # left
+            2: (1.0, 0.0),   # right
+            3: (0.0, 1.0),   # front
+            4: (0.0, -1.0),  # back
+        }
+
+        # --------------------------------------------------
+        # 1. Read JSON and select building
+        # --------------------------------------------------
+
+        with open(buildings_path, "r", encoding="utf-8") as f:
+            data = json.load(f)
+
+        building = next(
+            (
+                geb for geb in data.get("gebaeude", [])
+                if geb.get("gebaeude_id") == building_id
+            ),
+            None
+        )
+
+        if building is None:
+            raise ValueError(
+                f"Building with ID '{building_id}' not found in JSON file."
+            )
+
+        if dxf_path is not None:
+            raise NotImplementedError(
+                "DXF import is not implemented yet."
+            )
+
+        self.graph["graph_type"] = "building_heating"
+        self.graph["position_type"] = "schematic"
+        self.graph["position_source"] = "standard_layout"
+        self.graph["coordinate_unit"] = "m"
+
+        building_id = building["gebaeude_id"]
+
+        floors = sorted(
+            building.get("etagen", []),
+            key=lambda e: e.get("etage", 0)
+        )
+
+        # --------------------------------------------------
+        # 2. Collect apartments and resolve vertical stacks
+        # --------------------------------------------------
+
+        apartment_records = {}
+
+        for floor_index, etage in enumerate(floors, start=1):
+
+            apartments = sorted(
+                etage.get("wohnungen", []),
+                key=lambda w: w.get("wohnungsnummer", 0)
+            )
+
+            if len(apartments) > 4:
+                raise ValueError(
+                    f"Floor {etage.get('etage')} contains more than "
+                    "four apartments. Maximum supported: 4."
+                )
+
+            apartment_numbers = set()
+
+            for wohnung in apartments:
+
+                apt_id = wohnung["wohnungs_instanz_id"]
+                apartment_number = int(wohnung["wohnungsnummer"])
+
+                if not 1 <= apartment_number <= 4:
+                    raise ValueError(
+                        f"Invalid apartment number {apartment_number} "
+                        f"for apartment {apt_id}."
+                    )
+
+                if apartment_number in apartment_numbers:
+                    raise ValueError(
+                        f"Duplicate apartment number {apartment_number} "
+                        f"on floor {etage.get('etage')}."
+                    )
+
+                apartment_numbers.add(apartment_number)
+
+                if apt_id in apartment_records:
+                    raise ValueError(
+                        f"Duplicate apartment ID: {apt_id}"
+                    )
+
+                # Copy room data and add heating attribute
+                rooms_data = []
+
+                for raum in wohnung.get("raeume", []):
+                    room_data = copy.copy(raum)
+                    room_data.setdefault("heizung", None)
+                    rooms_data.append(room_data)
+
+                apartment_data = copy.copy(wohnung)
+                apartment_data["raeume"] = rooms_data
+
+                apartment_records[apt_id] = {
+                    "source": wohnung,
+                    "apartment_data": apartment_data,
+                    "rooms_data": rooms_data,
+                    "floor": etage.get("etage"),
+                    "floor_data": copy.copy(etage),
+                    "z": floor_index * floor_height,
+                }
+
+
+        # Determine the lowest apartment of every vertical stack
+        def find_stack_root(apt_id):
+
+            current_id = apt_id
+            visited = set()
+
+            while True:
+
+                if current_id in visited:
+                    raise ValueError(
+                        f"Cycle detected in apartment stack at {current_id}."
+                    )
+
+                visited.add(current_id)
+
+                below_id = apartment_records[current_id]["source"].get(
+                    "wohnung_darunter"
+                )
+
+                if below_id is None:
+                    return current_id
+
+                current_id = below_id
+
+        stack_roots = {
+            apt_id: find_stack_root(apt_id)
+            for apt_id in apartment_records
+        }
+
+        root_ids = set(stack_roots.values())
+
+        if len(root_ids) > 4:
+            raise ValueError(
+                "More than four vertical apartment stacks found."
+            )
+
+        # Assign direction based on the lowest apartment number
+        riser_layout = {}
+
+        for root_id in root_ids:
+
+            root_apartment = apartment_records[root_id]["source"]
+            riser_number = int(root_apartment["wohnungsnummer"])
+
+            if riser_number in (
+                layout_number
+                for layout_number in [
+                    riser["number"] for riser in riser_layout.values()
+                ]
+            ):
+                raise ValueError(
+                    f"Multiple risers assigned to apartment number "
+                    f"{riser_number}."
+                )
+
+            dx, dy = riser_directions[riser_number]
+
+            riser_layout[root_id] = {
+                "number": riser_number,
+                "x": dx * riser_offset,
+                "y": dy * riser_offset,
+            }
+
+        # --------------------------------------------------
+        # 3. Create nodes
+        # --------------------------------------------------
+
+        # Supply node
+        supply_node_id = self.new_node_number()
+
+        self.add_node(
+            supply_node_id,
+            node_type="Supply",
+            name=f"{building_id}_Supply",
+            position=sg.Point(0.0, 0.0),
+            z=0.0,
+            building_data=building,
+        )
+
+        # Create one lower riser node per apartment stack
+        riser_nodes = {}
+
+        for root_id, layout in riser_layout.items():
+
+            riser_number = layout["number"]
+
+            riser_node_id = self.new_node_number()
+
+            self.add_node(
+                riser_node_id,
+                node_type="junction",
+                name=riser_node_id,
+                position=sg.Point(layout["x"], layout["y"]),
+                z=0.0,
+                riser_number=riser_number,
+                original_id=root_id,
+            )
+
+            riser_nodes[root_id] = riser_node_id
+
+        # Create apartment nodes
+        apartment_nodes = {}
+
+        for apt_id, record in apartment_records.items():
+
+            root_id = stack_roots[apt_id]
+            layout = riser_layout[root_id]
+
+            apartment_node_id = self.new_node_number()
+
+            self.add_node(
+                apartment_node_id,
+                node_type="apartment",
+                name=apt_id,
+                original_id=apt_id,
+                position=sg.Point(layout["x"], layout["y"]),
+                z=record["z"],
+                floor=record["floor"],
+                riser_number=layout["number"],
+                apartment_data=record["apartment_data"],
+                rooms_data=record["rooms_data"],
+                floor_data=record["floor_data"],
+            )
+
+            apartment_nodes[apt_id] = apartment_node_id
+
+        # --------------------------------------------------
+        # 4. Create pipes and calculate 3D lengths
+        # --------------------------------------------------
+
+        numeric_pipe_ids = []
+
+        for pipe_id in self.pipeIDs:
+            try:
+                numeric_pipe_ids.append(int(pipe_id))
+            except (TypeError, ValueError):
+                continue
+
+        def add_pipe(node_0, node_1):
+
+            attributes_0 = self.nodes[node_0]
+            attributes_1 = self.nodes[node_1]
+
+            position_0 = attributes_0["position"]
+            position_1 = attributes_1["position"]
+
+            dx = position_1.x - position_0.x
+            dy = position_1.y - position_0.y
+
+            dz = (
+                attributes_1.get("z", 0.0)
+                - attributes_0.get("z", 0.0)
+            )
+
+            length = math.sqrt(dx**2 + dy**2 + dz**2)
+
+            self.add_edge(
+                node_0,
+                node_1,
+                pipeID=f"{node_0}{node_1}",
+                name=f"{node_0}{node_1}",
+                edge_type="pipe",
+                length=length,
+                diameter=None,
+                length_source="standard_layout",
+            )
+
+            self.pipeIDs.append(f"{node_0}{node_1}")
+
+        # Supply to riser connections: 1 m each
+        for root_id, riser_node_id in riser_nodes.items():
+            add_pipe(supply_node_id, riser_node_id)
+
+        # Connect apartments using their actual vertical references
+        for apt_id, record in apartment_records.items():
+
+            below_id = record["source"].get("wohnung_darunter")
+
+            if below_id is None:
+                # Lowest apartment connects to the bottom of its riser
+                previous_node = riser_nodes[stack_roots[apt_id]]
+
+            else:
+                # Connect to the actual apartment below
+                previous_node = apartment_nodes[below_id]
+
+            current_node = apartment_nodes[apt_id]
+
+            add_pipe(previous_node, current_node)
+
+        # --------------------------------------------------
+        # 5. Update graph position boundaries
+        # --------------------------------------------------
+
+        positions = [
+            self.nodes[node]["position"]
+            for node in self.nodes()
+            if self.nodes[node].get("position") is not None
+        ]
+
+        if positions:
+            self.min_position = sg.Point(
+                min(pos.x for pos in positions) - 5,
+                min(pos.y for pos in positions) - 5,
+            )
+
+            self.max_position = sg.Point(
+                max(pos.x for pos in positions) + 5,
+                max(pos.y for pos in positions) + 5,
+            )
 
         return True
     
