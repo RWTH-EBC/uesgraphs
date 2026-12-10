@@ -96,7 +96,7 @@ def graph_preprocessing(uesgraph):
     )
     return directed_graph, topological_order 
 
-def create_network_data(directed_graph, topological_order, excel_params):
+def create_network_data(directed_graph, topological_order, pipe_params, demand_params, supply_params):
 
     pipes = []
 
@@ -127,16 +127,44 @@ def create_network_data(directed_graph, topological_order, excel_params):
         "topological_order": topological_order,
         "pipes": pipes,
         "substations": substations,
-        "kIns": excel_params.get("kIns", 0.038),
-        "dIns": excel_params.get("dIns", 0.035),
+        "pipe_params": pipe_params,
+        "demand_params": demand_params,
+        "supply_params": supply_params
     }
+
+def load_mpc_configuration(excel_path, logger):
+
+    config = {
+        "simulation": _load_excel(
+            excel_path, "Simulation", logger
+        ),
+
+        "solver": _load_excel(
+            excel_path, "Solver", logger
+        ),
+
+        "demands": _load_excel(
+            excel_path, "Demands", logger
+        ),
+
+        "supply": _load_excel(
+            excel_path, "Supply", logger
+        ),
+
+        "pipes": _load_excel(
+            excel_path, "Pipes", logger
+        ),
+    }
+
+    logger.info("MPC configuration loaded successfully.")
+
+    return config
 
 def uesgraph_to_mpc_sim(uesgraph,
                         workspace,
                         sim_setup_path,
                         input_heating, input_dhw, input_cooling,
-                        ground_temp_path,
-                        n, ts, c_order=5,
+                        ground_temp_path, FMU_PATH,
                         logger=None,
                         log_level=logging.DEBUG
                         ):
@@ -179,7 +207,7 @@ def uesgraph_to_mpc_sim(uesgraph,
     """
         # Set up logging configuration
     if logger is None:
-        logger = set_up_file_logger("pandapipesSim", level=int(log_level))
+        logger = set_up_file_logger("MPCSim", level=int(log_level))
 
     # Step 0: Resolve all paths to absolute paths (prevents issues with os.chdir in to_json)
     logger.debug("Resolving all input paths to absolute paths")
@@ -205,8 +233,17 @@ def uesgraph_to_mpc_sim(uesgraph,
 
     # Step 2: Load simulation configuration from Excel
     logger.info("Loading simulation settings from Excel")
-    sim_params = load_simulation_settings_from_excel(sim_setup_path, logger)
-    logger.debug(f"Simulation settings loaded: {sim_params}")
+    config = load_mpc_configuration(sim_setup_path, logger)
+
+    sim_params = config["simulation"]
+    solver_params = config["solver"]
+    demand_params = config["demands"]
+    supply_params = config["supply"]
+    pipe_params = config["pipes"]
+
+    ts = int(sim_params["timestep"])
+    n = int(sim_params["prediction_horizon"])
+    start_time = int(sim_params["start_time"])
 
     # Step 3: Initialize or load the UESGraph from file or object
     logger.info("Initialize UESGraph")
@@ -258,33 +295,11 @@ def uesgraph_to_mpc_sim(uesgraph,
     logger.info("Writing network_type to UESGraph")
     uesgraph.graph["network_type"] = "heating"
 
-    # Step 3.1: Ensure all edges have names (required for pandapipes simulation model)
-    # This is needed because from_geojson() doesn't set edge names automatically,
-    # while from_json() does (via pipeID). We need consistent behavior.
-    logger.info("Validating and generating edge names if needed")
-    edges_without_names = 0
-    edges_total = uesgraph.number_of_edges()
-
-    for edge in uesgraph.edges():
-        if 'name' not in uesgraph.edges[edge]:
-            # Generate name from connected node names
-            node_0_name = uesgraph.nodes[edge[0]].get('name', edge[0])
-            node_1_name = uesgraph.nodes[edge[1]].get('name', edge[1])
-            edge_name = f"{node_0_name}_{node_1_name}"
-            uesgraph.edges[edge]['name'] = edge_name
-            edges_without_names += 1
-            logger.debug(f"Generated name for edge {edge}: '{edge_name}'")
-
-    logger.info("Creating subfolder for pandapipes files")
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
     sim_name = f"Sim{timestamp}"
     sim_model_dir = os.path.join(workspace, "models", sim_name)
     os.makedirs(sim_model_dir, exist_ok=True)
     logger.info(f"Pandapipes files will be saved to: {sim_model_dir}")
-
-    SCRIPT_DIR = Path(__file__).resolve().parent
-    os.chdir(SCRIPT_DIR)
-    FMU_PATH = str(SCRIPT_DIR / "FMU/FMU_Model.fmu")
 
     df_demands, df_ground = load_scenario_data(
         input_heating, input_dhw, ground_temp_path,
@@ -292,17 +307,16 @@ def uesgraph_to_mpc_sim(uesgraph,
     )
 
     graph, tp_order = graph_preprocessing(uesgraph)
-    excel_params = _load_excel(sim_setup_path, 'Pipes', logger)
-    network_data = create_network_data(graph, tp_order, excel_params=excel_params)
+    pipe_params = _load_excel(sim_setup_path, 'Pipes', logger)
+    network_data = create_network_data(graph, tp_order, pipe_params=pipe_params, demand_params=demand_params, supply_params=supply_params)
     
-    START_TIME = 360 * 3600
-    START_INDEX = int(START_TIME / ts)
+    START_INDEX = int(start_time / ts)
 
     df_demands = df_demands.iloc[START_INDEX:].reset_index(drop=True)
     df_ground = df_ground.iloc[START_INDEX:].reset_index(drop=True)
 
     ds_ground = pd.Series(
-        data=df_ground.iloc[:, 4].values
+        data=df_ground[sim_params["ground_depth"]].values
     )
     # ==============================================================
     # INITIAL FORECAST
@@ -311,7 +325,7 @@ def uesgraph_to_mpc_sim(uesgraph,
     substation_ids = [s["name"] for s in network_data["substations"]]
 
     t_ground_init = pd.Series(
-        data=df_ground.iloc[:n , 4].values,
+        data=ds_ground.iloc[:n].values,
         index=np.arange(n) * ts,
     ) 
 
@@ -334,17 +348,15 @@ def uesgraph_to_mpc_sim(uesgraph,
         )
 
     MPC_Tools.MPC_simulation(
-        n=n,
-        ts=ts,
         network_data=network_data,
         q_init=q_init,
         t_ground_init=t_ground_init,
         df_demands=df_demands,
         ds_ground=ds_ground,
-        sim_time=24*7*3600,
+        simulation_params=sim_params,
+        solver_params=solver_params,
         save_at=sim_model_dir,
         FMU_PATH=FMU_PATH,
-        c_order=c_order,
         logger=logger
     )
 
@@ -377,7 +389,7 @@ def load_simulation_settings_from_excel(excel_path, logger=None):
     sim_params = _load_excel(excel_path, 'Simulation', logger)
 
     # Validate required simulation parameters
-    required = ['simulation_name', 'start_time', 'stop_time', 'mode']
+    required = ['start_time', 'duration', 'timestep', 'prediction_horizon', 'ground_depth', 'simulation_step_FMU', 'communication_step_FMU']
     missing = [param for param in required if param not in sim_params]
 
     if missing:
@@ -457,7 +469,7 @@ def load_component_parameters(excel_path, component_type):
     0.10
     """
     # Validate component type
-    valid_types = ['Pipes', 'Supply', 'Demands', 'Simulation']
+    valid_types = ['Pipes', 'Supply', 'Demands', 'Simulation', 'Solver']
     if component_type not in valid_types:
         raise ValueError(
             f"Invalid component_type '{component_type}'. "

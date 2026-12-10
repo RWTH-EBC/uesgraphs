@@ -25,11 +25,11 @@ import time
 import uesgraphs as ug
 import networkx as nx
 
-logger = logging.getLogger(__name__)
+from uesgraphs.utilities import set_up_file_logger
 #Import different config files for different agents
+logger = set_up_file_logger("IPOPT_logging", level=logging.INFO)
+from tqdm import tqdm
 
-# Logging aktivieren, damit wir sehen, was Agentlib und IPOPT machen
-logging.basicConfig(level=logging.INFO)
 
 def build_simulator_variables(network_data):
 
@@ -100,7 +100,7 @@ def build_simulator_variables(network_data):
         {
             "name": "T_sup_source",
             "alias": "T_sup_source",
-            "value": 319.15,
+            "value": network_data["supply_params"]["T_sup_source"],
         },
     ])
 
@@ -119,16 +119,16 @@ def build_mpc_variables(network_data, q_init, t_ground_init):
         {
             "name": "T_sup_source",
             "alias": "T_sup_source",
-            "value": 319.15,
+            "value": network_data["supply_params"]["T_sup_source"],
         }
     ]
     mpc_controls = []
     mpc_states = [
         {
             "name": "T_sup_network",
-            "value": 318.65,
-            "lb": 303.15,
-            "ub": 319.15,
+            "value": network_data["supply_params"]["T_sup_network_init"],
+            "lb": network_data["supply_params"]["T_sup_network_lb"],
+            "ub": network_data["supply_params"]["T_sup_network_ub"],
         }
     ]
 
@@ -150,14 +150,14 @@ def build_mpc_variables(network_data, q_init, t_ground_init):
                 "name": f"m_primary_{sid}",
                 "value": 2.0,
                 "lb": 0.01,
-                "ub": 4.0,
+                "ub": network_data["demand_params"]["m_primary_max"],
             },
 
             {
                 "name": f"m_secondary_{sid}",
                 "value": 2.0,
                 "lb": 0.1,
-                "ub": 7.0,
+                "ub": network_data["demand_params"]["m_secondary_max"],
             },
         ])
 
@@ -234,7 +234,6 @@ def build_model_variables(network_data):
     states: list[CasadiState] = [
         CasadiState(
             name="T_sup_network",
-            value=319.15,
             unit="K",
             description="Aggregated supply network temperature",
         ),
@@ -253,31 +252,19 @@ def build_model_variables(network_data):
             unit="kg/m3",
         ),
 
-        CasadiParameter(
-            name="d_iso",
-            value=0.1,
-            unit="m",
-        ),
-
-        CasadiParameter(
-            name="k_iso",
-            value=0.026,
-            unit="W/mK",
-        ),
-
         # ----------------------------------------------------------
         # Storage
         # ----------------------------------------------------------
 
         CasadiParameter(
             name="V_storage",
-            value=2.0,
+            value=network_data["demand_params"]["V_storage"],
             unit="m3",
         ),
 
         CasadiParameter(
             name="UA_storage",
-            value=2.5,
+            value=network_data["demand_params"]["UA_storage"],
             unit="W/K",
         ),
 
@@ -297,7 +284,7 @@ def build_model_variables(network_data):
 
         CasadiParameter(
             name="DeltaT_building",
-            value=14.0,
+            value=network_data["demand_params"]["DeltaT_building"],
             unit="K",
         ),
 
@@ -364,8 +351,8 @@ def build_model_variables(network_data):
     A_pipe_total = 0.0
     UA_pipe_total = 0.0
 
-    k_iso = network_data["kIns"]
-    d_iso = network_data["dIns"]
+    k_iso = network_data["pipe_params"]["kIns"]
+    d_iso = network_data["pipe_params"]["dIns"]
 
     for pipe in network_data["pipes"]:
 
@@ -409,19 +396,19 @@ class DistrictHeatingModelConfig(CasadiModelConfig):
     pipes: list[dict]
     topological_order: list[int]
 
+    demand_params: dict
+
 
 class DistrictHeatingModel(CasadiModel):
 
     config: DistrictHeatingModelConfig
-    pipes: list[dict]
-    substations: list[dict]
-    topological_order: list
 
     def setup_system(self):
 
         pipes = self.config.pipes
         substations = self.config.substations
         topological_order = self.config.topological_order
+        demand_params = self.config.demand_params
         
         cp = self.cp_water
         rho = self.rho_water
@@ -739,8 +726,8 @@ class DistrictHeatingModel(CasadiModel):
             # ------------------------------------------------------
 
             constraints.extend([
-                (0.01, m_primary[sid], 4.0),
-                (0.1, m_secondary[sid], 7.0),
+                (0.01, m_primary[sid], demand_params["m_primary_max"]),
+                (0.1, m_secondary[sid], demand_params["m_secondary_max"]),
             ])
 
             # ------------------------------------------------------
@@ -749,13 +736,13 @@ class DistrictHeatingModel(CasadiModel):
 
             constraints.extend([
                 (
-                    312.15,
+                    demand_params["T_top_min"],
                     T_top[sid] + slack_T_top[sid],
                     355.15,
                 ),
 
                 (
-                    290.15,
+                    demand_params["T_bottom_min"],
                     T_bottom[sid],
                     355.15,
                 ),
@@ -911,22 +898,13 @@ class CSVPredictor(al.BaseModule):
                 index=seconds_index,
                 data=df_demands[col_name].values,
             )
-        
-        for var in self.variables:
-            logger.info(
-                "PREDICTOR CONFIG: %s | shared=%s | source=%s | alias=%s",
-                var.name,
-                var.shared,
-                var.source,
-                var.alias,
-            )
 
         while True:
             now = self.env.now if (hasattr(self, "env") and self.env is not None) else 0
             ts = self.config.ts
             n = self.config.n
             
-            logger.info(f"Predictor sendet Update für t={now}")
+            logger.info(f"Predictor sends Update for t={now}")
             
             grid = np.arange(now, now + n * ts, ts)
             grid_mapped = (grid) % (self.length_15 * ts)
@@ -965,10 +943,11 @@ class SynchronizedMPC(MPC):
             # Erst jetzt aktuelle Messwerte einlesen und optimieren
             self.do_step()
 
-def MPC_simulation(n, ts, 
-                   network_data, q_init, t_ground_init, df_demands, ds_ground, 
-                   sim_time, save_at, FMU_PATH,
-                   c_order=5, logger=None):
+def MPC_simulation(network_data, 
+                   q_init, t_ground_init, df_demands, ds_ground,
+                   simulation_params, solver_params, 
+                   save_at, FMU_PATH, 
+                   logger=None):
 
     if logger is None:
         logger = logging.getLogger(__name__)
@@ -982,6 +961,27 @@ def MPC_simulation(n, ts,
 
     # Create output directory if it does not exist
     save_at.mkdir(parents=True, exist_ok=True)
+
+    logs_dir = save_at / "logs"
+    logs_dir.mkdir(parents=True, exist_ok=True)
+
+    ipopt_print_level = int(
+        solver_params["ipopt.print_level"]
+    )
+
+    ipopt_options_file = save_at / "ipopt.opt"
+
+    ipopt_options_file.write_text(
+        "\n".join([
+            "print_level 0",
+            "sb yes",
+            "output_file logs/ipopt.log",
+            f"file_print_level {ipopt_print_level}",
+            "file_append yes",
+            "",
+        ]),
+        encoding="utf-8",
+    )
 
     # Separate directories for results and generated model files
     RESULTS_DIR = save_at / "results"
@@ -1032,8 +1032,8 @@ def MPC_simulation(n, ts,
                         "file": __file__,
                         "class_name": "CSVPredictor",
                             },
-                    "ts": ts,
-                    "n": n,
+                    "ts": int(simulation_params["timestep"]),
+                    "n": int(simulation_params["prediction_horizon"]),
 
                     "substation_ids": substation_ids,
                     "outputs": predictor_outputs,
@@ -1062,8 +1062,8 @@ def MPC_simulation(n, ts,
                             },
                     "measurement_uncertainty": 0,
 
-                    "t_sample_communication": 60,
-                    "t_sample_simulation": 1,
+                    "t_sample_communication": int(simulation_params["communication_step_FMU"]),
+                    "t_sample_simulation": int(simulation_params["simulation_step_FMU"]),
                     "write_results_delay": 300,
                     "save_results": True,
                     "overwrite_result_file": True,
@@ -1116,11 +1116,13 @@ def MPC_simulation(n, ts,
                             "substations": network_data["substations"],
                             "pipes": network_data["pipes"],
                             "topological_order": network_data["topological_order"],
+                            "demand_params": network_data["demand_params"]
                         },
 
                         "discretization_options": {
-                            "method": "collocation",
-                            "collocation_order": c_order,
+                            "method": solver_params["discretization_method"],
+                            "collocation_order": int(solver_params["collocation_order"]),
+                            "integrator": solver_params["integrator"],
                         },
 
                         "solver": {
@@ -1129,15 +1131,18 @@ def MPC_simulation(n, ts,
 
                             "options": {
 
-                                "ipopt.print_level": 3,
+                                "print_time": False,
+
+                                "ipopt.print_level": 0,
+                                "ipopt.sb": "yes",
 
                                 "ipopt.acceptable_tol": 1e-4,
 
                                 "ipopt.acceptable_iter": 500,
 
-                                "ipopt.max_iter": 1000,
+                                "ipopt.max_iter": int(solver_params["ipopt.max_iter"]),
 
-                                "ipopt.tol": 1e-6,
+                                "ipopt.tol": float(solver_params["ipopt.tol"]),
 
                                 "ipopt.mu_strategy": "adaptive",
 
@@ -1159,9 +1164,9 @@ def MPC_simulation(n, ts,
                     # MPC HORIZON
                     # ==================================================
 
-                    "time_step": ts,
+                    "time_step": int(simulation_params["timestep"]),
 
-                    "prediction_horizon": n,
+                    "prediction_horizon": int(simulation_params["prediction_horizon"]),
 
                     # ==================================================
                     # EXTERNAL INPUTS / DISTURBANCES
@@ -1196,12 +1201,13 @@ def MPC_simulation(n, ts,
         "offset": 0,
     }
 
-    logger.info("Starte Simulation...")
+    logger.info("Start Simulation...")
 
     start = time.perf_counter()
 
     # Store current working directory
     original_cwd = Path.cwd()
+    mas = None
 
     try:
         # Temporarily change working directory
@@ -1216,7 +1222,23 @@ def MPC_simulation(n, ts,
         )
 
         # Run simulation
-        mas.run(until=sim_time)
+        with tqdm(
+            total=simulation_params["duration"]/simulation_params["timestep"],
+            desc="MPC Simulation"
+        ) as pbar:
+
+            while mas.env.now < simulation_params["duration"]:
+
+                current_time = float(mas.env.now)
+
+                next_time = min(
+                    current_time + simulation_params["timestep"],
+                    simulation_params["duration"],
+                )
+
+                mas.env.run(until=next_time)
+
+                pbar.update(1)
 
     finally:
         # Always restore original working directory

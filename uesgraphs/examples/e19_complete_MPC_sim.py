@@ -119,9 +119,11 @@ def main():
     input_cooling = os.path.join(data_dir, 'demands-cool.csv')
     ground_temp_path = os.path.join(data_dir, 'ground_temps_hassel.csv')
 
+    FMU_PATH = os.path.join(data_dir, "FMU_Model.fmu")
+
     # Excel configuration template
     excel_config_path = os.path.join(uesgraphs_dir, 'uesgraphs', 'data',
-                                     'uesgraphs_parameters_template_pp.xlsx')
+                                     'uesgraphs_parameters_mpc.xlsx')
 
     print("   ✓ All paths configured")
 
@@ -172,9 +174,7 @@ def main():
             input_dhw=input_dhw,              # DHW demand time series
             input_cooling=input_cooling,       # Cooling demand time series
             ground_temp_path=ground_temp_path, # Ground temperature data
-            n = 48,                            # Number of prediction steps (e.g., 48 for 15-min steps over 12h)
-            ts = 900,                           # Time step in seconds (e.g., 900s = 15min)
-            c_order = 5,                       # Collocation order for MPC (default 5)
+            FMU_PATH=FMU_PATH,                 # Path to FMU file for simulation
             log_level=logging.INFO            # Logging level (INFO for moderate detail)
         )
 

@@ -41,6 +41,11 @@ dev = [
     "coverage>=7.0.0,<8.0.0",
 ]
 
+mpc = [
+    "agentlib[full]",
+    "agentlib_mpc"
+]
+
 templates = [
     "OMPython>=3.4.0,<4.0.0",
 ]
