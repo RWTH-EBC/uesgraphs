@@ -71,7 +71,7 @@ if uesgraphs_root not in sys.path:
     sys.path.insert(0, uesgraphs_root)
 
 from uesgraphs import UESGraph
-from uesgraphs.systemmodels.model_generation_pipeline import uesgraph_to_modelica
+from uesgraphs.building_heating.utilities import BuildingHeatingCalculator
 
 
 def workspace_example(name_workspace=None):
@@ -139,9 +139,17 @@ def main():
     # Display network statistics
     print(f"\n  JSON import successful!")
 
+    calculator = BuildingHeatingCalculator(graph)
+    
+    calculator.calculate_apartment_heat_loads()
+
+    calculator.calculate_radiator_operation_load()
+
+    calculator.calculate_diameters_pipes()
+
     # Save the imported graph
     graph_json_path = os.path.join(workspace, 'simple_district_graph.json')
-    graph.to_json(path=workspace, name='simple_district_graph', all_data=False, prettyprint=True)
+    graph.to_json(path=workspace, name='simple_district_graph', all_data=True, prettyprint=True)
     print(f"     - Saved graph to: {graph_json_path}")
 
     graph_restored = UESGraph()
@@ -150,6 +158,7 @@ def main():
         path=graph_json_path,
         network_type="heating",  # für die bestehende Methodensignatur
     )
+
     """
 
     # =========================================================================

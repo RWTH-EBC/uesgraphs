@@ -1705,9 +1705,7 @@ class UESGraph(nx.Graph):
                 apartment_records[apt_id] = {
                     "source": wohnung,
                     "apartment_data": apartment_data,
-                    "rooms_data": rooms_data,
                     "floor": etage.get("etage"),
-                    "floor_data": copy.copy(etage),
                     "z": floor_index * floor_height,
                 }
 
@@ -1727,7 +1725,7 @@ class UESGraph(nx.Graph):
 
                 visited.add(current_id)
 
-                below_id = apartment_records[current_id]["source"].get(
+                below_id = apartment_records[current_id]["apartment_data"].get(
                     "wohnung_darunter"
                 )
 
@@ -1784,11 +1782,11 @@ class UESGraph(nx.Graph):
 
         self.add_node(
             supply_node_id,
-            node_type="Supply",
+            node_type="supply",
             name=f"{building_id}_Supply",
             position=sg.Point(0.0, 0.0),
             z=0.0,
-            building_data=building,
+            number_floors=len(floors)
         )
 
         # Create one lower riser node per apartment stack
@@ -1831,9 +1829,7 @@ class UESGraph(nx.Graph):
                 z=record["z"],
                 floor=record["floor"],
                 riser_number=layout["number"],
-                apartment_data=record["apartment_data"],
-                rooms_data=record["rooms_data"],
-                floor_data=record["floor_data"],
+                apartment_data=record["apartment_data"]
             )
 
             apartment_nodes[apt_id] = apartment_node_id
@@ -1874,8 +1870,8 @@ class UESGraph(nx.Graph):
                 pipeID=f"{node_0}{node_1}",
                 name=f"{node_0}{node_1}",
                 edge_type="pipe",
-                length=length,
-                diameter=None,
+                length_m=length,
+                diameter_m=None,
                 length_source="standard_layout",
             )
 
