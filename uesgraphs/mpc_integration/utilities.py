@@ -13,8 +13,31 @@ from pathlib import Path
 import networkx as nx
 import numpy as np
 
+### Preprocessing Functions
 
 def load_scenario_data(heat_csv, dhw_csv, ground_csv, resample_interval):
+    """
+    Load data from the csv files and resample them into according minutes.
+
+    Parameters
+    ----------
+    heat_csv : Path
+        Path to heating demand data
+    dhw_csv : Path
+        Path to domestic hot water demand data
+    ground_csv : Path
+        Path to ground temperatures
+    resample_interval: int
+        Interval resampling has to be done
+
+    Returns
+    -------
+    df_demands : pd.DataFrame
+        Demands of all the substations
+    df_ground : pd.DataFrame
+        Groudn temperatures of all substations
+        
+    """
     df_heat = pd.read_csv(heat_csv, index_col=0)
     df_dhw = pd.read_csv(dhw_csv, index_col=0)
     df_ground = pd.read_csv(ground_csv, index_col=0)
@@ -39,7 +62,27 @@ def load_scenario_data(heat_csv, dhw_csv, ground_csv, resample_interval):
     return df_demands, df_ground
 
 def graph_preprocessing(uesgraph):
-    """Erzeugt eine Rechenreihenfolge für ein radiales Supply-Netz."""
+    """
+    Creates a directed graph with one supply node and gets the topological order of nodes based on this graph.
+
+    Parameters
+    ----------
+    uesgraph: uesgraphs.uesgraph.UESGraph
+        Network graph with the data
+
+    Returns
+    -------
+    directed_graph: nx.DiGraph
+        Directed graph from the supply node to the substations
+    topological_order: list
+        Topological order from the supply noede to the substations
+
+    Raises
+    ------
+    ValueError: More than one suppply node
+    ValueError: Net is not radial
+    
+    """
 
     supply_node = [
         node
@@ -49,8 +92,8 @@ def graph_preprocessing(uesgraph):
 
     if len(supply_node) != 1:
         raise ValueError(
-            f"Es wurde genau ein Supply-Knoten erwartet, "
-            f"gefunden wurden: {len(supply_node)}."
+            f"Needs one supply node, "
+            f"got: {len(supply_node)}."
         )
 
     source_node = supply_node[0]
@@ -64,9 +107,7 @@ def graph_preprocessing(uesgraph):
 
     if not nx.is_tree(undirected_graph):
         raise ValueError(
-            "Das Netz ist nicht radial. "
-            "Eine eindeutige Orientierung allein anhand "
-            "des Supply-Knotens ist nicht möglich."
+            "The net is not radial."
         )
 
     # Neuen gerichteten Graphen erstellen
@@ -97,6 +138,29 @@ def graph_preprocessing(uesgraph):
     return directed_graph, topological_order 
 
 def create_network_data(directed_graph, topological_order, pipe_params, demand_params, supply_params):
+    """
+    Create a dictonary to collect all necessary network data.
+
+    Parameters
+    ----------
+    directed_graph: nx.DiGraph
+        Directed graph from the supply node to the substations
+    topological_order: list
+        Topological order from the supply noede to the substations
+    pipe_params: dict
+        Dictonary with all parameters from the Excel for the pipes
+    demand_params: dict
+        Dictonary with all parameters from the Excel for the demands
+    supply_params: dict
+        Dictonary with all parameters from the Excel for the supply
+
+    Returns
+    -------
+    dict
+        Dictonary containing all the parameters, the topological order, 
+        pipe and substations dictonaries with the necessary informations.
+
+    """
 
     pipes = []
 
@@ -132,33 +196,7 @@ def create_network_data(directed_graph, topological_order, pipe_params, demand_p
         "supply_params": supply_params
     }
 
-def load_mpc_configuration(excel_path, logger):
-
-    config = {
-        "simulation": _load_excel(
-            excel_path, "Simulation", logger
-        ),
-
-        "solver": _load_excel(
-            excel_path, "Solver", logger
-        ),
-
-        "demands": _load_excel(
-            excel_path, "Demands", logger
-        ),
-
-        "supply": _load_excel(
-            excel_path, "Supply", logger
-        ),
-
-        "pipes": _load_excel(
-            excel_path, "Pipes", logger
-        ),
-    }
-
-    logger.info("MPC configuration loaded successfully.")
-
-    return config
+#### Main Function for UESGraph to MPC Simulation ###
 
 def uesgraph_to_mpc_sim(uesgraph,
                         workspace,
@@ -190,6 +228,8 @@ def uesgraph_to_mpc_sim(uesgraph,
         Path to cooling demand data
     ground_temp_path : str or Path
         Path to ground temperature data file
+    FMU_PATH : str or Path
+        Path to the Functional Mock-up Unit (FMU) file for simulation
     logger : logging.Logger, optional
         Logger instance. If None, creates a new file logger in temp directory
     log_level : int, optional
@@ -295,12 +335,14 @@ def uesgraph_to_mpc_sim(uesgraph,
     logger.info("Writing network_type to UESGraph")
     uesgraph.graph["network_type"] = "heating"
 
+    #Step 4: Create Simulation Directory for simulation outputs
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
     sim_name = f"Sim{timestamp}"
     sim_model_dir = os.path.join(workspace, "models", sim_name)
     os.makedirs(sim_model_dir, exist_ok=True)
-    logger.info(f"Pandapipes files will be saved to: {sim_model_dir}")
+    logger.info(f"MPC result files will be saved to: {sim_model_dir}")
 
+    # Step 5: Load demand and ground temperature data, preprocess graph, and prepare network data for simulation
     df_demands, df_ground = load_scenario_data(
         input_heating, input_dhw, ground_temp_path,
         resample_interval=ts / 60,
@@ -318,12 +360,10 @@ def uesgraph_to_mpc_sim(uesgraph,
     ds_ground = pd.Series(
         data=df_ground[sim_params["ground_depth"]].values
     )
-    # ==============================================================
-    # INITIAL FORECAST
-    # ==============================================================
 
     substation_ids = [s["name"] for s in network_data["substations"]]
 
+    # Step 6: Prepare initial conditions for MPC simulation
     t_ground_init = pd.Series(
         data=ds_ground.iloc[:n].values,
         index=np.arange(n) * ts,
@@ -347,6 +387,7 @@ def uesgraph_to_mpc_sim(uesgraph,
             index=np.arange(len(values)) * ts,
         )
 
+    # Step 7: Run the MPC simulation using the prepared data and parameters
     MPC_Tools.MPC_simulation(
         network_data=network_data,
         q_init=q_init,
@@ -360,7 +401,50 @@ def uesgraph_to_mpc_sim(uesgraph,
         logger=logger
     )
 
+### Helper functions
 
+def load_mpc_configuration(excel_path, logger):
+    """
+    Load MPC configuration from an Excel file.
+    
+    Parameters
+    ----------
+    excel_path : str or Path
+        Path to the Excel file containing MPC configuration
+    logger : logging.Logger
+        Logger instance for logging messages
+    
+    Returns
+    -------
+    dict
+        Dictionary containing the loaded MPC configuration
+    """
+
+    config = {
+        "simulation": _load_excel(
+            excel_path, "Simulation", logger
+        ),
+
+        "solver": _load_excel(
+            excel_path, "Solver", logger
+        ),
+
+        "demands": _load_excel(
+            excel_path, "Demands", logger
+        ),
+
+        "supply": _load_excel(
+            excel_path, "Supply", logger
+        ),
+
+        "pipes": _load_excel(
+            excel_path, "Pipes", logger
+        ),
+    }
+
+    logger.info("MPC configuration loaded successfully.")
+
+    return config
 
 def load_simulation_settings_from_excel(excel_path, logger=None):
     """

@@ -1,26 +1,25 @@
 
 """
-GeoJSON Import to pandapipes Simulation results
+GeoJSON Import to MPC Simulation results
 ==============================================================
 
-This example demonstrates the workflow for generating and simulating with pandapipes. This example performs
-a dynamic pandapipes simulation for a day beginning with the first hour, not 0. 
-
+This example demonstrates the workflow for simulation of a DHN by using an MPC with AgentLib.
 
 Workflow Overview:
 -----------------
 1. **GeoJSON Import**: Load network topology, buildings, and supply stations from GeoJSON files
-2. **Demand Data Assignment**: Attach heating, DHW, and cooling demand time series to buildings
-3. **Excel-Based Configuration**: Use Excel template to configure all simulation and component parameters
-4. **Pandapipes Simulation**: Automatically generates pandapipes model and simulates it
+2. **Graph preprocessing**: Preprocessing the graph structure so that the uesgraph data can be used in the MPC
+3. **Assining data in the AgentLib-Configuration**: Assining the data in the Agent_Configs dynamically to represent the modelling system
+4. **MPC-Simulation**: Run the simulation on th FMU and generating results.
 
 Excel Configuration Structure:
 ------------------------------
 The Excel template has four sheets:
-1. **Simulation**: Simulation parameters (time settings, medium, etc.)
-2. **Pipes**: Pipe network parameters (insulation, roughness, etc.)
-3. **Supply**: Supply station parameters (pressures, temperatures etc.)
-4. **Demands**: Demand substation parameters (temperatures and temperature differences etc.)
+1. **Simulation**: Simulation parameters (time settings, prediction horizon, etc.)
+2. **Solver**: Simulation parameters (tolerances, iterations etc.)
+3. **Demands**: Demand substation parameters (temperatures, temperature differences, mass flow max etc.)
+4. **Supply**: Supply station parameters (temperatures of supply)
+5. **Pipes**: Pipe network parameters (insulation)
 
 Input Data Requirements:
 -----------------------
@@ -33,18 +32,13 @@ Input Data Requirements:
 Example Directory Structure:
 ----------------------------
 workspace/e16/
-├── simple_district_graph.json          # Saved UESGraph after GeoJSON import
-├── models/                             # Generated pandapipes files
-│   └── Sim20250102_123456_MySimulation/
-│       ├── [component models]          # Individual component files
-│       └── Sim20250102_123456.csv      # Parameters summary CSV
-└── [demand and ground temp CSVs]       # Input time series data
+├── simple_district_graph.json                      # Saved UESGraph after GeoJSON import
+└── models/                                         # Generated files
+    └── Sim20250102_123456/
+        ├── results
+        │   └── [MPC result files]                  # Individual MPC result files
+        └── agentlib_models_fmu_model_internal.mat  # File with all the results that the FMU generated
 
-Notes:
------
-- The pipeline automatically handles parameter assignment and validation
-- Missing buildings in demand files will use dummy demand profiles
-- The Excel template can be customized for different simulation scenarios
 """
 
 import os
@@ -119,6 +113,7 @@ def main():
     input_cooling = os.path.join(data_dir, 'demands-cool.csv')
     ground_temp_path = os.path.join(data_dir, 'ground_temps_hassel.csv')
 
+    # FMU Path
     FMU_PATH = os.path.join(data_dir, "FMU_Model.fmu")
 
     # Excel configuration template
@@ -164,7 +159,7 @@ def main():
     print("\n   Starting pipeline (this may take a few moments)...\n")
 
     try:
-        # Run the new Excel-based pipeline
+        # Run
         # Note: You can pass either a UESGraph object OR a path to a JSON file
         uesgraph_to_mpc_sim(
             uesgraph=graph,                    # UESGraph object (or JSON path string)
@@ -178,7 +173,7 @@ def main():
             log_level=logging.INFO            # Logging level (INFO for moderate detail)
         )
 
-        print("\n    SUCCESS: Pandapipes simulation completed!")
+        print("\n    SUCCESS: MPC simulation completed!")
 
     except Exception as e:
         print(f"\n    ERROR: Pipeline failed with: {e}")
@@ -194,7 +189,7 @@ def main():
 
     print(f"\n Output Locations:")
     print(f"   Workspace: {workspace}")
-    print(f"   Generated Models: {os.path.join(workspace, 'models')}")
+    print(f"   Generated Results: {os.path.join(workspace, 'models')}")
 
     print(f"\n What was generated:")
     print(f"   - UESGraph JSON file with network topology and attributes")
@@ -208,7 +203,6 @@ def main():
 if __name__ == "__main__":
     print("\n" + "="*80)
     print("UESGraphs Example 19: Complete GeoJSON to MPC Workflow")
-    print("Using the new Excel-based parameter configuration system")
     print("="*80)
 
     main()

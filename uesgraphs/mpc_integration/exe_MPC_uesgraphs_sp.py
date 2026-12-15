@@ -32,6 +32,21 @@ from tqdm import tqdm
 
 
 def build_simulator_variables(network_data):
+    """
+    Builds the lists of inputs and outputs for the simulator module based on the network data.
+    
+    Parameters
+    ----------
+    network_data : dict
+        Dictionary containing network parameters, including substations.
+
+    Returns
+    -------
+    sim_inputs : list[al.AgentVariable]
+        List of AgentVariable objects representing the inputs for the simulator module.
+    sim_outputs : list[al.AgentVariable]
+        List of AgentVariable objects representing the outputs for the simulator module.
+    """
 
     sim_inputs = []
     sim_outputs = []
@@ -107,6 +122,28 @@ def build_simulator_variables(network_data):
     return sim_inputs, sim_outputs
 
 def build_mpc_variables(network_data, q_init, t_ground_init):
+    """
+    Builds the lists of inputs, controls, and states for the MPC module 
+    based on the network data and initial conditions.
+    
+    Parameters
+    ----------
+    network_data : dict
+        Dictionary containing network parameters, including substations.
+    q_init : dict
+        Dictionary containing initial values for substation demands.
+    t_ground_init : float
+        Initial value for ground temperature.
+
+    Returns
+    -------
+    mpc_inputs : list[al.AgentVariable]
+        List of AgentVariable objects representing the inputs for the MPC module.
+    mpc_controls : list[al.AgentVariable]
+        List of AgentVariable objects representing the controls for the MPC module.
+    mpc_states : list[al.AgentVariable]
+        List of AgentVariable objects representing the states for the MPC module.
+    """
 
     mpc_inputs = [
         {
@@ -183,6 +220,19 @@ def build_mpc_variables(network_data, q_init, t_ground_init):
     return mpc_inputs, mpc_controls, mpc_states
 
 def build_predictor_outputs(network_data):
+    """
+    Builds the list of outputs for the predictor module, which includes ground temperature and substation demands
+    
+    Parameters
+    ----------
+    network_data : dict
+        Dictionary containing network parameters, including substations.
+    
+    Returns
+    -------
+    outputs : list[al.AgentVariable]
+        List of AgentVariable objects representing the outputs of the predictor module.
+    """
 
     outputs: list[al.AgentVariable] = []
 
@@ -217,6 +267,20 @@ def build_predictor_outputs(network_data):
     return outputs
 
 def build_model_variables(network_data):
+    """
+    Builds the lists of CasADi inputs, states, and parameters for the district heating model.
+    
+    Parameters
+    ----------
+    network_data : dict
+        Dictionary containing network parameters.
+
+    Returns
+    -------
+    tuple
+        A tuple containing the lists of CasADi inputs, states, and parameters.
+    """
+
 
     inputs: list[CasadiInput] = [
         
@@ -391,6 +455,20 @@ def build_model_variables(network_data):
     return inputs, states, parameters
 
 class DistrictHeatingModelConfig(CasadiModelConfig):
+    """
+    Configuration class for the DistrictHeatingModel.
+    
+    Attributes
+    ----------
+    substations : list[dict]
+        List of dictionaries containing substation parameters (name, node, etc.)
+    pipes : list[dict]
+        List of dictionaries containing pipe parameters (length, diameter, etc.)
+    topological_order : list[int]
+        Order of nodes in the network for topological analysis.
+    demand_params : dict
+        Dictionary containing demand parameters for the district heating model.
+    """
     
     substations: list[dict]
     pipes: list[dict]
@@ -400,10 +478,27 @@ class DistrictHeatingModelConfig(CasadiModelConfig):
 
 
 class DistrictHeatingModel(CasadiModel):
+    """
+    CasADi model for a district heating network with multiple substations and a supply network.
+    
+    Attributes
+    ----------
+    config : DistrictHeatingModelConfig
+        Configuration object containing substations, pipes, and parameters for the district heating model.
+    """
 
     config: DistrictHeatingModelConfig
 
     def setup_system(self):
+        """
+        Sets up the system of equations for the district heating model.
+        This method defines the dynamics of the supply network and each substation, including mass flow rates,
+        heat extraction, and temperature evolution.
+        
+        Returns
+        -------
+        None
+        """
 
         pipes = self.config.pipes
         substations = self.config.substations
@@ -779,7 +874,7 @@ class DistrictHeatingModel(CasadiModel):
         )
         
         # ==========================================================
-        # SLACK COST
+        # SLACK COST for T_top constraints
         # ==========================================================
 
         slack_T_top_expr = sum(
@@ -836,6 +931,27 @@ class DistrictHeatingModel(CasadiModel):
 # 2. DUMMY PREDICTOR (loads data from CSV files and provides it to the MPC)
 # ==============================================================================
 class CSVPredictorConfig(al.BaseModuleConfig):
+    """
+    Configuration class for the CSVPredictor module. 
+    It defines the necessary parameters and data structures required for the predictor to function correctly.
+
+    Attributes
+    ----------
+    outputs : list[al.AgentVariable]
+        List of output variables that the predictor will provide to other modules.
+    substation_ids : list[str]
+        List of substation identifiers for which the predictor will provide demand data.
+    shared_variable_fields : list[str]
+        List of variable fields that are shared with other modules.
+    df_demands : pd.DataFrame
+        DataFrame containing the demand time series for each substation.
+    ds_ground : pd.Series
+        Series containing the ground temperature time series.
+    ts : int
+        Time step for the optimization in seconds.
+    n : int
+        Number of time steps to predict ahead in the simulation.
+    """
 
     outputs: list[al.AgentVariable] = []
 
@@ -850,6 +966,15 @@ class CSVPredictorConfig(al.BaseModuleConfig):
     n: int 
 
 class CSVPredictor(al.BaseModule):
+    """
+    A dummy predictor module that loads demand and ground temperature data from CSV files 
+    and provides it to the MPC module.
+    
+    Attributes
+    ----------
+    config : CSVPredictorConfig
+        The configuration object for the predictor.
+    """
     config: CSVPredictorConfig
 
     def register_callbacks(self):
@@ -926,21 +1051,26 @@ class CSVPredictor(al.BaseModule):
             yield self.env.timeout(self.config.ts)
 
 class SynchronizedMPC(MPC):
-
+    """
+    A subclass of the MPC module that synchronizes its optimization steps with the simulation environment.
+    """
     def process(self):
-
-        # Erste Optimierung bei t = 0
+        """
+        Overrides the process method to synchronize the optimization steps with the simulation environment.
+        """
+    
+        # First optimization step at the beginning of the simulation
         self.do_step()
 
         while True:
 
-            # Normaler MPC-Zyklus: 900 Sekunden
+            # Normal cycle: wait for the configured time step before performing the next optimization step
             yield self.env.timeout(self.config.time_step)
 
-            # Andere Ereignisse bei diesem Zeitpunkt zuerst ausführen
+            # Wait for the simulation to complete its current step before reading the latest measurements and optimizing
             yield self.env.timeout(0)
 
-            # Erst jetzt aktuelle Messwerte einlesen und optimieren
+            # Perform the optimization step
             self.do_step()
 
 def MPC_simulation(network_data, 
@@ -948,7 +1078,39 @@ def MPC_simulation(network_data,
                    simulation_params, solver_params, 
                    save_at, FMU_PATH, 
                    logger=None):
+    """
+    Runs a Model Predictive Control (MPC) simulation for a district heating network.
 
+    Parameters
+    ----------
+    network_data : dict
+        Contains the configuration of the district heating network, including substations, pipes, and parameters
+    q_init : pd.DataFrame
+        Initial heat demand values for each substation
+    t_ground_init : pd.Series
+        Initial ground temperature values
+    df_demands : pd.DataFrame
+        DataFrame containing the heat demand time series for each substation
+    ds_ground : pd.Series
+        Series containing the ground temperature time series
+    simulation_params : dict
+        Contains parameters for the simulation, such as timestep and prediction horizon
+    solver_params : dict
+        Contains parameters for the optimization solver, such as discretization method and IPOPT options
+    save_at : str or Path
+        Directory path where simulation results and logs will be saved
+    FMU_PATH : str or Path
+        Path to the Functional Mock-up Unit (FMU) file for the district heating model
+    logger : logging.Logger, optional
+        Logger instance. If None, creates a new file logger in temp directory
+    
+    Returns
+    -------
+        ---
+
+
+    """
+    # set up logger if not provided
     if logger is None:
         logger = logging.getLogger(__name__)
         logger.setLevel(logging.INFO)
@@ -962,6 +1124,7 @@ def MPC_simulation(network_data,
     # Create output directory if it does not exist
     save_at.mkdir(parents=True, exist_ok=True)
 
+    # Create Logs directory for IPOPT logs
     logs_dir = save_at / "logs"
     logs_dir.mkdir(parents=True, exist_ok=True)
 
@@ -988,7 +1151,8 @@ def MPC_simulation(network_data,
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
 
     substation_ids = [s["name"] for s in network_data["substations"]]
-    
+
+    # Build predictor outputs based on the network data
     predictor_outputs = []
 
     for output in build_predictor_outputs(network_data):
