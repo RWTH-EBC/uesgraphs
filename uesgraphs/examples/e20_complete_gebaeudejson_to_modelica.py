@@ -71,7 +71,8 @@ if uesgraphs_root not in sys.path:
     sys.path.insert(0, uesgraphs_root)
 
 from uesgraphs import UESGraph
-from uesgraphs.building_heating.utilities import BuildingHeatingCalculator
+from uesgraphs.building_heating.BuildingHeatingCalc import BuildingHeatingCalculator
+from uesgraphs.building_heating.utilities import create_model
 
 
 def workspace_example(name_workspace=None):
@@ -113,7 +114,7 @@ def main():
     print("\n STEP 1: Setting up workspace and paths...")
 
     # Create workspace directory for this example
-    workspace = workspace_example("e15")
+    workspace = workspace_example("e20")
     print(f"   Workspace: {workspace}")
 
     # Get paths to example data files
@@ -121,6 +122,8 @@ def main():
     data_dir = os.path.join(uesgraphs_dir, 'uesgraphs', 'data', 'examples')
 
     buildings_json = os.path.join(data_dir, 'gebaeude_struktur_v1.json')
+
+    weather_file = os.path.join(data_dir, "weather-seestadt-ref-2015.mos")
 
     print("   ✓ All paths configured")
 
@@ -229,6 +232,37 @@ def main():
     calculator.calculate_diameters_pipes()
 
     calculator.calculate_kv_values()
+
+    new_model = create_model(
+        name="Gebaeude_G2",
+        save_at=workspace,
+        graph=graph,
+        stop_time=86400,
+        timestep=60,
+
+        model_supply=(
+            "AixLib.Fluid.DistrictHeatingCooling."
+            "Supplies.OpenLoop.SourceIdeal"
+        ),
+
+        model_demand="Wohneinheit",
+
+        model_pipe="AixLib.Fluid.FixedResistances.SimplePipe",
+
+        model_medium=(
+            "Modelica.Media.Water.ConstantPropertyLiquidWater"
+        ),
+
+        weather_file=weather_file,
+
+        TIn=273.15 + 73,
+        dpIn=12400,
+        TReturn=273.15 + 54.5,
+        pReturn=100000,
+
+        solver="Cvode",
+        tolerance=1e-5,
+    )
 
     # Save the imported graph
     graph_json_path = os.path.join(workspace, 'simple_district_graph.json')
