@@ -129,6 +129,7 @@ def create_model(
     pReturn=None,
     solver=None,
     tolerance=1e-5,
+    hydraulic_balancing=False,
     meta_data=None,
     logger=None,
 ):
@@ -159,7 +160,7 @@ def create_model(
     TIn : float, optional
         Supply temperature in K.
     dpIn : float, optional
-        Supply pressure difference in Pa.
+        Supply pressure in Pa.
     TReturn : float, optional
         Return temperature in K.
     pReturn : float, optional
@@ -226,6 +227,7 @@ def create_model(
     new_model = SystemModelBuildingHeating(
         model_name=name,
         network_type="heating",
+        hydraulic_balancing=hydraulic_balancing,
         logger=logger
     )
 

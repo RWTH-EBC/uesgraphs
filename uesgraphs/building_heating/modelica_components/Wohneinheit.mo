@@ -132,7 +132,7 @@ model Wohneinheit "Eine Wohneinheit (links): 9 Raeume, 6 Heizkoerper, Rohrnetz i
   parameter Real MassSteel_je_mHoehe = 27 "Stahlmasse je m Breite und m Bauhoehe [kg/m/m] (Platzhalter Typ 21)";
   parameter Modelica.Units.SI.Area A_Tuer = 2 "Wohnungstuer zum Treppenhaus (Excel)";
   parameter Real U_Tuer(unit="W/(m2.K)") = 1.3 "U-Wert Wohnungstuer (Excel)";
-  parameter Real Kv_Wohn  = 0.1078 "Kv Wohnzimmer [m3/h/bar^0.5]";
+  parameter Real Kv_Wohnraum  = 0.1078 "Kv Wohnzimmer [m3/h/bar^0.5]";
   parameter Real Kv_Essen = 0.0629 "Kv Essen [m3/h/bar^0.5]";
   parameter Real Kv_Kinder = 0.0616 "Kv Kinderzimmer [m3/h/bar^0.5]";
   parameter Real Kv_Eltern = 0.0799 "Kv Elternzimmer [m3/h/bar^0.5]";
@@ -407,7 +407,7 @@ model Wohneinheit "Eine Wohneinheit (links): 9 Raeume, 6 Heizkoerper, Rohrnetz i
                                                   heatValve_new4(
     redeclare package Medium = Medium,
     CvData=AixLib.Fluid.Types.CvTypes.Kv,
-    Kv=Kv_Wohn,
+    Kv=Kv_Wohnraum,
     m_flow_nominal=m_flow_Soll_Wohn)                                               annotation(Placement(transformation(extent={{110,0},
             {118,10}})));
   AixLib.ThermalZones.HighOrder.Rooms.OFD.Ow2IwL1IwS1Gr1Uf1 Abstellkammer(

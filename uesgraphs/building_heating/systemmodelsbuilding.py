@@ -67,7 +67,7 @@ def set_up_logger(name,log_dir = None,level=int(logging.ERROR)):
 class SystemModelBuildingHeating(UESGraph):
     """Generates a Modelica model of a building heating network."""
 
-    def __init__(self, model_name="Test", network_type="heating", logger=None):
+    def __init__(self, model_name="Test", network_type="heating", hydraulic_balancing=True, logger=None):
         """Construct SystemModelBuildingHeating class."""
 
         if logger is None:
@@ -105,7 +105,8 @@ class SystemModelBuildingHeating(UESGraph):
         self.timestep = None
         self.__time = []
         self.solver = "Cvode"
-        self.tolerance = 1e-5  
+        self.tolerance = 1e-5 
+        self.hydraulic_balancing = hydraulic_balancing
 
         # Modelica medium
         self.__medium = "Modelica.Media.Water.ConstantPropertyLiquidWater"
@@ -203,6 +204,37 @@ class SystemModelBuildingHeating(UESGraph):
 
         self.__medium = value
 
+    import re
+
+
+    @staticmethod
+    def _get_kv_parameter_name(raumbezeichnung):
+        """Create a valid Modelica KV parameter name from a room name."""
+
+        replacements = str.maketrans({
+            "ä": "ae",
+            "ö": "oe",
+            "ü": "ue",
+            "Ä": "Ae",
+            "Ö": "Oe",
+            "Ü": "Ue",
+            "ß": "ss",
+            "ẞ": "SS",
+        })
+
+        name = str(raumbezeichnung).strip().translate(replacements)
+
+        # Replace spaces and special characters with underscores
+        name = re.sub(r"[^A-Za-z0-9_]+", "_", name)
+        name = re.sub(r"_+", "_", name).strip("_")
+
+        if not name:
+            raise ValueError(
+                f"Invalid room designation: '{raumbezeichnung}'"
+            )
+
+        return f"Kv_{name}"
+
     def add_pipe_node(self, name=None, position=None, logger=None):
         """Adds a pipe node to the graph."""
 
@@ -294,18 +326,35 @@ class SystemModelBuildingHeating(UESGraph):
 
             self.add_node(new_node)
 
-            position = node_data.get("position")
+            source_position = node_data.get("position")
 
-            if position is None:
+            if source_position is None:
                 raise ValueError(
                     f"Node '{node_data['name']}' has no position."
                 )
 
-            self._update_min_max_positions(position)
+            z = node_data.get("z")
+
+            if z is None:
+                raise ValueError(
+                    f"Node '{node_data['name']}' has no z coordinate."
+                )
+
+            # Transform 3D UESGraph coordinates into 2D Modelica coordinates
+            model_position = sg.Point(
+                float(source_position.x) * 25.0,
+                float(z) * 10.0
+            )
 
             # Transfer all attributes from the original node
             for attrib, value in node_data.items():
                 self.nodes[new_node][attrib] = value
+
+            # Overwrite the original position with the Modelica drawing position
+            self.nodes[new_node]["position"] = model_position
+
+            # Update diagram boundaries
+            self._update_min_max_positions(model_position)
 
             # Use adjusted name
             self.nodes[new_node]["name"] = name_node
@@ -383,8 +432,8 @@ class SystemModelBuildingHeating(UESGraph):
             )
 
             # Calculate position between both connected nodes
-            position_0 = uesgraph_input.nodes[node_0]["position"]
-            position_1 = uesgraph_input.nodes[node_1]["position"]
+            position_0 = self.nodes[model_node_0]["position"]
+            position_1 = self.nodes[model_node_1]["position"]
 
             new_position = sg.LineString(
                 [position_0, position_1]
@@ -928,6 +977,56 @@ class SystemModelBuildingHeating(UESGraph):
 
             model = self.nodes[node]["comp_model"]
 
+            # Copy node data to avoid modifying the original graph
+            node_data = self.nodes[node].copy()
+
+            # Collect KV values from heated rooms
+            kv_parameters = {}
+
+            rooms = node_data.get("apartment_data", {}).get("raeume", [])
+
+            for room in rooms:
+
+                kv = room.get("kv")
+
+                # Skip rooms without a radiator
+                if room.get("heizung") is None:
+                    continue
+
+                room_name = room.get("raumbezeichnung")
+
+                if not room_name:
+                    raise ValueError(
+                        "Room with KV value has no room designation."
+                    )
+
+                parameter_name = self._get_kv_parameter_name(room_name)
+
+                if parameter_name in kv_parameters:
+                    raise ValueError(
+                        f"Duplicate KV parameter name: {parameter_name}"
+                    )
+
+                if self.hydraulic_balancing:
+
+                    kv = room.get("kv")
+
+                    if kv is None:
+                        raise ValueError(
+                            f"No calculated KV value available for room "
+                            f"'{room_name}' in apartment '{node_data['name']}'."
+                        )
+
+                    kv_value = float(kv)
+
+                else:
+                    kv_value = 1.0
+
+                kv_parameters[parameter_name] = kv_value
+
+            # Add KV parameters for UESTemplates
+            node_data["kv_parameters"] = kv_parameters
+
             # Create demand template
             demand_template = UESTemplates(
                 model_name=model,
@@ -936,7 +1035,7 @@ class SystemModelBuildingHeating(UESGraph):
             )
 
             mo_demand = demand_template.render(
-                node_data=self.nodes[node],
+                node_data=node_data,
                 i=i,
                 number_of_instances=len(apartments),
                 package_name=self.model_name
@@ -1034,11 +1133,14 @@ class SystemModelBuildingHeating(UESGraph):
         template_diagram = Template(
             filename=os.path.join(dir_templates_network, "annotations", "diagram.mako")
         )
+        margin_x = 15.0
+        margin_y = 15.0
+
         diagram = template_diagram.render_unicode(
-            min_x=self.min_position.x,
-            min_y=self.min_position.y,
-            max_x=self.max_position.x,
-            max_y=self.max_position.y,
+            min_x=self.min_position.x - margin_x,
+            min_y=self.min_position.y - margin_y,
+            max_x=self.max_position.x + margin_x,
+            max_y=self.max_position.y + margin_y,
         )
         mo_ann += diagram
 

@@ -256,12 +256,13 @@ def main():
         weather_file=weather_file,
 
         TIn=273.15 + 73,
-        dpIn=12400,
+        dpIn=112400,
         TReturn=273.15 + 54.5,
         pReturn=100000,
 
         solver="Cvode",
         tolerance=1e-5,
+        hydraulic_balancing=True
     )
 
     # Save the imported graph

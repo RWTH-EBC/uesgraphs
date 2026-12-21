@@ -12,7 +12,7 @@
     m_flow_nominal=${str(round(m_flow_nominal, 10))},
     energyDynamics=Modelica.Fluid.Types.Dynamics.FixedInitial)
     annotation(Placement(transformation(
-      extent={{-10,-10},{10,10}},
+      extent={{-5,-5},{5,5}},
       rotation=${str(round(rotation, 10))},
       origin={${str(round(x, 10))},${str(round(y, 10))}})));
 
