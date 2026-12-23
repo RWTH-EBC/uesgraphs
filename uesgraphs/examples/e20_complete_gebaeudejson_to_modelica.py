@@ -233,6 +233,8 @@ def main():
 
     calculator.calculate_kv_values()
 
+    p_default = 101325
+
     new_model = create_model(
         name="Gebaeude_G2",
         save_at=workspace,
@@ -256,13 +258,14 @@ def main():
         weather_file=weather_file,
 
         TIn=273.15 + 73,
-        dpIn=112400,
+        dpIn=12400+ p_default,
         TReturn=273.15 + 54.5,
-        pReturn=100000,
+        pReturn=p_default,
 
         solver="Cvode",
         tolerance=1e-5,
-        hydraulic_balancing=True
+        hydraulic_balancing=True,
+        kompass_B_deg=59.0,
     )
 
     # Save the imported graph

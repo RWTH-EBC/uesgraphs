@@ -6,12 +6,10 @@ import os
 import pyproj
 import shapely
 import shapely.geometry as sg
-import shapely.ops as ops
-import sys
-import warnings
 import json
 import networkx as nx
 import re
+import math
 
 from uesgraphs.uesgraph import UESGraph
 from uesgraphs.building_heating.templates import UESTemplates
@@ -67,7 +65,12 @@ def set_up_logger(name,log_dir = None,level=int(logging.ERROR)):
 class SystemModelBuildingHeating(UESGraph):
     """Generates a Modelica model of a building heating network."""
 
-    def __init__(self, model_name="Test", network_type="heating", hydraulic_balancing=True, logger=None):
+    def __init__(self, model_name="Test", network_type="heating", hydraulic_balancing=True, 
+                 kompass_B_deg=0.0, 
+                 TIn_amplitude=3.0,
+                 TIn_frequency=0.00001,
+                 TIn_startTime=600.0, 
+                 logger=None):
         """Construct SystemModelBuildingHeating class."""
 
         if logger is None:
@@ -107,6 +110,11 @@ class SystemModelBuildingHeating(UESGraph):
         self.solver = "Cvode"
         self.tolerance = 1e-5 
         self.hydraulic_balancing = hydraulic_balancing
+        self.kompass_B_deg = float(kompass_B_deg)
+
+        self.TIn_amplitude = float(TIn_amplitude)
+        self.TIn_frequency = float(TIn_frequency)
+        self.TIn_startTime = float(TIn_startTime)
 
         # Modelica medium
         self.__medium = "Modelica.Media.Water.ConstantPropertyLiquidWater"
@@ -1082,7 +1090,6 @@ class SystemModelBuildingHeating(UESGraph):
 
             name = node_data["name"]
 
-            # Create parameters and RealExpression sources
             for connector in connector_list:
 
                 if connector not in node_data:
@@ -1091,27 +1098,66 @@ class SystemModelBuildingHeating(UESGraph):
                         f"input parameter '{connector}'."
                     )
 
-                parameter_name = f"{name}_{connector}_value"
                 source_name = f"source_{name}_{connector}"
 
-                unit = {
-                    "TIn": "K",
-                    "dpIn": "Pa",
-                }.get(connector, "")
+                # Dynamic supply temperature using a sine signal
+                if connector == "TIn":
 
-                unit_attribute = (
-                    f'(unit="{unit}")' if unit else ""
-                )
+                    offset_name = f"{name}_TIn_offset"
+                    amplitude_name = f"{name}_TIn_amplitude"
+                    frequency_name = f"{name}_TIn_frequency"
+                    start_time_name = f"{name}_TIn_startTime"
 
-                mo_supplies += (
-                    f"\n  parameter Real {parameter_name}"
-                    f"{unit_attribute} = {node_data[connector]};\n"
-                )
+                    mo_supplies += (
+                        f"\n  parameter Real {offset_name}(unit=\"K\") "
+                        f"= {node_data[connector]};\n"
+                    )
 
-                mo_supplies += (
-                    f"  Modelica.Blocks.Sources.RealExpression "
-                    f"{source_name}(y={parameter_name});\n"
-                )
+                    mo_supplies += (
+                        f"  parameter Real {amplitude_name}(unit=\"K\") "
+                        f"= {self.TIn_amplitude};\n"
+                    )
+
+                    mo_supplies += (
+                        f"  parameter Real {frequency_name}(unit=\"Hz\") "
+                        f"= {self.TIn_frequency};\n"
+                    )
+
+                    mo_supplies += (
+                        f"  parameter Real {start_time_name}(unit=\"s\") "
+                        f"= {self.TIn_startTime};\n"
+                    )
+
+                    mo_supplies += (
+                        f"  Modelica.Blocks.Sources.Sine {source_name}(\n"
+                        f"    amplitude={amplitude_name},\n"
+                        f"    f={frequency_name},\n"
+                        f"    offset={offset_name},\n"
+                        f"    startTime={start_time_name});\n"
+                    )
+
+                # Constant supply inputs, e.g. dpIn
+                else:
+
+                    parameter_name = f"{name}_{connector}_value"
+
+                    unit = {
+                        "dpIn": "Pa",
+                    }.get(connector, "")
+
+                    unit_attribute = (
+                        f'(unit="{unit}")' if unit else ""
+                    )
+
+                    mo_supplies += (
+                        f"\n  parameter Real {parameter_name}"
+                        f"{unit_attribute} = {node_data[connector]};\n"
+                    )
+
+                    mo_supplies += (
+                        f"  Modelica.Blocks.Sources.RealExpression "
+                        f"{source_name}(y={parameter_name});\n"
+                    )
 
             if node != supplies[-1]:
                 mo_supplies += "\n"
@@ -1322,25 +1368,41 @@ class SystemModelBuildingHeating(UESGraph):
         return mo_con
 
     def get_solar_facade_data(self):
-        """Get all required solar facade orientations from apartment data."""
+        """Calculate solar facade azimuths from reference orientations."""
+
+        reference_azimuths = {
+            "Nord": 0.0,
+            "Ost": 90.0,
+            "Sued": 180.0,
+            "West": 270.0,
+        }
 
         orientation_mapping = {
-            "N": ("Nord", "Modelica.Constants.pi"),
-            "NORD": ("Nord", "Modelica.Constants.pi"),
-            "NORTH": ("Nord", "Modelica.Constants.pi"),
+            "N": "Nord",
+            "NORD": "Nord",
+            "NORTH": "Nord",
 
-            "S": ("Sued", "0"),
-            "SÜD": ("Sued", "0"),
-            "SUED": ("Sued", "0"),
-            "SOUTH": ("Sued", "0"),
+            "S": "Sued",
+            "SÜD": "Sued",
+            "SUED": "Sued",
+            "SOUTH": "Sued",
 
-            "E": ("Ost", "-Modelica.Constants.pi/2"),
-            "OST": ("Ost", "-Modelica.Constants.pi/2"),
-            "EAST": ("Ost", "-Modelica.Constants.pi/2"),
+            "E": "Ost",
+            "O": "Ost",
+            "OST": "Ost",
+            "EAST": "Ost",
 
-            "W": ("West", "Modelica.Constants.pi/2"),
-            "WEST": ("West", "Modelica.Constants.pi/2"),
+            "W": "West",
+            "WEST": "West",
         }
+
+        if not hasattr(self, "kompass_B_deg"):
+            raise ValueError(
+                "No compass orientation specified. "
+                "Set kompass_B_deg in create_model()."
+            )
+
+        orientation_offset = self.kompass_B_deg - 180.0
 
         facades = {}
 
@@ -1353,7 +1415,6 @@ class SystemModelBuildingHeating(UESGraph):
 
                 windows = room_data.get("fenster", [])
 
-                # Handle both a single window dictionary and a list
                 if isinstance(windows, dict):
                     windows = [windows]
 
@@ -1382,9 +1443,31 @@ class SystemModelBuildingHeating(UESGraph):
                             f"in apartment '{self.nodes[apartment]['name']}'."
                         )
 
-                    name, azimuth = orientation_mapping[orientation_key]
+                    reference_direction = orientation_mapping[
+                        orientation_key
+                    ]
 
-                    facades[name] = azimuth
+                    # Calculate real compass bearing
+                    compass_bearing = (
+                        reference_azimuths[reference_direction]
+                        + orientation_offset
+                    ) % 360.0
+
+                    # Convert to Modelica SolarFassade azimuth
+                    azimuth_deg = compass_bearing - 180.0
+
+                    azimuth_rad = math.radians(azimuth_deg)
+
+                    facades[reference_direction] = azimuth_rad
+
+        # The current Wohneinheit model has two solar inputs:
+        # A = reference North, B = reference South.
+        for direction in ["Nord", "Sued"]:
+
+            if direction not in facades:
+                raise ValueError(
+                    f"Required facade '{direction}' not found in apartment data."
+                )
 
         return facades
 
@@ -1395,10 +1478,18 @@ class SystemModelBuildingHeating(UESGraph):
 
         facades = self.get_solar_facade_data()
 
-        for name, azimuth in facades.items():
+        facade_mapping = {
+            "A": "Nord",
+            "B": "Sued",
+        }
+
+        for side, direction in facade_mapping.items():
+
+            azimuth = facades[direction]
 
             mo_facades += (
-                f"  SolarFassade solFass_{name}(azi={azimuth});\n"
+                f"  SolarFassade solFass_{side}("
+                f"azi={azimuth:.12g});\n"
             )
 
         return mo_facades
@@ -1410,27 +1501,35 @@ class SystemModelBuildingHeating(UESGraph):
 
         facades = self.get_solar_facade_data()
 
-        for orientation in ["Nord", "Sued"]:
-            if orientation not in facades:
+        facade_mapping = {
+            "A": "Nord",
+            "B": "Sued",
+        }
+
+        # Connect weather bus to both facade models
+        for side, direction in facade_mapping.items():
+
+            if direction not in facades:
                 raise ValueError(
-                    f"Required solar facade '{orientation}' not found."
+                    f"Required solar facade '{direction}' not found."
                 )
 
             mo_connections += (
-                f"  connect(weaBus, solFass_{orientation}.weaBus);\n"
+                f"  connect(weaBus, solFass_{side}.weaBus);\n"
             )
 
+        # Connect facade radiation to apartment inputs
         for node in self.nodelist_apartment:
 
             name = self.nodes[node]["name"]
 
             mo_connections += (
-                f"  connect(solFass_Nord.solarRad, "
+                f"  connect(solFass_A.solarRad, "
                 f"demand{name}.solarRad_A);\n"
             )
 
             mo_connections += (
-                f"  connect(solFass_Sued.solarRad, "
+                f"  connect(solFass_B.solarRad, "
                 f"demand{name}.solarRad_B);\n"
             )
 

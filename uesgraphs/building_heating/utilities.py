@@ -130,6 +130,7 @@ def create_model(
     solver=None,
     tolerance=1e-5,
     hydraulic_balancing=False,
+    kompass_B_deg=0.0,
     meta_data=None,
     logger=None,
 ):
@@ -228,6 +229,7 @@ def create_model(
         model_name=name,
         network_type="heating",
         hydraulic_balancing=hydraulic_balancing,
+        kompass_B_deg=kompass_B_deg,
         logger=logger
     )
 
